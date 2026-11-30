@@ -1,6 +1,6 @@
 # Weighly
 
-하루 한 번 몸무게를 기록하고 흐름을 보는 앱 (ver 0.11)
+하루 한 번 몸무게를 기록하고 흐름을 보는 앱 (ver 0.18)
 
 ## 들어 있는 파일
 
@@ -31,7 +31,7 @@
 ## 앱을 고친 뒤 다시 올릴 때
 
 - 바뀐 파일을 같은 저장소에 다시 올리기 (같은 이름이면 덮어써져요)
-- `index.html`의 `APP_VER`를 0.01 올리고, `sw.js` 위쪽 `const CACHE = 'Weighly ver x.xx'`도 같은 숫자로 맞춰서 같이 올리기 (예: 0.18 → 'Weighly ver 0.18')
+- `index.html`의 `APP_VER`를 0.01 올리고, `sw.js` 위쪽 `const CACHE = 'Weighly ver x.xx'`와 이 README 맨 위의 "(ver x.xx)"도 같은 숫자로 맞춰서 같이 올리기 (예: 0.18 → 'Weighly ver 0.18')
 - 폰에서 앱을 인터넷이 되는 상태로 한 번 열면 새 버전으로 바뀌어요
 
 ## 알아둘 것
