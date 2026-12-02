@@ -321,6 +321,8 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .c-axt{fill:var(--sub);font-size:9.5px;font-weight:600;font-family:var(--font)}
 .c-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .c-area{fill:var(--accent);opacity:.1}
+.c-goal{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4;opacity:.75}
+.c-goaltxt{fill:var(--accent);font-size:10px;font-weight:600;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
 .c-dot{fill:var(--card);stroke:var(--accent);stroke-width:2}
 .c-end{fill:var(--accent)}
 .c-val{fill:var(--fg);font-size:13px;font-weight:700;font-family:var(--font);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
@@ -453,7 +455,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.18';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.19';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   tabHome:'홈', tabCal:'캘린더', tabList:'목록', tabChart:'그래프', tabSet:'설정',
@@ -480,7 +482,7 @@ ko:{
   deleteQ:d=>'삭제하시겠어요?', saved:'저장했어요.', deleted:'삭제했어요.',
   goalTitle:'목표 설정', targetW:'목표 몸무게', endDate:'목표 날짜',
   startDate:'시작 날짜', noDate:'선택 안 함', noEnd:'기한 없음', qNone:'기한 없음', q1:'1개월', q3:'3개월', q6:'6개월', q12:'1년', errStart:'시작 날짜를 다시 확인해 주세요.', startW:'시작 몸무게', useRecordQ:(d, v)=>`${d}에 기록(${v})이 있어요.\n이 몸무게로 바꿀까요?`, keepTyped:'입력한 값 유지', useRecord:'기록으로 바꾸기', errStartW:'시작 몸무게를 다시 확인해 주세요.',
-  editCard:'카드 수정', edit:'수정', stStart:'시작 체중', stEnd:'마지막 체중', stChange:'총 변화',
+  editCard:'카드 수정', edit:'수정', stStart:'시작 체중', stEnd:'마지막 체중', stChange:'총 변화', goalLine:v=>'목표 '+v,
   startFrom:(d, v)=>`시작 몸무게는 ${d} 기록인 ${v}이에요.`,
   paceWarn:v=>`주당 약 ${v} 감량하는 목표예요. 일반적으로 권장되는 속도는 주당 ${PACE()}이에요.`,
   needRecord:'먼저 몸무게를 한 번 기록해 주세요.', removeGoal:'목표 삭제', removeGoalQ:'진행 중인 목표를 삭제할까요?', keepEntriesB:'', clearSampleB:'', clearAllB:'', importB:'', delOk:'삭제', clearBtn:'지우기',
@@ -552,7 +554,7 @@ en:{
   deleteQ:d=>'Delete this entry?', saved:'Saved.', deleted:'Deleted.',
   goalTitle:'Goal', targetW:'Target weight', endDate:'Target date',
   startDate:'Start date', noDate:'Not set', noEnd:'No deadline', qNone:'No date', q1:'1 mo', q3:'3 mo', q6:'6 mo', q12:'1 yr', errStart:'Please check the start date.', startW:'Starting weight', useRecordQ:(d, v)=>`There’s an entry on ${d} (${v}).\nUse it as your starting weight?`, keepTyped:'Keep Mine', useRecord:'Use Entry', errStartW:'Please check the starting weight.',
-  editCard:'Edit card', edit:'Edit', stStart:'Starting', stEnd:'Latest', stChange:'Total change',
+  editCard:'Edit card', edit:'Edit', stStart:'Starting', stEnd:'Latest', stChange:'Total change', goalLine:v=>'Goal '+v,
   startFrom:(d, v)=>`Starting weight is ${v}, logged on ${d}.`,
   paceWarn:v=>`That’s about ${v} per week. A commonly recommended pace is ${PACE().replace(" ", "")} per week.`,
   needRecord:'Log your weight first to set a goal.', removeGoal:'Remove goal', removeGoalQ:'Delete this goal?', keepEntriesB:'Your entries won’t be affected.', clearSampleB:'You’ll start with an empty log.', clearAllB:'All entries, goals and archive cards will be deleted. This can’t be undone.', importB:'Everything currently in the app will be replaced.', delOk:'Delete', clearBtn:'Clear',
@@ -911,12 +913,13 @@ let CHARTS = {}, chartSeq = 0;
 function shortLabel(x){ const ko = /[\uac00-\ud7af]/.test(x), lim = ko ? 7 : 12; if (x.length <= lim) return x;
   const ws = x.split(/\s+/); let o = ''; for (const w of ws) { if ((o ? o.length + 1 : 0) + w.length > lim) break; o = o ? o + ' ' + w : w; }
   return o || x.slice(0, lim - 1) + '…'; }
-function buildChart(pts, k0, k1, flags, unitLbl, avg, yName){
+function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target){
   if (pts.length < 2) return `<p class="empty">${t('notEnough')}</p>`;
   const cid = 'ch' + (++chartSeq);
   const W = 340, H = 236, Lm = 42, Rm = 13, Tm = 28, Bm = 30;
   const span = Math.max(1, diffDays(k0, k1));
   const vals = pts.map(p => p[1]);
+  if (target != null) vals.push(target);
   let mn = Math.min(...vals), mx = Math.max(...vals);
   const pd = Math.max((mx - mn) * 0.18, 0.3); mn -= pd; mx += pd;
   const X = k => Lm + (diffDays(k0, k) / span) * (W - Lm - Rm);
@@ -933,6 +936,8 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName){
     } else {
       s += `<line class="c-flag" x1="${xx.toFixed(1)}" y1="21" x2="${xx.toFixed(1)}" y2="${H - Bm}"/><path class="c-star" transform="translate(${(xx - 7).toFixed(1)} 2) scale(.5833)" d="${STAR}"/>`;
     } });
+  if (target != null) { const ty = Y(target).toFixed(1);
+    s += `<line class="c-goal" x1="${Lm}" y1="${ty}" x2="${W - Rm}" y2="${ty}"/><text class="c-goaltxt" x="${Lm + 4}" y="${(+ty - 5).toFixed(1)}">${esc(t('goalLine', target.toFixed(1)))}</text>`; }
   const line = pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ');
   const lx = X(pts[pts.length-1][0]), ly = Y(pts[pts.length-1][1]);
   s += `<path class="c-area" d="M${X(pts[0][0]).toFixed(1)},${H - Bm} L${line.replace(/ /g, ' L')} L${lx.toFixed(1)},${H - Bm} Z"/>`;
@@ -1042,7 +1047,7 @@ function vArchive(tabs){
   let live = '';
   if (g) {
     const pts = seriesBetween(g.start, tk), cur = lw ? lw.w : g.startW;
-    live = `<button class="acard live" data-act="openGoal">
+    live = `<button class="acard live" data-act="openLive">
       <div class="row" style="width:100%;align-items:center"><span style="font-size:16px;font-weight:600">${g.title ? esc(g.title) : t('goalName', fWU(g.target))}</span><span class="badge b-live">${t('inProgress')}</span></div>
       <span class="sub num" style="font-size:13px;margin-top:-6px">${ymd(g.start)} – ${g.end ? ymd(g.end) + ' (' + dur(g.start, g.end) + ')' : t('noEnd')}</span>
       <div class="row" style="width:100%;align-items:flex-end"><span class="aval num">${fW(g.startW)} → ${fW(g.target)}<small>${U()}</small></span>${spark(pts)}</div></button>`;
@@ -1062,7 +1067,7 @@ function vArchive(tabs){
   <p class="small" style="margin:-6px 4px 0">${t('archiveHint')}</p>
   ${sec(t('secLive'), live)}${sec(t('secGoals'), goals)}${sec(t('secPeriods'), periods)}
   ${!live && !goals && !periods ? `<p class="empty">${t('archiveEmpty')}</p>` : ''}
-  ${goals || periods ? `<span class="small" style="padding:0 4px">${t('cardHint')}</span>` : ''}`;
+  ${live || goals || periods ? `<span class="small" style="padding:0 4px">${t('cardHint')}</span>` : ''}`;
 }
 
 function vSet(){
@@ -1368,6 +1373,27 @@ function openArch(id){
     </div>`);
 }
 
+/* In-progress goal: chart from the goal's start to today, with the target as a dashed line. */
+function openLive(){
+  const g = S.goal; if (!g) return;
+  const tk = todayK(), k1 = tk > g.start ? tk : g.start;
+  const pts = seriesBetween(g.start, k1).map(p => [p[0], toU(p[1])]);
+  const flags = sortedKeys().filter(k => S.records[k].flag && k >= g.start && k <= k1).map(k => [k, S.records[k].memo || t('flagDefault')]);
+  const lw = latestW(), cur = lw && lw.k >= g.start ? lw.w : g.startW;
+  openSheet(`${sheetHead(g.title ? g.title : t('goalName', fWU(g.target)))}
+    <span class="sub num" style="margin-top:-8px">${ymd(g.start)} – ${g.end ? ymd(g.end) + ' (' + dur(g.start, g.end) + ')' : t('noEnd')}</span>
+    <div class="chartcard" style="background:var(--bg)">${buildChart(pts, g.start, k1, flags, U(), false, null, toU(g.target))}</div>
+    <div class="stats num">
+      <div class="stat" style="background:var(--bg)"><span class="small">${t('stStart')}</span><b>${fWU(g.startW)}</b></div>
+      <div class="stat" style="background:var(--bg)"><span class="small">${t('stEnd')}</span><b>${fWU(cur)}</b></div>
+      <div class="stat" style="background:var(--bg)"><span class="small">${t('stChange')}</span><b>${fDelta(cur - g.startW)}</b></div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="secondary" data-act="openGoal">${t('edit')}</button>
+      <button class="secondary danger" data-act="removeGoal">${t('del')}</button>
+    </div>`);
+}
+
 /* ---------- CSV ---------- */
 function exportCSV(){
   const q = x => { const v = String(x == null ? '' : x); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
@@ -1604,6 +1630,7 @@ document.addEventListener('click', e => {
     case 'fs': S.settings.fs = v; persist(); render(true); break;
     case 'newRange': openRange(); break;
     case 'openArch': openArch(el.dataset.id); break;
+    case 'openLive': openLive(); break;
     case 'delArch': { const id = el.dataset.id; dialog(t('deleteArchiveQ'), t('keepEntriesB'), [{label:t('cancel')}, {label:t('del'), kind:'bad', fn:() => { S.archive = S.archive.filter(x => x.id !== id); persist(); closeSheet(); render(true); }}]); break; }
     case 'lang': S.settings.lang = v; persist(); render(true); break;
     case 'unit': S.settings.unit = v; persist(); render(true); if (!document.getElementById('tut').hidden) showTut(tutI); break;
