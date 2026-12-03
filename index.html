@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<style>:root{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}.goalextra{background:var(--bg);border-radius:14px;padding:12px 14px;line-height:1.5}
+<style>:root{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}.goalextra{background:var(--bg);border-radius:14px;padding:12px 14px;line-height:1.5}
 </style>
 <title>Weighly</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -75,6 +75,7 @@
 /* Fit-to-screen: Home, Calendar and Charts never scroll. Each level tightens spacing; the last resort scales slightly. */
 .view[data-fit]{padding-bottom:20px}
 .view[data-fit] .zw{gap:10px}
+.view[data-fit] .zw > :first-child{margin-bottom:4px}  /* keeps the first card at the same height on every tab */
 .view[data-fit] .homebody{gap:12px}
 .view[data-fit] .cheerwrap{margin:-12px 0 calc(-20px / var(--z,1));min-height:44px}
 .view[data-fit] .homebody .hero{padding:16px 20px 16px;gap:4px}
@@ -84,8 +85,6 @@
 .view[data-fit] .chartcard{padding:12px 12px 10px;gap:8px}
 .view[data-fit] .stat{padding:10px 12px}
 .view[data-fit="2"] .big{font-size:54px}
-.view[data-fit="2"] .ymwrap .ymbtn.y{height:28px}
-.view[data-fit="2"] .top{min-height:44px}
 .view[data-fit="2"] .day{height:48px}
 .view[data-fit="2"] .card{padding:14px 18px}
 .view[data-fit="2"] .homebody .hero .primary{height:46px}
@@ -205,6 +204,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 /* memo only, no weight */
 .day .mm{width:10px;height:2px;border-radius:1px;background:var(--sub);margin-top:9px}
 .fmsp{width:14px;flex:none}
+.swipe.hasmemo{height:68px}
+.swipe.hasmemo .row-fg{padding-bottom:18px}
+.row-fg .lmemo2{position:absolute;left:98px;right:30px;bottom:10px;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row-fg .lmemo{grid-column:2 / -1;color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .day .n{position:relative}
 .day .fl{position:absolute;top:3px;left:calc(100% - 5px);color:var(--accent);display:flex}
@@ -326,6 +328,8 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .chip{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px}
 .chip[aria-pressed="true"]{background:var(--btn);color:var(--btnFg);border-color:var(--btn);font-weight:600}
+/* lines up with the first Archive card */
+.chips + .chartcard{margin-top:35px}
 .chartcard{background:var(--card);border-radius:20px;padding:16px 12px 14px;display:flex;flex-direction:column;gap:12px}
 .chartcard svg{width:100%;height:auto;display:block}
 .periods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--bg);border-radius:12px;padding:4px}
@@ -398,6 +402,10 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .unitin span{font-size:15px;font-weight:500;color:var(--sub);margin-left:4px;flex:none}
 .nin{flex:1;min-width:0;width:100%;height:40px;border:0;background:transparent;text-align:right;padding:0;font-size:17px;font-weight:600;outline:none}
 .nin:focus-visible{outline:none}
+/* × to empty a number field for good (tapping a field alone keeps the old value) */
+.nclr{flex:none;width:28px;height:28px;margin-left:-6px;border:0;border-radius:14px;background:transparent;color:var(--faint);display:flex;align-items:center;justify-content:center;padding:0}
+.nclr svg{width:14px;height:14px}
+.nclr[hidden]{display:none}
 .din{display:flex;align-items:center;justify-content:flex-end;width:164px;height:44px;box-sizing:border-box;border:0;border-radius:10px;padding:0 12px;background:var(--bg);font-size:17px;font-weight:600;flex:none}
 .dpick{position:relative;display:inline-flex;align-items:center;justify-content:flex-end;width:164px;height:44px;box-sizing:border-box;flex:none;padding:0 12px;border:0;border-radius:10px;background:var(--bg);color:var(--fg);font-size:17px;font-weight:600}
 .dpick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0}
@@ -473,7 +481,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.29';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.30';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -490,7 +498,7 @@ ko:{
   num:'숫자', dot:'점', monthCount:n=>`이 달 ${n}일 기록`,
   calHint:'날짜를 누르면 그날 기록을 추가하거나 수정할 수 있어요. 오늘 이후 날짜는 기록할 수 없어요.',
   date:'날짜', weight:'몸무게', fat:'체지방률', muscle:'골격근량', muscleS:'골격근량',
-  listHint:'줄을 누르면 수정, 왼쪽으로 밀면 삭제할 수 있어요.', listEmpty:'+를 눌러 기록을 추가해보세요.', del:'삭제',
+  listHint:'줄을 누르면 수정, 왼쪽으로 밀면 삭제할 수 있어요.', listEmpty:'+ 를 눌러 기록을 추가해 보세요.', del:'삭제',
   addTitle:'기록 추가', editTitle:'기록 수정', memo:'메모', memoPh:'예: 운동 시작', optional:'(선택)',
   sameTime:'매일 같은 시간, 같은 조건에서 재면 변화를 더 정확히 볼 수 있어요. <span class="nw">(예: 아침 기상 후, 식사 전)</span>',
   flagHint:'별을 켜면 캘린더와 그래프에 표시돼요.', flagLabel:'캘린더에 별 표시',
@@ -513,7 +521,7 @@ ko:{
   change:'변화', archive:'보관함', graph:'그래프', table:'표',
   p7:'1주', p30:'1개월', p90:'3개월', p182:'6개월', p365:'1년',
   periodChange:'기간 변화', avg:'평균', min:'최저', notEnough:'이 기간에는 그래프를 그릴 기록이 부족해요.', noData:'이 기간에는 기록이 없어요.',
-  saveRange:'카드 추가', archiveHint:'목표가 끝나면 자동으로 저장돼요. 원하는 기간을 직접 저장할 수도 있어요.',
+  saveRange:'카드 추가', archiveHint:'목표가 끝나면 자동으로 저장돼요.<br>원하는 기간을 직접 저장할 수도 있어요.',
   inProgress:'진행 중', achieved:'목표 달성', ended:'기간 종료', manual:'저장한 기간', secLive:'진행 중인 목표', secGoals:'지난 목표', secPeriods:'저장한 기간', rangeQ:(w, lo, hi, u)=>`${w} 값을 다시 확인해 주세요.\n${lo}~${hi}${u} 사이로 입력할 수 있어요.`,
   rangeName:'이름', rangeNamePh:'예: 운동 시작 후 3개월', from:'시작일', to:'종료일',
   errRange:'기간을 다시 확인해 주세요.', errNoData:'이 기간에는 몸무게 기록이 없어요.', errName:'이름을 적어 주세요.',
@@ -533,7 +541,7 @@ ko:{
   copy:'복사', copied:'복사했어요.', copyFail:'복사하지 못했어요. 내용을 길게 눌러 직접 복사해 주세요.',
   importTitle:'백업 불러오기', importText:'백업 파일을 고르거나, 복사해 둔 내용을 붙여넣으세요.', chooseFile:'파일 고르기',
   importDo:'불러오기', importQ:'앱에 저장된 기록을 모두 지우고\n백업 파일 내용을 덮어쓸까요?', importErr:'백업 내용을 읽을 수 없어요.', imported:'불러왔어요.',
-  pickTitle:'연도와 달', ver:'Weighly ver ' + APP_VER, flagDefault:'표시한 날',
+  clear:'지우기', pickTitle:'연도와 달', ver:'Weighly ver ' + APP_VER, flagDefault:'표시한 날',
   avg7:'7일 평균', csvB:'엑셀로 내보내기', csvTitle:'엑셀 파일', csvText:'파일이 저장되지 않으면 아래 내용을 엑셀에 붙여넣어 주세요.', starCol:'별',
   pinCur:'현재 비밀번호를 입력해 주세요.', prevMonth:m=>`${m} 기록도 보기`,
   tut1T:'Weighly <span class="pron">(웨일리)</span>에 오신 걸 환영해요!', tut1B:'하루 한 번, 몸무게를 기록하고\n흐름을 보는 앱이에요.\n\n주요 기능을 빠르게 알려드릴게요.',
@@ -606,7 +614,7 @@ en:{
   copy:'Copy', copied:'Copied.', copyFail:'Couldn’t copy. Press and hold the text to copy it manually.',
   importTitle:'Restore backup', importText:'Choose a backup file, or paste the backup text.', chooseFile:'Choose file',
   importDo:'Restore', importQ:'Restore this backup?', importErr:'Couldn’t read this backup.', imported:'Restored.',
-  pickTitle:'Year and month', ver:'Weighly ver ' + APP_VER, flagDefault:'Marked',
+  clear:'Clear', pickTitle:'Year and month', ver:'Weighly ver ' + APP_VER, flagDefault:'Marked',
   avg7:'7-day avg', csvB:'Export to Excel', csvTitle:'Excel file', csvText:'If the file doesn’t save, copy the text below into Excel.', starCol:'Star',
   pinCur:'Enter your current passcode.', prevMonth:m=>`Show ${m}`,
   tut1T:'Welcome to Weighly!', tut1B:'Log your weight once a day\nand see the trend.\n\nHere’s a quick tour of the main features.',
@@ -835,8 +843,8 @@ function forecast(){
 const r1 = v => Math.round(v * 10) / 10;
 function msList(g){
   const a = r1(toU(g.startW)), b = r1(toU(g.target)), step = U() === 'lb' ? 1 : 0.5;
-  const d = r1(Math.abs(a - b)), unit = U() === 'lb' ? 2 : 1;  // smallest gap between two celebrations
-  return (d >= 4 * unit ? [0.25, 0.5, 0.75] : d >= 2 * unit ? [0.5] : []).map(f => Math.round(Math.round((a + (b - a) * f) * 100) / 100 / step) * step);
+  const d = Math.abs(g.startW - g.target) + 1e-9;  // counted in kg, so kg and lb get the same number
+  return (d >= 4 ? [0.25, 0.5, 0.75] : d >= 2 ? [0.5] : []).map(f => Math.round(Math.round((a + (b - a) * f) * 100) / 100 / step) * step);
 }
 const msCount = (g, w) => msList(g).filter(v => g.target < g.startW ? r1(toU(w)) <= v : r1(toU(w)) >= v).length;
 const msBest = g => weightKeys().filter(k => k >= g.start).reduce((m, k) => Math.max(m, msCount(g, S.records[k].w)), 0);
@@ -963,10 +971,11 @@ function vList(){
   const v = (x, fn) => x == null ? '<span class="dash">–</span>' : fn(x);
   const wo = S.settings.items === 'w', n = UI.listN || 1, all = sortedKeys();
   const row = k => { const r = S.records[k];
-    return `<div class="swipe"><button class="delbtn" data-act="askDelete" data-k="${k}" tabindex="-1">${t('del')}</button>
+    const only = r.w == null && r.f == null && r.m == null, m2 = r.memo && !only;
+    return `<div class="swipe${m2 ? ' hasmemo' : ''}"><button class="delbtn" data-act="askDelete" data-k="${k}" tabindex="-1">${t('del')}</button>
       <button class="row-fg lgrid num${wo ? ' wo' : ''}${k === todayK() ? ' tdy' : ''}" data-act="editRow" data-k="${k}" aria-label="${esc(longDate(k))}">
         <span class="d"><span>${md(k)}<span class="${isWE(k) ? 'we' : 'dw'}">${wdOf(k)}${r.flag ? `<span class="dstar">${flagMark()}</span>` : ''}</span></span></span>
-        ${r.w == null && r.f == null && r.m == null && r.memo ? `<span class="lmemo">${esc(r.memo)}</span>` : `<span class="w">${v(r.w, x => fW(x))}</span>${wo ? '' : `<span>${v(r.f, x => x.toFixed(1))}</span><span>${v(r.m, x => fW(x))}</span>`}`}
+        ${m2 ? `<span class="lmemo2">${esc(r.memo)}</span>` : ''}${only && r.memo ? `<span class="lmemo">${esc(r.memo)}</span>` : `<span class="w">${v(r.w, x => fW(x))}</span>${wo ? '' : `<span>${v(r.f, x => x.toFixed(1))}</span><span>${v(r.m, x => fW(x))}</span>`}`}
       </button></div>`; };
   let body = '', yy = UI.listY, mm = UI.listM, any = false;
   for (let i = 0; i < n; i++) {
@@ -1156,7 +1165,7 @@ function vArchive(tabs){
   const sec = (title, html) => html ? `<span class="stitle">${title}</span>${html}` : '';
   return `
   <div class="top">${tabs}<button class="pill" data-act="newRange">${svg('plus')}${t('saveRange')}</button></div>
-  <p class="small" style="margin:-6px 4px 0">${t('archiveHint')}</p>
+  <p class="small" style="margin:0 4px">${t('archiveHint')}</p>
   ${sec(t('secLive'), live)}${sec(t('secGoals'), goals)}${sec(t('secPeriods'), periods)}
   ${!live && !goals && !periods ? `<p class="empty">${t('archiveEmpty')}</p>` : ''}
   ${live || goals || periods ? `<span class="small" style="padding:0 4px">${t('cardHint')}</span>` : ''}`;
@@ -1302,13 +1311,13 @@ function openRecord(k, mode){
         ${ed ? `<span class="din num" style="display:flex;align-items:center">${fullDate(k)}</span>` : dateField('rDate', k, `data-max="${tk}"`)}</div>
       <div style="display:flex;flex-direction:column;border-bottom:1px solid var(--line2);padding:6px 0 12px">
         <div class="frow" style="border:0;min-height:52px"><label for="rW">${t('weight')}</label>
-          <div class="unitin"><input class="nin main num" id="rW" maxlength="5" inputmode="decimal" autocomplete="off" placeholder="${ph}" value="${val(r.w)}"><span>${U()}</span></div></div>
+          <div class="unitin"><button type="button" class="nclr" tabindex="-1" aria-label="${t('clear')}">${svg('x')}</button><input class="nin main num" id="rW" maxlength="5" inputmode="decimal" autocomplete="off" placeholder="${ph}" value="${val(r.w)}"><span>${U()}</span></div></div>
         <p class="small" style="margin:2px 0 0">${t('sameTime')}</p>
       </div>
       ${S.settings.items === 'w' ? '' : `<div class="frow"><label for="rF">${t('fat')} <span class="opt">${t('optional')}</span></label>
-        <div class="unitin"><input class="nin num" id="rF" maxlength="4" inputmode="decimal" autocomplete="off" placeholder="–" value="${r.f == null ? '' : r.f.toFixed(1)}"><span>%</span></div></div>
+        <div class="unitin"><button type="button" class="nclr" tabindex="-1" aria-label="${t('clear')}">${svg('x')}</button><input class="nin num" id="rF" maxlength="4" inputmode="decimal" autocomplete="off" placeholder="–" value="${r.f == null ? '' : r.f.toFixed(1)}"><span>%</span></div></div>
       <div class="frow"><label for="rM" style="white-space:nowrap">${t('muscle')} <span class="opt">${t('optional')}</span></label>
-        <div class="unitin"><input class="nin num" id="rM" maxlength="5" inputmode="decimal" autocomplete="off" placeholder="–" value="${val(r.m)}"><span>${U()}</span></div></div>`}
+        <div class="unitin"><button type="button" class="nclr" tabindex="-1" aria-label="${t('clear')}">${svg('x')}</button><input class="nin num" id="rM" maxlength="5" inputmode="decimal" autocomplete="off" placeholder="–" value="${val(r.m)}"><span>${U()}</span></div></div>`}
       <div style="display:flex;flex-direction:column;gap:6px;padding-top:12px">
         <div style="display:flex;align-items:center;gap:10px"><label for="rMemo" class="flabel" style="flex:none;width:64px">${t('memo')}</label>
           <input class="tin" id="rMemo" maxlength="40" placeholder="${t('memoPh')}" value="${esc(r.memo || '')}">
@@ -1784,14 +1793,19 @@ function openFromWidget(url){ if (url && url.startsWith('weighly://record') && l
 msInit();
 try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render(true)); } catch(_) {}
 /* Keep number phrases whole when text wraps: "0.5~1kg이에요." or "58.2kg" never split across lines. */
+new MutationObserver(() => document.querySelectorAll('input.nin').forEach(el => { const b = el.parentElement.querySelector('.nclr'); if (b && b.hidden === !!(el.value || el.dataset.old)) syncClr(el); })).observe(document.body, { childList:true, subtree:true });
+const syncClr = el => { const b = el.parentElement && el.parentElement.querySelector('.nclr'); if (b) b.hidden = !(el.value || el.dataset.old); };
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.nclr'); if (!b) return;
+  const el = b.parentElement.querySelector('input'); el.value = ''; if (el.dataset.old != null) { el.setAttribute('placeholder', el.dataset.ph != null ? el.dataset.ph : '–'); delete el.dataset.old; } b.hidden = true; });
+document.addEventListener('input', e => { if (e.target.matches && e.target.matches('input.nin')) syncClr(e.target); });
 /* Tapping a number field empties it so you type from scratch; the old value waits as gray placeholder text
    and comes back if you leave the field without typing anything. */
 document.addEventListener('focusin', e => { const el = e.target; if (!el.matches || !el.matches('input.nin') || !el.value) return;
-  el.dataset.old = el.value; el.dataset.ph = el.getAttribute('placeholder') || ''; el.setAttribute('placeholder', el.value); el.value = ''; });
+  el.dataset.old = el.value; el.dataset.ph = el.getAttribute('placeholder') || ''; el.setAttribute('placeholder', el.value); el.value = ''; syncClr(el); });
 document.addEventListener('submit', () => { const el = document.activeElement; if (el && el.matches && el.matches('input.nin') && el.dataset.old != null && el.value === '') el.value = el.dataset.old; }, true);
 document.addEventListener('focusout', e => { const el = e.target; if (!el.matches || !el.matches('input.nin') || el.dataset.old == null) return;
   if (el.value === '') { el.value = el.dataset.old; el.dispatchEvent(new Event('input', { bubbles:true })); }
-  el.setAttribute('placeholder', el.dataset.ph); delete el.dataset.old; delete el.dataset.ph; });
+  el.setAttribute('placeholder', el.dataset.ph); delete el.dataset.old; delete el.dataset.ph; syncClr(el); });
 const NW_RE = /[−+\-]?\d+(?:[.,]\d+)?\s?(?:[~–]\s?\d+(?:[.,]\d+)?\s?)?(?:kg|lb|%|cm)?(?:[가-힣]+)?[.,!?)]*/g;
 function nwText(root){
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => {
@@ -1827,7 +1841,7 @@ document.addEventListener('touchend', e => { if (!swp) return; const s = swp; sw
 /* Keep the app at a fixed scale: block pinch and double-tap zoom. */
 ['gesturestart','gesturechange','gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive:false }));
 document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive:false });
-let lastTouchEnd = 0; document.addEventListener('touchend', e => { const n = Date.now(); if (n - lastTouchEnd < 320 && !e.target.closest('input,textarea')) e.preventDefault(); lastTouchEnd = n; }, { passive:false });
+let lastTouchEnd = 0; document.addEventListener('touchend', e => { const n = Date.now(); if (n - lastTouchEnd < 320 && !e.target.closest('input,textarea,.nclr')) e.preventDefault(); lastTouchEnd = n; }, { passive:false });
 document.addEventListener('dblclick', e => e.preventDefault(), { passive:false });
 render();
 checkGoal(true);
