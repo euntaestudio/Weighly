@@ -155,7 +155,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .gline{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:15px}
 .gline>span:last-child{margin-left:auto;white-space:nowrap}
-.gline .gsince{flex-basis:100%;font-size:13px;margin-bottom:2px}
+.gline .gsince{flex-basis:100%;font-size:13px;margin-bottom:1px}
 .bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
 .barwrap{position:relative;width:100%;margin-top:6px}
@@ -164,8 +164,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .c-mstxt{fill:var(--sub);font-size:10px;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
 .c-mstxt.on{fill:var(--accent);font-weight:600}
 .c-mshit{fill:var(--accent);stroke:var(--bg);stroke-width:2}
-.msdot{position:absolute;top:50%;width:12px;height:12px;box-sizing:border-box;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--accent);background:var(--card);box-shadow:0 0 0 2px var(--card);text-decoration:none}
-.msdot.on{background:var(--accent)}
+.c-burst{stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;fill:none}
+.msdot{position:absolute;top:50%;width:6px;height:6px;transform:translate(-50%,-50%);border-radius:50%;background:var(--faint);text-decoration:none}
+.msdot.on{background:var(--card)}
 .accent{color:var(--accent)}
 .goal{display:flex;flex-direction:column;gap:12px;border:0;text-align:left;width:100%}
 .nw{white-space:nowrap}
@@ -464,7 +465,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.25';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.26';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:p=>`지금 ${p}% 왔어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -822,12 +823,12 @@ function forecast(){
   if (days > 365) return null;
   return { date:addDays(tk, days), n };
 }
-/* Milestones: 25/50/75% of the way, rounded to 0.5kg (1lb). None when the goal is under 2kg. */
+/* Milestones, rounded to 0.5kg (1lb): goal of 4kg+ = 25/50/75%, 2kg+ = 50% only, under 2kg = none (lb: 8 / 4). */
 const r1 = v => Math.round(v * 10) / 10;
 function msList(g){
-  if (Math.abs(g.startW - g.target) < 2 - 1e-9) return [];
   const a = r1(toU(g.startW)), b = r1(toU(g.target)), step = U() === 'lb' ? 1 : 0.5;
-  return [0.25, 0.5, 0.75].map(f => Math.round(Math.round((a + (b - a) * f) * 100) / 100 / step) * step);
+  const d = r1(Math.abs(a - b)), unit = U() === 'lb' ? 2 : 1;  // smallest gap between two celebrations
+  return (d >= 4 * unit ? [0.25, 0.5, 0.75] : d >= 2 * unit ? [0.5] : []).map(f => Math.round(Math.round((a + (b - a) * f) * 100) / 100 / step) * step);
 }
 const msCount = (g, w) => msList(g).filter(v => g.target < g.startW ? r1(toU(w)) <= v : r1(toU(w)) >= v).length;
 const msBest = g => weightKeys().filter(k => k >= g.start).reduce((m, k) => Math.max(m, msCount(g, S.records[k].w)), 0);
@@ -845,8 +846,8 @@ function msDots(g){
 }
 /* g.msHit = how many milestones were ever passed. Dots stay filled and each one is celebrated once. */
 function msInit(){
-  const g = S.goal; if (!g || g.msHit != null) return;
-  g.msHit = msBest(g); delete g.msKg; persist();
+  const g = S.goal; if (!g || g.msV === 2) return;
+  g.msHit = msBest(g); g.msV = 2; delete g.msKg; persist();
 }
 function msCheck(){
   const g = S.goal; if (!g) return;
@@ -995,9 +996,11 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
   if (ms) vals.push(...ms.list);
   let mn = Math.min(...vals), mx = Math.max(...vals);
   const pd = Math.max((mx - mn) * 0.18, 0.3); mn -= pd; mx += pd;
+  const tk5 = unitLbl === 'lb' ? 10 : 5;
+  if (ms) { mn = Math.floor((Math.min(...vals) - 0.3) / tk5) * tk5; mx = Math.ceil((Math.max(...vals) + 0.3) / tk5) * tk5; }  // goal popup: fixed 5kg (10lb) grid
   const X = k => Lm + (diffDays(k0, k) / span) * (W - Lm - Rm);
   const Y = v => Tm + (mx - v) / (mx - mn) * (H - Tm - Bm);
-  const ticks = [mx, (mx + mn) / 2, mn];
+  const ticks = ms ? Array.from({ length:Math.round((mx - mn) / tk5) + 1 }, (_, i) => mn + i * tk5) : [mx, (mx + mn) / 2, mn];
   CHARTS[cid] = { W, unit:unitLbl, pts:pts.map(p => ({ k:p[0], v:p[1], x:X(p[0]), y:Y(p[1]) })) };
   let s = `<svg id="${cid}" class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(md(pts[0][0]) + ' ' + pts[0][1].toFixed(1) + ' → ' + md(pts[pts.length-1][0]) + ' ' + pts[pts.length-1][1].toFixed(1) + unitLbl)}">`;
   ticks.forEach(v => { const yy = Y(v).toFixed(1); s += `<line class="c-grid" x1="${Lm}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/><text class="c-lab" x="${Lm - 10}" y="${(+yy + 3.5).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`; });
@@ -1012,7 +1015,7 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
   if (target != null) { const ty = Y(target).toFixed(1);
     s += `<line class="c-goal" x1="${Lm}" y1="${ty}" x2="${W - Rm}" y2="${ty}"/><text class="c-goaltxt" x="${Lm + 4}" y="${(+ty - 5).toFixed(1)}">${esc(t('goalLine', target.toFixed(1)))}</text>`; }
   if (ms) ms.list.forEach((v, i) => { const on = i < ms.hit ? ' on' : '', yy = Y(v).toFixed(1);
-    s += `<line class="c-ms${on}" x1="${Lm}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/><text class="c-mstxt${on}" x="${Lm + 4}" y="${(+yy - 4).toFixed(1)}">${(i + 1) * 25}% · ${v.toFixed(1)}${on ? ' ✓' : ''}</text>`; });
+    s += `<line class="c-ms${on}" x1="${Lm}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/><text class="c-mstxt${on}" x="${Lm + 4}" y="${(+yy - 4).toFixed(1)}">${v.toFixed(1)}</text>`; });
   const line = pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ');
   const lx = X(pts[pts.length-1][0]), ly = Y(pts[pts.length-1][1]);
   s += `<path class="c-area" d="M${X(pts[0][0]).toFixed(1)},${H - Bm} L${line.replace(/ /g, ' L')} L${lx.toFixed(1)},${H - Bm} Z"/>`;
@@ -1025,7 +1028,10 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
   const dotR = span <= 8 ? 3.5 : 2.2, endR = span <= 8 ? 5 : span <= 31 ? 4 : 3;
   if (!ms && span <= 31 && pts.length <= 31) pts.slice(0, -1).forEach(p => { s += `<circle class="c-dot" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="${dotR}"/>`; });
   if (ms) ms.list.slice(0, ms.hit).forEach(v => { const p = pts.find(q => ms.down ? r1(q[1]) <= v : r1(q[1]) >= v);  // first day each milestone was reached
-    if (p) s += `<circle class="c-mshit" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4.5"/>`; });
+    if (!p) return;
+    const x = X(p[0]), y = Y(p[1]);
+    let rays = ''; for (let i = 0; i < 8; i++) { const c = Math.cos(i * Math.PI / 4), n = Math.sin(i * Math.PI / 4), r2 = i % 2 ? 10.5 : 13; rays += `M${(x + c * 7).toFixed(1)},${(y + n * 7).toFixed(1)}L${(x + c * r2).toFixed(1)},${(y + n * r2).toFixed(1)}`; }
+    s += `<path class="c-burst" d="${rays}"/><circle class="c-mshit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`; });
   s += `<circle class="c-end" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${endR}"/>`;
   s += `<text class="c-val" x="${Math.min(lx, W - Rm - 4).toFixed(1)}" y="${(ly > H/2 ? ly - 10 : ly + 20).toFixed(1)}" text-anchor="end">${pts[pts.length-1][1].toFixed(1)}</text>`;
   const mid = addDays(k0, Math.round(span / 2));
