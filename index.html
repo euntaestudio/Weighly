@@ -12,7 +12,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<style>:root{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+<style>:root{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}.goalextra{background:var(--bg);border-radius:14px;padding:12px 14px;line-height:1.5}
+</style>
 <title>Weighly</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -455,9 +456,11 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.20';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.21';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
+  fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개의 흐름으로 계산한 예상이에요. 실제와 다를 수 있어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
+  msNext:(v, r)=>`다음 중간 목표: ${v} (${r} 남음)`, msDone:v=>`중간 목표 ${v} 달성! 잘하고 있어요.`, msDoneHide:'중간 목표 달성! 잘하고 있어요.',
   tabHome:'홈', tabCal:'캘린더', tabList:'목록', tabChart:'그래프', tabSet:'설정',
   today:'오늘', latest:'최근 기록', relToday:'오늘', relYest:'어제',
   vsPrev:d=>`지난 기록보다 ${d}`, noRecord:'아직 기록이 없어요.', recordToday:'오늘 몸무게 기록하기',
@@ -529,6 +532,8 @@ ko:{
   contactBody:'문의, 오류 제보, 기능 제안을 보내주세요.', contactAddr:'euntaestudio@gmail.com'
 },
 en:{
+  fcAt:d=>`At this pace, you could reach your goal around ${d}.`, fcNote:n=>`An estimate from the trend of ${n} entries in the last 4 weeks. Actual results may differ.`, fcNone:'Your current trend isn’t enough to estimate a date.',
+  msNext:(v, r)=>`Next milestone: ${v} (${r} to go)`, msDone:v=>`You passed ${v}. Nice work!`, msDoneHide:'Milestone reached. Nice work!',
   tabHome:'Home', tabCal:'Calendar', tabList:'List', tabChart:'Charts', tabSet:'Settings',
   today:'Today', latest:'Latest', relToday:'today', relYest:'yesterday',
   vsPrev:d=>`${d} from last entry`, noRecord:'No entries yet.', recordToday:'Log today’s weight',
@@ -786,10 +791,62 @@ function checkGoal(onlyEnd){
       return;
     }
   }
+  if (!onlyEnd && !(g.end && todayK() > g.end)) msCheck();
   if (g.end && todayK() > g.end) {
     archiveGoal('ended', g.end);
     dialog(t('endedTitle'), t('endedText'), [{label:t('ok')}, {label:t('newGoal'), kind:'go', fn:openGoal}]);
   }
+}
+
+/* ---------- forecast & milestones (Plus candidates in the app version) ---------- */
+/* Straight-line fit of the last 28 days. null = show nothing, {none:true} = flat or moving away. */
+function forecast(){
+  const g = S.goal; if (!g) return null;
+  const tk = todayK(), from = addDays(tk, -27), ks = weightKeys().filter(k => k >= from && k <= tk);
+  if (ks.length < 8) return null;
+  const xs = ks.map(k => diffDays(from, k)), ys = ks.map(k => S.records[k].w), n = ks.length;
+  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+  let up = 0, down = 0; for (let i = 0; i < n; i++) { up += (xs[i] - mx) * (ys[i] - my); down += (xs[i] - mx) ** 2; }
+  const slope = up / down, dir = g.target < g.startW ? -1 : 1;
+  if (slope * dir * 7 < 0.05) return { none:true };  // under 0.05kg a week counts as flat
+  const days = Math.ceil((g.target - (my + slope * (27 - mx))) / slope);
+  if (days < 1) return { none:true };  // trend line is already past the target but the latest entry isn't
+  if (days > 365) return null;
+  return { date:addDays(tk, days), n };
+}
+const MS_STEP = () => U() === 'lb' ? 2 : 1;
+const r1 = v => Math.round(v * 10) / 10;
+/* How far w has moved from the start toward the target, in the current unit. */
+const msProg = (g, w) => r1((r1(toU(g.startW)) - r1(toU(w))) * (g.target < g.startW ? 1 : -1));
+const msCount = (g, w) => Math.max(0, Math.floor(msProg(g, w) / MS_STEP() + 1e-9));
+const msAt = (g, i) => r1(toU(g.startW)) + (g.target < g.startW ? -1 : 1) * i * MS_STEP();
+const msBefore = (g, i) => i * MS_STEP() < msProg(g, g.target) - 1e-9;  // the final target isn't a milestone
+function msNext(){
+  const g = S.goal; if (!g) return null;
+  const lw = latestW(), cur = lw && lw.k >= g.start ? lw.w : g.startW, i = msCount(g, cur) + 1;
+  if (!msBefore(g, i)) return null;
+  return { v:msAt(g, i), left:Math.abs(r1(toU(cur)) - msAt(g, i)) };
+}
+/* g.msKg = furthest milestone already passed (kg), so the same one is never celebrated twice. */
+function msInit(){
+  const g = S.goal; if (!g || g.msKg != null) return;
+  g.msKg = weightKeys().filter(k => k >= g.start).reduce((m, k) => Math.max(m, fromU(msCount(g, S.records[k].w) * MS_STEP())), 0);
+  persist();
+}
+function msCheck(){
+  const g = S.goal, lw = latestW(); if (!g || !lw || lw.k < g.start) return;
+  let i = msCount(g, lw.w); while (i > 0 && !msBefore(g, i)) i--;
+  const kg = fromU(i * MS_STEP()); if (!i || kg <= (g.msKg || 0) + 0.05) return;
+  g.msKg = kg; persist();
+  dialog(S.settings.hideNum ? t('msDoneHide') : t('msDone', msAt(g, i).toFixed(1) + U()), '', []);
+  const box = document.querySelector('.dlgwrap:last-of-type') || [...document.querySelectorAll('.dlgwrap')].pop();
+  if (box) { box.addEventListener('click', e => { e.stopPropagation(); box.remove(); }); const h = box.querySelector('h3'); h.style.textAlign = 'center'; h.style.margin = '0'; box.querySelector('.dacts').remove(); }
+}
+function goalExtras(){
+  const f = forecast(), m = msNext();
+  const fc = !f ? '' : f.none ? `<p style="margin:0">${t('fcNone')}</p>` : `<p style="margin:0">${t('fcAt', ymd(f.date))}</p><p class="small" style="margin:4px 0 0">${t('fcNote', f.n)}</p>`;
+  const ms = m ? `<p class="num" style="margin:${fc ? '10px' : '0'} 0 0">${t('msNext', m.v.toFixed(1) + U(), m.left.toFixed(1) + U())}</p>` : '';
+  return fc || ms ? `<div class="goalextra">${fc}${ms}</div>` : '';
 }
 
 /* ---------- views ---------- */
@@ -1312,7 +1369,7 @@ function openGoal(){
       if (Math.abs(tv - sw) < 0.05) return fail(t('errSame'));
       if (end && end <= tk) return fail(t('errEnd'));
       S.goal = { title:(sh.querySelector('#gN').value || '').trim(), start:sk, startW:Math.round(sw * 100) / 100, target:Math.round(tv * 100) / 100, end:end || null };
-      persist(); closeSheet(); render(true); checkGoal();
+      msInit(); persist(); closeSheet(); render(true); checkGoal();
     });
   });
 }
@@ -1386,6 +1443,7 @@ function openLive(){
       <div class="stat" style="background:var(--bg)"><span class="small">${t('stEnd')}</span><b>${fWU(cur)}</b></div>
       <div class="stat" style="background:var(--bg)"><span class="small">${t('stChange')}</span><b>${fDelta(cur - g.startW)}</b></div>
     </div>
+    ${goalExtras()}
     <div style="display:flex;gap:10px">
       <button class="secondary" data-act="openGoal">${t('edit')}</button>
       <button class="secondary danger" data-act="removeGoal">${t('del')}</button>
@@ -1534,7 +1592,7 @@ function doImport(){
   if (!d || typeof d.records !== 'object') { err.textContent = t('importErr'); err.hidden = false; return; }
   dialog(t('importQ'), t('importB'), [{label:t('cancel')}, {label:t('importDo'), kind:'go', fn:() => {
     const keep = { lock:S.settings.lock, pin:S.settings.pin };
-    S = normalize(d); S.sample = false; Object.assign(S.settings, keep); persist(); closeSheet(); render(); toast(t('imported')); }}]);
+    S = normalize(d); S.sample = false; Object.assign(S.settings, keep); msInit(); persist(); closeSheet(); render(); toast(t('imported')); }}]);
 }
 
 /* ---------- PIN / lock ---------- */
@@ -1668,6 +1726,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (document.querySelector('.dpinline')) dpClose(); else if (document.querySelector('.dlgwrap')) closeDialog(); else if (!layer.hidden) closeSheet(); } });
 
 /* ---------- boot ---------- */
+msInit();
 try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render(true)); } catch(_) {}
 /* Keep number phrases whole when text wraps: "0.5~1kg이에요." or "58.2kg" never split across lines. */
 /* Tapping a number field empties it so you type from scratch; the old value waits as gray placeholder text
