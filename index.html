@@ -101,7 +101,8 @@
 .zw.sz{gap:16px}
 [hidden]{display:none!important}
 html,body{height:100%;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;-webkit-tap-highlight-color:transparent;overflow:hidden}
+body{word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;-webkit-tap-highlight-color:transparent;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -201,6 +202,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .day.today .n{border:1.5px solid var(--fg)}
 .day .wv{font-size:11px;font-weight:600;color:var(--fg)}
 .day .dt{width:6px;height:6px;border-radius:3px;background:var(--accent);margin-top:4px}
+/* memo only, no weight */
+.day .mm{width:10px;height:2px;border-radius:1px;background:var(--sub);margin-top:9px}
+.fmsp{width:14px;flex:none}
+.row-fg .lmemo{grid-column:2 / -1;color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .day .n{position:relative}
 .day .fl{position:absolute;top:3px;left:calc(100% - 5px);color:var(--accent);display:flex}
 .day .fl svg{width:14px;height:14px;fill:currentColor}
@@ -468,7 +473,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.28';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.29';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -934,11 +939,11 @@ function vCal(){
   for (let d = 1; d <= nd; d++) {
     const k = y + '-' + pad(m + 1) + '-' + pad(d), r = S.records[k], fut = k > tk;
     if (r && r.w != null) cnt++;
-    if (r && r.flag) flags.push(k);
+    if (r && (r.flag || r.memo)) flags.push(k);
     const we = isWE(k) && !fut ? ' we' : '';
     cells += `<button class="day${k === tk ? ' today' : ''}${we}" data-act="dayTap" data-k="${k}" ${fut ? 'disabled' : ''} aria-label="${esc(longDate(k) + (r && r.w != null ? ' ' + fWU(r.w) : '') + (r && r.memo ? ' · ' + r.memo : ''))}">
       <span class="n num">${d}${r && r.flag ? `<span class="fl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.7 5.4 2.9 7.6 8.5 8.5-5.6.9-7.8 3.1-8.5 8.5-.7-5.4-2.9-7.6-8.5-8.5 5.6-.9 7.8-3.1 8.5-8.5z"/></svg></span>` : ''}</span>
-      ${r && r.w != null ? (showNum ? `<span class="wv num">${fW(r.w)}</span>` : '<span class="dt"></span>') : ''}
+      ${r && r.w != null ? (showNum ? `<span class="wv num">${fW(r.w)}</span>` : '<span class="dt"></span>') : r && r.memo ? '<span class="mm"></span>' : ''}
     </button>`;
   }
   return `
@@ -949,7 +954,7 @@ function vCal(){
   </div>
   <div class="calinfo">
     <span style="font-size:14px;font-weight:600">${t('monthCount', cnt)}</span>
-    ${flags.length ? `<div class="flaglist">${flags.map(k => `<button class="flagitem" data-act="dayTap" data-k="${k}">${flagMark()}<span class="num">${fullDate(k)}</span> · ${esc(S.records[k].memo || t('flagDefault'))}</button>`).join('')}</div>` : ''}
+    ${flags.length ? `<div class="flaglist">${flags.map(k => `<button class="flagitem" data-act="dayTap" data-k="${k}">${S.records[k].flag ? flagMark() : '<span class="fmsp"></span>'}<span class="num">${fullDate(k)}</span> · ${esc(S.records[k].memo || t('flagDefault'))}</button>`).join('')}</div>` : ''}
   </div>
   <span class="small foothint">${t('calHint')}</span>`;
 }
@@ -961,7 +966,7 @@ function vList(){
     return `<div class="swipe"><button class="delbtn" data-act="askDelete" data-k="${k}" tabindex="-1">${t('del')}</button>
       <button class="row-fg lgrid num${wo ? ' wo' : ''}${k === todayK() ? ' tdy' : ''}" data-act="editRow" data-k="${k}" aria-label="${esc(longDate(k))}">
         <span class="d"><span>${md(k)}<span class="${isWE(k) ? 'we' : 'dw'}">${wdOf(k)}${r.flag ? `<span class="dstar">${flagMark()}</span>` : ''}</span></span></span>
-        <span class="w">${v(r.w, x => fW(x))}</span>${wo ? '' : `<span>${v(r.f, x => x.toFixed(1))}</span><span>${v(r.m, x => fW(x))}</span>`}
+        ${r.w == null && r.f == null && r.m == null && r.memo ? `<span class="lmemo">${esc(r.memo)}</span>` : `<span class="w">${v(r.w, x => fW(x))}</span>${wo ? '' : `<span>${v(r.f, x => x.toFixed(1))}</span><span>${v(r.m, x => fW(x))}</span>`}`}
       </button></div>`; };
   let body = '', yy = UI.listY, mm = UI.listM, any = false;
   for (let i = 0; i < n; i++) {
@@ -1811,13 +1816,13 @@ function fixShortLines(root){ const els = root.matches && root.matches(ORPH) ? [
   els.forEach(el => { if (!el.offsetParent || el.closest('.cheer') || el.style.letterSpacing) return; if (!lastLineShort(el)) return;
     for (const ls of ['-0.01em', '-0.02em', '-0.03em']) { el.style.letterSpacing = ls; if (!lastLineShort(el)) return; } el.style.letterSpacing = ''; }); }
 try { new MutationObserver(ms => { for (const m of ms) m.addedNodes.forEach(n => { if (n.nodeType === 1) { nwText(n); requestAnimationFrame(() => fixShortLines(n)); } else if (n.nodeType === 3 && n.parentElement) nwText(n.parentElement); }); }).observe(document.body, { childList:true, subtree:true }); nwText(document.body); } catch(_) {}
-/* Swipe left/right on the Calendar tab or in a date picker to change month (left = next, right = previous). */
+/* Swipe left/right on the Calendar tab, the List tab (outside rows, which swipe to delete) or in a date picker to change month (left = next, right = previous). */
 let swp = null;
-document.addEventListener('touchstart', e => { if (e.touches.length !== 1) { swp = null; return; } const tg = e.target, inDp = tg.closest && tg.closest('.dpinline'), inCal = UI.tab === 'cal' && tg.closest && tg.closest('#view') && !document.querySelector('.sheet.open, .sheetwrap.open');
+document.addEventListener('touchstart', e => { if (e.touches.length !== 1) { swp = null; return; } const tg = e.target, inDp = tg.closest && tg.closest('.dpinline'), inCal = (UI.tab === 'cal' || (UI.tab === 'list' && !(tg.closest && tg.closest('.swipe')))) && tg.closest && tg.closest('#view') && !document.querySelector('.sheet.open, .sheetwrap.open');
   if ((!inDp && !inCal) || (tg.closest && tg.closest('.dpov'))) { swp = null; return; } swp = { x:e.touches[0].clientX, y:e.touches[0].clientY, dp:!!inDp, t:Date.now() }; }, { passive:true });
 document.addEventListener('touchend', e => { if (!swp) return; const s = swp; swp = null; const tch = e.changedTouches[0], dx = tch.clientX - s.x, dy = tch.clientY - s.y;
   if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - s.t > 800) return;
-  const v = dx < 0 ? '1' : '-1', btn = s.dp ? document.querySelector(`.dpinline [data-act="dpNav"][data-v="${v}"]`) : document.querySelector(`[data-act="monNav"][data-ctx="cal"][data-v="${v}"]`);
+  const v = dx < 0 ? '1' : '-1', btn = s.dp ? document.querySelector(`.dpinline [data-act="dpNav"][data-v="${v}"]`) : document.querySelector(`[data-act="monNav"][data-ctx="${UI.tab === 'list' ? 'list' : 'cal'}"][data-v="${v}"]`);
   if (btn && !btn.disabled) btn.click(); }, { passive:true });
 /* Keep the app at a fixed scale: block pinch and double-tap zoom. */
 ['gesturestart','gesturechange','gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive:false }));
