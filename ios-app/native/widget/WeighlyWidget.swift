@@ -41,12 +41,18 @@ struct Spark: Shape {
     }
 }
 
+func dayKey(_ date: Date) -> String {
+    let f = DateFormatter()
+    f.dateFormat = "yyyy-MM-dd"
+    f.locale = Locale(identifier: "en_US_POSIX")
+    return f.string(from: date)
+}
+
 struct WidgetView: View {
     let entry: Entry
     var body: some View {
         let d = entry.data
-        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.locale = Locale(identifier: "en_US_POSIX")
-        let isToday = d?.date == f.string(from: entry.date)
+        let isToday = d?.date == dayKey(entry.date)
         let en = d?.lang == "en"
         VStack(alignment: .leading, spacing: 4) {
             Text(isToday ? (en ? "Today" : "오늘") : (en ? "Latest" : "최근 기록")).font(.caption).foregroundStyle(.secondary)
