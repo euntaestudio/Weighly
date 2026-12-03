@@ -120,6 +120,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .hdate{height:34px;display:flex;align-items:center}
 .zw:has(.homebody){flex:1 0 auto}
 .homebody{display:flex;flex-direction:column;gap:18px;flex:1}
+/* equal space above the note, between note and cheer, and below the cheer */
+.homelow{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin:-18px 0 calc(-40px / var(--z,1))}
+.view[data-fit] .homelow{margin-top:-12px}
+.view[data-fit="3"] .homelow{margin-top:-8px}
 .cheerwrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:56px;margin:-18px 0 calc(-40px / var(--z,1))}
 .homebody .hero{padding-top:24px;padding-bottom:22px}
 .homebody .cheer{margin-top:0}
@@ -329,7 +333,12 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .chip{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px}
 .chip[aria-pressed="true"]{background:var(--btn);color:var(--btnFg);border-color:var(--btn);font-weight:600}
 /* lines up with the first Archive card */
-.chips + .chartcard{margin-top:35px}
+/* Change and Archive share one header height, so their first white cards line up:
+   Archive = hint box 50 + gap 14 + section title 30 + gap 14; Change = chip box 94 + gap 14. */
+.subhd{height:50px;padding-top:10px;box-sizing:border-box;display:flex;align-items:center;flex:none}  /* padding matches the section title's, so the hint sits halfway */
+.stitle{height:30px;box-sizing:border-box;line-height:20px;white-space:nowrap;overflow:hidden}
+.chipwrap{height:94px;display:flex;flex-direction:column;justify-content:center;flex:none}
+.view[data-fit] .chipwrap{height:98px}
 .chartcard{background:var(--card);border-radius:20px;padding:16px 12px 14px;display:flex;flex-direction:column;gap:12px}
 .chartcard svg{width:100%;height:auto;display:block}
 .periods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--bg);border-radius:12px;padding:4px}
@@ -481,7 +490,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.30';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.31';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -521,7 +530,7 @@ ko:{
   change:'변화', archive:'보관함', graph:'그래프', table:'표',
   p7:'1주', p30:'1개월', p90:'3개월', p182:'6개월', p365:'1년',
   periodChange:'기간 변화', avg:'평균', min:'최저', notEnough:'이 기간에는 그래프를 그릴 기록이 부족해요.', noData:'이 기간에는 기록이 없어요.',
-  saveRange:'카드 추가', archiveHint:'목표가 끝나면 자동으로 저장돼요.<br>원하는 기간을 직접 저장할 수도 있어요.',
+  saveRange:'카드 추가', archiveHint:'목표가 끝나면 자동으로 저장돼요. 원하는 기간을 직접 저장할 수도 있어요.',
   inProgress:'진행 중', achieved:'목표 달성', ended:'기간 종료', manual:'저장한 기간', secLive:'진행 중인 목표', secGoals:'지난 목표', secPeriods:'저장한 기간', rangeQ:(w, lo, hi, u)=>`${w} 값을 다시 확인해 주세요.\n${lo}~${hi}${u} 사이로 입력할 수 있어요.`,
   rangeName:'이름', rangeNamePh:'예: 운동 시작 후 3개월', from:'시작일', to:'종료일',
   errRange:'기간을 다시 확인해 주세요.', errNoData:'이 기간에는 몸무게 기록이 없어요.', errName:'이름을 적어 주세요.',
@@ -923,8 +932,8 @@ function vHome(){
     <button class="primary" style="margin-top:18px" data-act="recordToday">${t('recordToday')}</button>
   </section>
   ${goalHtml}
-  <p class="small" style="margin:-6px 4px 0">${t('paceNote')}<br>${t('paceSrc')}</p>
-  <div class="cheerwrap"><p class="cheer" style="margin:0">${cheer}</p></div></div>`;
+  <div class="homelow"><p class="small" style="margin:0 4px">${t('paceNote')}<br>${t('paceSrc')}</p>
+  <p class="cheer" style="margin:0">${cheer}</p></div></div>`;
 }
 
 function ymBar(ctx, y, m, right){
@@ -961,7 +970,6 @@ function vCal(){
     <div class="days">${cells}</div>
   </div>
   <div class="calinfo">
-    <span style="font-size:14px;font-weight:600">${t('monthCount', cnt)}</span>
     ${flags.length ? `<div class="flaglist">${flags.map(k => `<button class="flagitem" data-act="dayTap" data-k="${k}">${S.records[k].flag ? flagMark() : '<span class="fmsp"></span>'}<span class="num">${fullDate(k)}</span> · ${esc(S.records[k].memo || t('flagDefault'))}</button>`).join('')}</div>` : ''}
   </div>
   <span class="small foothint">${t('calHint')}</span>`;
@@ -1125,7 +1133,7 @@ function vChart(){
   return `
   <div class="top">${tabs}
     <div class="seg eq" style="width:140px"><button data-act="chartMode" data-v="graph" aria-pressed="${UI.chartMode === 'graph'}">${t('graph')}</button><button data-act="chartMode" data-v="table" aria-pressed="${UI.chartMode === 'table'}">${t('table')}</button></div></div>
-  ${S.settings.items === 'w' ? '' : `<div class="chips">${['w','f','m'].map(x => `<button class="chip" data-act="metric" data-v="${x}" aria-pressed="${met === x}">${t(x === 'w' ? 'weight' : x === 'f' ? 'fat' : 'muscle')}</button>`).join('')}</div>`}
+  <div class="chipwrap">${S.settings.items === 'w' ? '' : `<div class="chips">${['w','f','m'].map(x => `<button class="chip" data-act="metric" data-v="${x}" aria-pressed="${met === x}">${t(x === 'w' ? 'weight' : x === 'f' ? 'fat' : 'muscle')}</button>`).join('')}</div>`}</div>
   <div class="chartcard">
     <div class="row" style="padding:0 6px;align-items:center"><button class="rangebtn num" data-act="chartRange" data-a="${k0}" data-b="${k1}" aria-label="${t('rangeTitle')}">${ymd(k0)} – ${ymd(k1)}${svg('down')}</button><div style="display:flex;align-items:center;gap:10px">${UI.chartMode === 'table' ? '' : `<button class="avgtog" data-act="avgTog" aria-pressed="${S.settings.avgLine !== false}"><i></i>${t('avg7')}</button>`}</div></div>
     ${UI.chartMode === 'table' ? '' : body}
@@ -1165,7 +1173,7 @@ function vArchive(tabs){
   const sec = (title, html) => html ? `<span class="stitle">${title}</span>${html}` : '';
   return `
   <div class="top">${tabs}<button class="pill" data-act="newRange">${svg('plus')}${t('saveRange')}</button></div>
-  <p class="small" style="margin:0 4px">${t('archiveHint')}</p>
+  <div class="subhd"><p class="small" style="margin:0 4px">${t('archiveHint')}</p></div>
   ${sec(t('secLive'), live)}${sec(t('secGoals'), goals)}${sec(t('secPeriods'), periods)}
   ${!live && !goals && !periods ? `<p class="empty">${t('archiveEmpty')}</p>` : ''}
   ${live || goals || periods ? `<span class="small" style="padding:0 4px">${t('cardHint')}</span>` : ''}`;
