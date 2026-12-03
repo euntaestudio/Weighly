@@ -165,7 +165,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .c-mstxt.on{fill:var(--accent);font-weight:600}
 .c-mshit{fill:var(--accent);stroke:var(--bg);stroke-width:2}
 .c-burst{stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;fill:none}
-.msdot{position:absolute;top:50%;width:6px;height:6px;transform:translate(-50%,-50%);border-radius:50%;background:var(--faint);text-decoration:none}
+.msdot{position:absolute;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:var(--faint);text-decoration:none}
 .msdot.on{background:var(--card)}
 .accent{color:var(--accent)}
 .goal{display:flex;flex-direction:column;gap:12px;border:0;text-align:left;width:100%}
@@ -465,7 +465,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.26';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.27';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:p=>`지금 ${p}% 왔어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -996,7 +996,8 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
   if (ms) vals.push(...ms.list);
   let mn = Math.min(...vals), mx = Math.max(...vals);
   const pd = Math.max((mx - mn) * 0.18, 0.3); mn -= pd; mx += pd;
-  const tk5 = unitLbl === 'lb' ? 10 : 5;
+  // 5kg (10lb) steps; 1kg (2lb) when everything fits within 5kg (10lb)
+  const lbu = unitLbl === 'lb', tk5 = Math.max(...vals) - Math.min(...vals) < (lbu ? 10 : 5) ? (lbu ? 2 : 1) : (lbu ? 10 : 5);
   if (ms) { mn = Math.floor((Math.min(...vals) - 0.3) / tk5) * tk5; mx = Math.ceil((Math.max(...vals) + 0.3) / tk5) * tk5; }  // goal popup: fixed 5kg (10lb) grid
   const X = k => Lm + (diffDays(k0, k) / span) * (W - Lm - Rm);
   const Y = v => Tm + (mx - v) / (mx - mn) * (H - Tm - Bm);
@@ -1030,7 +1031,7 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
   if (ms) ms.list.slice(0, ms.hit).forEach(v => { const p = pts.find(q => ms.down ? r1(q[1]) <= v : r1(q[1]) >= v);  // first day each milestone was reached
     if (!p) return;
     const x = X(p[0]), y = Y(p[1]);
-    let rays = ''; for (let i = 0; i < 8; i++) { const c = Math.cos(i * Math.PI / 4), n = Math.sin(i * Math.PI / 4), r2 = i % 2 ? 10.5 : 13; rays += `M${(x + c * 7).toFixed(1)},${(y + n * 7).toFixed(1)}L${(x + c * r2).toFixed(1)},${(y + n * r2).toFixed(1)}`; }
+    let rays = ''; for (let i = 0; i < 5; i++) { const a = -Math.PI * (5 - i) / 6, c = Math.cos(a), n = Math.sin(a), r2 = i % 2 ? 10.5 : 13; /* upper half only */ rays += `M${(x + c * 7).toFixed(1)},${(y + n * 7).toFixed(1)}L${(x + c * r2).toFixed(1)},${(y + n * r2).toFixed(1)}`; }
     s += `<path class="c-burst" d="${rays}"/><circle class="c-mshit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`; });
   s += `<circle class="c-end" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${endR}"/>`;
   s += `<text class="c-val" x="${Math.min(lx, W - Rm - 4).toFixed(1)}" y="${(ly > H/2 ? ly - 10 : ly + 20).toFixed(1)}" text-anchor="end">${pts[pts.length-1][1].toFixed(1)}</text>`;
