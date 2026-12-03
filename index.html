@@ -456,7 +456,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.21';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.22';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개의 흐름으로 계산한 예상이에요. 실제와 다를 수 있어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -655,7 +655,7 @@ function normalize(d){
   }
   return s;
 }
-function persist(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e) {} }
+function persist(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e) {} widgetSync(); }
 
 let S = load();
 const UI = { tab:'home', calY:0, calM:0, listY:0, listM:0, metric:'w', period:7, chartSub:'change', chartMode:'graph', unlocked:false };
@@ -1724,6 +1724,20 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (document.querySelector('.dpinline')) dpClose(); else if (document.querySelector('.dlgwrap')) closeDialog(); else if (!layer.hidden) closeSheet(); } });
+
+/* ---------- iOS app only (does nothing in the web app) ---------- */
+function nativePlugin(n){ const c = window.Capacitor; return c && c.isNativePlatform && c.isNativePlatform() && c.Plugins ? c.Plugins[n] : null; }
+/* The widget sits on the Home Screen, so hide-numbers and app lock both mask it. */
+function widgetSync(){
+  const w = nativePlugin('WidgetBridge'); if (!w) return;
+  const lw = latestW(), g = S.goal, hide = S.settings.hideNum || (S.settings.lock && !!S.settings.pin);
+  const data = lw ? { date:lw.k, weight:hide ? mask : toU(lw.w).toFixed(1), unit:U(), lang:L(),
+    remain:g ? (hide ? mask : toU(Math.abs(lw.w - g.target)).toFixed(1)) + U() : null,
+    points:hide ? [] : weightKeys().slice(-14).map(k => S.records[k].w) } : null;
+  w.update({ json:JSON.stringify(data) }).catch(() => {});
+}
+function openFromWidget(url){ if (url && url.startsWith('weighly://record') && lockEl.hidden) { closeDialog(); openRecord(todayK(), 'new'); } }
+{ const a = nativePlugin('App'); if (a) { a.addListener('appUrlOpen', d => openFromWidget(d.url)); setTimeout(() => a.getLaunchUrl().then(d => openFromWidget(d && d.url)), 300); widgetSync(); } }
 
 /* ---------- boot ---------- */
 msInit();

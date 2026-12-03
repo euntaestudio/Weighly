@@ -1,0 +1,28 @@
+name: iOS build check
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ios-app/**', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Copy web files into the app
+        run: |
+          mkdir -p ios-app/www
+          cp index.html privacy.html manifest.webmanifest *.png ios-app/www/
+      - name: Create the iOS project
+        working-directory: ios-app
+        run: |
+          npm install
+          npx cap add ios
+          gem list -i xcodeproj || sudo gem install xcodeproj
+          ruby setup.rb
+      - name: Build for the simulator (no signing)
+        working-directory: ios-app/ios/App
+        run: xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build

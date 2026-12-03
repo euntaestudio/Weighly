@@ -1,0 +1,48 @@
+# © 2026 Euntae Studio. All rights reserved.
+# Run after `npx cap add ios`: adds the native bridge, URL scheme and widget extension.
+require 'xcodeproj'
+require 'fileutils'
+Dir.chdir(__dir__)
+
+FileUtils.cp('native/MainViewController.swift', 'ios/App/App/')
+FileUtils.cp('native/group.entitlements', 'ios/App/App/App.entitlements')
+FileUtils.mkdir_p('ios/App/Widget')
+FileUtils.cp(Dir['native/widget/*'], 'ios/App/Widget/')
+FileUtils.cp('native/group.entitlements', 'ios/App/Widget/Widget.entitlements')
+
+sb = 'ios/App/App/Base.lproj/Main.storyboard'
+s = File.read(sb)
+abort 'storyboard changed' unless s.sub!('customClass="CAPBridgeViewController" customModule="Capacitor"', 'customClass="MainViewController" customModule="App" customModuleProvider="target"')
+File.write(sb, s)
+
+plist = 'ios/App/App/Info.plist'
+info = Xcodeproj::Plist.read_from_path(plist)
+info['CFBundleURLTypes'] = [{ 'CFBundleURLSchemes' => ['weighly'] }]
+info['UISupportedInterfaceOrientations'] = ['UIInterfaceOrientationPortrait']
+Xcodeproj::Plist.write_to_path(info, plist)
+
+project = Xcodeproj::Project.open('ios/App/App.xcodeproj')
+app = project.targets.find { |t| t.name == 'App' }
+app_group = project.main_group['App']
+app.add_file_references([app_group.new_file('MainViewController.swift')])
+app.build_configurations.each do |c|
+  c.build_settings['CODE_SIGN_ENTITLEMENTS'] = 'App/App.entitlements'
+  c.build_settings['TARGETED_DEVICE_FAMILY'] = '1' # iPhone only
+end
+
+widget = project.new_target(:app_extension, 'Widget', :ios, '15.0')
+group = project.main_group.new_group('Widget', 'Widget')
+widget.add_file_references([group.new_file('WeighlyWidget.swift')])
+widget.build_configurations.each do |c|
+  c.build_settings.merge!(
+    'PRODUCT_BUNDLE_IDENTIFIER' => 'com.euntaestudio.weighly.widget',
+    'PRODUCT_NAME' => '$(TARGET_NAME)', 'INFOPLIST_FILE' => 'Widget/Info.plist',
+    'CODE_SIGN_ENTITLEMENTS' => 'Widget/Widget.entitlements', 'SWIFT_VERSION' => '5.0',
+    'MARKETING_VERSION' => '1.0', 'CURRENT_PROJECT_VERSION' => '1',
+    'TARGETED_DEVICE_FAMILY' => '1', 'SKIP_INSTALL' => 'YES')
+end
+app.add_dependency(widget)
+embed = app.new_copy_files_build_phase('Embed Foundation Extensions')
+embed.symbol_dst_subfolder_spec = :plug_ins
+embed.add_file_reference(widget.product_reference).settings = { 'ATTRIBUTES' => ['RemoveHeadersOnCopy'] }
+project.save

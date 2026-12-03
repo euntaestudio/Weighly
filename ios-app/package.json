@@ -1,0 +1,6 @@
+{
+  "name": "weighly-ios",
+  "private": true,
+  "dependencies": { "@capacitor/app": "^8", "@capacitor/core": "^8", "@capacitor/ios": "^8" },
+  "devDependencies": { "@capacitor/cli": "^8" }
+}
