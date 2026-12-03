@@ -152,7 +152,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .aval .delta{margin-left:8px}
 .primary{width:100%;height:56px;border-radius:16px;border:0;background:var(--btn);color:var(--btnFg);font-size:17px;font-weight:600}
 .secondary{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600}
-.secondary{letter-spacing:1.5px}
+.secondary{letter-spacing:.2em;text-indent:.2em}  /* text-indent offsets the space added after the last letter */
 .secondary.solid{background:var(--btn);color:var(--btnFg);border-color:var(--btn)}
 .textbtn{border:0;background:none;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;padding:10px 4px;min-height:44px}
 .danger{color:var(--danger)}
@@ -168,14 +168,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .c-mstxt{fill:var(--sub);font-size:10px;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
 .c-mstxt.on{fill:var(--accent);font-weight:600}
 .c-mshit{fill:var(--accent);stroke:var(--bg);stroke-width:2}
-.msicon{display:block;width:44px;height:33px;margin:4px auto 10px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
-.msicon circle{fill:var(--accent);stroke:none}
-.msbody{text-align:center;margin:6px 0 0;color:var(--sub);font-size:14px;line-height:1.5}
+.msicon{display:block;width:44px;height:33px;margin:0 auto 5px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
+.msicon .f{fill:var(--accent);stroke-linejoin:round}
+.msbody{text-align:center;margin:5px 0 0;color:var(--sub);font-size:14px;line-height:1.5}
 #splash{position:fixed;inset:0;z-index:9999;background:var(--accent);color:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .3s}
 #splash b{font-size:44px;font-weight:700;letter-spacing:-.5px}
 #splash span{font-size:15px;margin-top:14px;opacity:.8}
 #splash small{position:absolute;bottom:calc(60px + env(safe-area-inset-bottom,0px));font-size:12px;opacity:.7}
 #splash.out{opacity:0;pointer-events:none}
+.c-msflag{stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;fill:none}
+.c-msflag.f{fill:var(--accent);stroke-linejoin:round}
+.c-msax{fill:var(--accent);font-size:10px;font-family:var(--font);opacity:.75}
+.c-msax.on{opacity:1;font-weight:600}
 .c-burst{stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;fill:none}
 .msdot{position:absolute;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:var(--faint);text-decoration:none}
 .msdot.on{background:var(--card)}
@@ -184,7 +188,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .nw{white-space:nowrap}
 /* Bottom hints on Calendar and List sit at the same height when the page doesn't scroll. */
 .zw:has(> .foothint){flex:1 0 auto}
-.foothint{display:block;padding:0 4px;margin-top:auto;min-height:3em;margin-bottom:-3em}  /* two lines lower than the view's bottom padding */
+.foothint{display:block;text-align:center;padding:0 4px;margin-top:auto;min-height:3em;margin-bottom:-2.5em}  /* lower than the view's bottom padding */
 .cheer,.dialog h3,.dialog p,#toast,.tbody p,.tutbox h3,.empty{text-wrap:balance}
 .cheer{margin:6px 4px 0;font-size:14px;line-height:1.5;text-align:center;color:var(--accent)}
 .banner{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accentSoft);color:var(--accentInk);border-radius:14px;padding:10px 14px;font-size:13px}
@@ -214,7 +218,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .day .dt{width:6px;height:6px;border-radius:3px;background:var(--accent);margin-top:4px}
 /* memo only, no weight */
 .day .mm{width:13px;height:15px;background:var(--sub);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat}  /* same box as .wv, so its middle sits on the number's middle */
-.flagitem > :first-child{width:17px;flex:none;display:flex;justify-content:center}
+.flagitem .flagicon{width:18px;height:18px}
+.flagitem > :first-child{width:20px;flex:none;display:flex;justify-content:center}
 .fmsp{width:14px;height:14px;flex:none;background:var(--sub);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat}
 .swipe.hasmemo{height:68px}
 .swipe.hasmemo .row-fg{padding-bottom:18px}
@@ -259,7 +264,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .tutskip{position:absolute;top:10px;right:12px;border:0;background:none;font-size:13px;color:var(--sub);min-height:36px;padding:0 6px}
 .dacts button:disabled{opacity:.4;cursor:default}
 .tutbox h3{margin:10px 0 2px;font-size:18px;line-height:1.35;white-space:nowrap;letter-spacing:-.2px}
-.tbody{display:flex;flex-direction:column;gap:6px}
+.tbody{display:flex;flex-direction:column;gap:6px;flex:1 0 auto;justify-content:center}  /* text block centred between title and dots */
+.tbody.top{flex:0 0 auto}
+.tutseg{flex:1 0 auto;display:flex;align-items:center;justify-content:center}
 .tutbox h3 .pron{font-size:14px;font-weight:600;color:var(--sub)}
 .tutbox p{margin:0;font-size:14px;line-height:1.5;color:var(--sub);white-space:pre-line}
 .tutbox p b{color:var(--accent);font-weight:700}
@@ -500,7 +507,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.34';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.35';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -515,9 +522,9 @@ ko:{
   cheerUp:'하루 변동은 자연스러워요. 며칠 흐름을 봐요.', cheerNone:'오늘의 몸무게를 기록해볼까요?',
   sampleBanner:'예시 데이터로 보여주는 중이에요.', clearSample:'예시 지우고 시작',
   num:'숫자', dot:'점', monthCount:n=>`이 달 ${n}일 기록`,
-  calHint:'날짜를 누르면 그날 기록을 추가하거나 수정할 수 있어요.',
+  calHint:'날짜를 누르면 그날의 기록을 추가하거나 수정할 수 있어요.',
   date:'날짜', weight:'몸무게', fat:'체지방률', muscle:'골격근량', muscleS:'골격근량',
-  listHint:'줄을 누르면 수정하거나 삭제할 수 있어요.', listEmpty:'+ 를 눌러 기록을 추가해 보세요.', del:'삭제',
+  listHint:'줄을 누르면 해당 날짜의 기록을 수정하거나 삭제할 수 있어요.', listEmpty:'+ 를 눌러 기록을 추가해 보세요.', del:'삭제',
   addTitle:'기록 추가', editTitle:'기록 수정', memo:'메모', memoPh:'예: 운동 시작', optional:'(선택)',
   sameTime:'매일 같은 시간, 같은 조건에서 재면 변화를 더 정확히 볼 수 있어요. <span class="nw">(예: 아침 기상 후, 식사 전)</span>',
   flagHint:'별을 켜면 캘린더와 그래프에 표시돼요.', flagLabel:'캘린더에 별 표시',
@@ -566,7 +573,7 @@ ko:{
   tut1T:'Weighly <span class="pron">(웨일리)</span>에 오신 걸 환영해요!', tut1B:'하루 한 번, 몸무게를 기록하고\n흐름을 보는 앱이에요.\n\n주요 기능을 빠르게 알려드릴게요.',
   tut2T:'단위 설정하기', tut2B:'먼저 무게 단위를 골라주세요.\n\n설정에서 언제든 바꿀 수 있어요.',
   tut3T:'오늘 기록하기', tut3B:'홈 화면의 ‘오늘 몸무게 기록하기’를 눌러\n오늘의 기록을 남겨요.\n\n매일 같은 시간, 같은 조건에서 재면\n변화를 더 정확히 볼 수 있어요.',
-  tut4T:'목표 세우기', tut4B:'홈의 목표 카드를 눌러\n목표 몸무게와 시작 날짜를 정해요.\n\n홈에서 D-day와 목표까지 남은 무게를\n한눈에 볼 수 있어요.',
+  tut4T:'목표 세우기', tut4B:'홈의 목표 카드를 눌러\n목표 몸무게와 시작 날짜를 정해요.\n\n홈과 보관함에서 목표의 진행 상황을\n한눈에 볼 수 있어요.',
   tut5T:'목록 보기', tut5B:'목록에서는 한 달의 기록을\n날짜별로 모아 볼 수 있어요.\n\n+ 를 누르면\n다른 날의 기록도 남길 수 있어요.',
   tut6T:'캘린더 보기', tut6B:'한 달의 기록을 한눈에 볼 수 있어요.\n\n기억하고 싶은 날에는 별을,\n남기고 싶은 말은 메모로 적어 둬요.',
   tut7T:'흐름 보기', tut7B:'<b>그래프</b> 탭에서 기간별 변화와\n7일 평균을 볼 수 있어요.\n\n<b>보관함</b>에서는 지난 목표와\n저장한 기간을 다시 볼 수 있어요.',
@@ -590,7 +597,7 @@ en:{
   num:'Numbers', dot:'Dots', monthCount:n=>`${n} days logged`,
   calHint:'Tap a date to add or edit an entry.',
   date:'Date', weight:'Weight', fat:'Body fat', muscleS:'Muscle', muscle:'Muscle mass',
-  listHint:'Tap a row to edit or delete it.', listEmpty:'Tap + to add an entry.', del:'Delete',
+  listHint:'Tap a row to edit or delete that day’s entry.', listEmpty:'Tap + to add an entry.', del:'Delete',
   addTitle:'New entry', editTitle:'Edit entry', memo:'Note', memoPh:'e.g. Started working out', optional:'(optional)',
   sameTime:'Weigh in at the same time and under the same conditions each day for more accurate tracking <span class="nw">(e.g. after waking up, before eating).</span>',
   flagHint:'Stars show on the calendar and charts.', flagLabel:'Star on calendar',
@@ -639,7 +646,7 @@ en:{
   tut1T:'Welcome to Weighly!', tut1B:'Log your weight once a day\nand see the trend.\n\nHere’s a quick tour of the main features.',
   tut2T:'Choose your unit', tut2B:'First, pick a weight unit.\n\nYou can change it anytime in Settings.',
   tut3T:'Log today', tut3B:'Tap ‘Log today’s weight’ on Home\nto add today’s entry.\n\nWeigh in at the same time and\nunder the same conditions each day.',
-  tut4T:'Set a goal', tut4B:'Tap the goal card on Home\nto set a target weight and start date.\n\nHome shows the days and weight\nleft at a glance.',
+  tut4T:'Set a goal', tut4B:'Tap the goal card on Home\nto set a target weight and start date.\n\nHome and the Archive show\nyour progress at a glance.',
   tut5T:'Your list', tut5B:'The list shows a month of entries\nday by day.\n\nTap + to add an entry\nfor another day.',
   tut6T:'Your calendar', tut6B:'See your whole month at a glance.\n\nStar the days you want to remember\nand jot down a note.',
   tut7T:'See the trend', tut7B:'See changes and the 7-day average\nin <b>Charts</b>.\n\nThe <b>Archive</b> keeps past goals\nand saved periods.',
@@ -891,7 +898,7 @@ function msCheck(){
   dialog(t('msTitle'), '', []);
   { const bx = [...document.querySelectorAll('.dlgwrap')].pop(), h = bx && bx.querySelector('h3');
     if (h) { const left = Math.abs(toU(goalNow(g)) - toU(g.target)).toFixed(1) + U(), hid = S.settings.hideNum;
-      h.insertAdjacentHTML('beforebegin', '<svg class="msicon" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 4v8M9 8l5 5M31 8l-5 5"/><circle cx="20" cy="21" r="5"/></svg>');
+      h.insertAdjacentHTML('beforebegin', '<svg class="msicon" viewBox="0 0 40 30" aria-hidden="true"><path d="M14 27V4"/><path class="f" d="M14 4h14l-4 5 4 5H14z"/></svg>');
       h.insertAdjacentHTML('afterend', `<p class="msbody">${hid ? t('msBodyHide') : t('msBody', msList(g)[n - 1].toFixed(1) + U(), left)}</p>`); } }
   const box = document.querySelector('.dlgwrap:last-of-type') || [...document.querySelectorAll('.dlgwrap')].pop();
   if (box) { box.addEventListener('click', e => { e.stopPropagation(); box.remove(); }); const h = box.querySelector('h3'); h.style.textAlign = 'center'; h.style.margin = '0'; box.querySelector('.dacts').remove(); }
@@ -946,7 +953,7 @@ function vHome(){
     <button class="primary" style="margin-top:7.5px;height:50px;font-size:15px" data-act="recordToday">${t('recordToday')}</button>
   </section>
   ${goalHtml}
-  <div class="homelow"><p class="small" style="margin:0 4px">${t('paceNote')}<br>${t('paceSrc')}</p>
+  <div class="homelow"><p class="small" style="margin:0 4px;text-align:center">${t('paceNote')}<br>${t('paceSrc')}</p>
   <p class="cheer" style="margin:0">${cheer}</p></div></div>`;
 }
 
@@ -1042,7 +1049,11 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
   const ticks = ms ? Array.from({ length:Math.round((mx - mn) / tk5) + 1 }, (_, i) => mn + i * tk5) : [mx, (mx + mn) / 2, mn];
   CHARTS[cid] = { W, unit:unitLbl, pts:pts.map(p => ({ k:p[0], v:p[1], x:X(p[0]), y:Y(p[1]) })) };
   let s = `<svg id="${cid}" class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(md(pts[0][0]) + ' ' + pts[0][1].toFixed(1) + ' → ' + md(pts[pts.length-1][0]) + ' ' + pts[pts.length-1][1].toFixed(1) + unitLbl)}">`;
-  ticks.forEach(v => { const yy = Y(v).toFixed(1); s += `<line class="c-grid" x1="${Lm}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/><text class="c-lab" x="${Lm - 10}" y="${(+yy + 3.5).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`; });
+  /* goal popup: milestone weights sit on the y axis in the accent colour; a tick label too close to one is left out */
+  const msY = ms ? ms.list.map(Y) : [];
+  ticks.forEach(v => { const yy = Y(v).toFixed(1), near = msY.some(m => Math.abs(m - yy) < 12);
+    s += `<line class="c-grid" x1="${Lm}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/>${near ? '' : `<text class="c-lab" x="${Lm - 10}" y="${(+yy + 3.5).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`}`; });
+  if (ms) ms.list.forEach((v, i) => { s += `<text class="c-msax${i < ms.hit ? ' on' : ''}" x="${Lm - 10}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`; });
   (flags || []).forEach(f => { if (f[0] < k0 || f[0] > k1) return; const xx = X(f[0]);
     if (span <= 31) {
       const txt = shortLabel(String(f[1])), bw = Math.max(36, [...txt].reduce((w, ch) => w + (/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af\u4e00-\u9fff]/.test(ch) ? 10.5 : /[A-Z]/.test(ch) ? 7 : ch === ' ' ? 3 : 5.8), 0) + 16);
@@ -1054,7 +1065,7 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
   if (target != null) { const ty = Y(target).toFixed(1);
     s += `<line class="c-goal" x1="${Lm}" y1="${ty}" x2="${W - Rm}" y2="${ty}"/><text class="c-goaltxt" x="${Lm + 4}" y="${(+ty - 5).toFixed(1)}">${esc(t('goalLine', target.toFixed(1)))}</text>`; }
   if (ms) ms.list.forEach((v, i) => { const on = i < ms.hit ? ' on' : '', yy = Y(v).toFixed(1);
-    s += `<line class="c-ms${on}" x1="${Lm}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/><text class="c-mstxt${on}" x="${Lm + 4}" y="${(+yy - 4).toFixed(1)}">${ms.list.length === 3 ? (i + 1) * 25 : 50}% · ${v.toFixed(1)}</text>`; });
+    s += `<line class="c-ms${on}" x1="${Lm}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/><text class="c-mstxt${on}" x="${Lm + 4}" y="${(+yy - 4).toFixed(1)}">${ms.list.length === 3 ? (i + 1) * 25 : 50}%</text>`; });
   const line = pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ');
   const lx = X(pts[pts.length-1][0]), ly = Y(pts[pts.length-1][1]);
   s += `<path class="c-area" d="M${X(pts[0][0]).toFixed(1)},${H - Bm} L${line.replace(/ /g, ' L')} L${lx.toFixed(1)},${H - Bm} Z"/>`;
@@ -1066,13 +1077,14 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
   s += `<polyline class="c-line" points="${line}" style="stroke-width:${lw}"/>`;
   const dotR = span <= 8 ? 3.5 : 2.2, endR = span <= 8 ? 5 : span <= 31 ? 4 : 3;
   if (!ms && span <= 31 && pts.length <= 31) pts.slice(0, -1).forEach(p => { s += `<circle class="c-dot" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="${dotR}"/>`; });
+  let flagLast = false;
   if (ms) ms.list.slice(0, ms.hit).forEach(v => { const p = pts.find(q => ms.down ? r1(q[1]) <= v : r1(q[1]) >= v);  // first day each milestone was reached
     if (!p) return;
     const x = X(p[0]), y = Y(p[1]);
-    let rays = ''; for (let i = 1; i < 4; i++) { const a = -Math.PI * (4 - i) / 4, c = Math.cos(a), n = Math.sin(a), r2 = i % 2 ? 10.5 : 13; /* upper half only */ rays += `M${(x + c * 7).toFixed(1)},${(y + n * 7).toFixed(1)}L${(x + c * r2).toFixed(1)},${(y + n * r2).toFixed(1)}`; }
-    s += `<path class="c-burst" d="${rays}"/><circle class="c-mshit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`; });
+    if (p === pts[pts.length - 1]) flagLast = true;
+    s += `<path class="c-msflag" d="M${x.toFixed(1)},${(y - 9).toFixed(1)}V${(y - 28).toFixed(1)}"/><path class="c-msflag f" d="M${x.toFixed(1)},${(y - 28).toFixed(1)}L${(x + 10).toFixed(1)},${(y - 24).toFixed(1)}L${x.toFixed(1)},${(y - 20).toFixed(1)}Z"/><circle class="c-mshit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`; });
   s += `<circle class="c-end" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${endR}"/>`;
-  s += `<text class="c-val" x="${Math.min(lx, W - Rm - 4).toFixed(1)}" y="${(ly > H/2 ? ly - 10 : ly + 20).toFixed(1)}" text-anchor="end">${pts[pts.length-1][1].toFixed(1)}</text>`;
+  s += `<text class="c-val" x="${Math.min(lx, W - Rm - 4).toFixed(1)}" y="${(ly > H/2 && !flagLast ? ly - 10 : ly + 20).toFixed(1)}" text-anchor="end">${pts[pts.length-1][1].toFixed(1)}</text>`;
   const mid = addDays(k0, Math.round(span / 2));
   [[k0,'start'],[mid,'middle'],[k1,'end']].forEach(([k, a]) => { s += `<text class="c-lab" x="${X(k).toFixed(1)}" y="${H - Bm + 19}" text-anchor="${a}">${md(k)}</text>`; });
   s += `<g class="c-tip" style="display:none"><line class="c-tipl" x1="0" y1="${Tm - 6}" x2="0" y2="${H - Bm}"/><circle class="c-tipd" r="5"/><rect class="c-tipb" rx="6" width="94" height="32"/><text class="c-tipt1" text-anchor="middle"></text><text class="c-tipt2" text-anchor="middle"></text></g>`;
@@ -1189,7 +1201,7 @@ function vArchive(tabs){
   <div class="subhd"><p class="small" style="margin:0 4px">${t('archiveHint')}</p></div>
   ${sec(t('secLive'), live)}${sec(t('secGoals'), goals)}${sec(t('secPeriods'), periods)}
   ${!live && !goals && !periods ? `<p class="empty">${t('archiveEmpty')}</p>` : ''}
-  ${live || goals || periods ? `<span class="small" style="padding:0 4px">${t('cardHint')}</span>` : ''}`;
+  ${live || goals || periods ? `<span class="small" style="padding:0 4px;text-align:center">${t('cardHint')}</span>` : ''}`;
 }
 
 function vSet(){
@@ -1546,8 +1558,8 @@ function showTut(i){
   el.innerHTML = `<div class="tutbox" role="dialog" aria-modal="true" aria-labelledby="tutT">
     <button class="tutskip" data-act="tutSkip">${t('skip')}</button>
     <div class="tutic${ic ? '' : ' logo'}">${ic ? svg(ic) : `<img src="${iconURL}" width="56" height="56" alt="">`}</div>
-    <h3 id="tutT">${t(tt)}</h3><div class="tbody">${t(tb).split('\n\n').map(x => `<p>${x}</p>`).join('')}</div>
-    ${i === 1 ? `<div class="seg eq" style="width:168px;align-self:center;margin-top:-4px"><button data-act="unit" data-v="kg" aria-pressed="${st.unit !== 'lb'}">kg</button><button data-act="unit" data-v="lb" aria-pressed="${st.unit === 'lb'}">lb</button></div>` : ''}
+    <h3 id="tutT">${t(tt)}</h3><div class="tbody${i === 1 ? ' top' : ''}">${t(tb).split('\n\n').map(x => `<p>${x}</p>`).join('')}</div>
+    ${i === 1 ? `<div class="tutseg"><div class="seg eq" style="width:168px"><button data-act="unit" data-v="kg" aria-pressed="${st.unit !== 'lb'}">kg</button><button data-act="unit" data-v="lb" aria-pressed="${st.unit === 'lb'}">lb</button></div></div>` : ''}
     <div class="tdots" aria-hidden="true">${TUT.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</div>
     <div class="dacts"><button data-act="tutPrev" ${i === 0 ? 'disabled' : ''}>${t('prev')}</button><button class="go" data-act="tutNext">${last ? t('startApp') : t('next')}</button></div></div>`;
   el.hidden = false;
@@ -1858,7 +1870,7 @@ document.addEventListener('touchmove', e => { if (e.touches && e.touches.length 
 let lastTouchEnd = 0; document.addEventListener('touchend', e => { const n = Date.now(); if (n - lastTouchEnd < 320 && !e.target.closest('input,textarea,.nclr')) e.preventDefault(); lastTouchEnd = n; }, { passive:false });
 document.addEventListener('dblclick', e => e.preventDefault(), { passive:false });
 render();
-{ const sp = document.getElementById('splash'); document.getElementById('splTag').textContent = t('splashTag'); setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 350); }, 900); }
+{ const sp = document.getElementById('splash'); document.getElementById('splTag').textContent = t('splashTag'); setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 350); }, 1500); }
 checkGoal(true);
 if (!S.settings.tutSeen) showTut(0); else checkBackupNag();
 function checkBackupNag(){
