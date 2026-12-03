@@ -78,9 +78,9 @@
 .view[data-fit] .homebody{gap:12px}
 .view[data-fit] .cheerwrap{margin:-12px 0 calc(-20px / var(--z,1));min-height:44px}
 .view[data-fit] .homebody .hero{padding:16px 20px 16px;gap:4px}
-.view[data-fit] .homebody .hero .primary{margin-top:10px!important;height:50px}
+.view[data-fit] .homebody .hero .primary{margin-top:7.5px!important;height:50px}
 .view[data-fit] .day{height:54px;padding-top:4px;gap:2px}
-.view[data-fit] .chartcard{padding:12px 12px 10px;gap:8px}
+.view[data-fit] .chartcard{padding:16px 12px 10px;gap:8px}  /* top padding never shrinks, so the date row stays put */
 .view[data-fit] .stat{padding:10px 12px}
 .view[data-fit="2"] .big{font-size:54px}
 .view[data-fit="2"] .day{height:48px}
@@ -122,7 +122,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .view[data-fit] .homelow{margin-top:-12px}
 .view[data-fit="3"] .homelow{margin-top:-8px}
 .cheerwrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:56px;margin:-18px 0 calc(-40px / var(--z,1))}
-.homebody .hero{padding-top:20px;padding-bottom:23px}
+.homebody .hero{padding-top:23px;padding-bottom:23px}
+.homebody .hero .big + .sub{margin-top:7.5px}  /* gap 6 + 7.5 = 13.5 above and below this line */
 .homebody .cheer{margin-top:0}
 .sub{color:var(--sub);font-size:14px}
 .small{font-size:12px;line-height:1.5;color:var(--sub)}
@@ -151,6 +152,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .aval .delta{margin-left:8px}
 .primary{width:100%;height:56px;border-radius:16px;border:0;background:var(--btn);color:var(--btnFg);font-size:17px;font-weight:600}
 .secondary{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600}
+.secondary{letter-spacing:1.5px}
 .secondary.solid{background:var(--btn);color:var(--btnFg);border-color:var(--btn)}
 .textbtn{border:0;background:none;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;padding:10px 4px;min-height:44px}
 .danger{color:var(--danger)}
@@ -182,7 +184,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .nw{white-space:nowrap}
 /* Bottom hints on Calendar and List sit at the same height when the page doesn't scroll. */
 .zw:has(> .foothint){flex:1 0 auto}
-.foothint{display:block;padding:0 4px;margin-top:auto;min-height:3em;margin-bottom:-1.5em}  /* one line lower than the view's bottom padding */
+.foothint{display:block;padding:0 4px;margin-top:auto;min-height:3em;margin-bottom:-3em}  /* two lines lower than the view's bottom padding */
 .cheer,.dialog h3,.dialog p,#toast,.tbody p,.tutbox h3,.empty{text-wrap:balance}
 .cheer{margin:6px 4px 0;font-size:14px;line-height:1.5;text-align:center;color:var(--accent)}
 .banner{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accentSoft);color:var(--accentInk);border-radius:14px;padding:10px 14px;font-size:13px}
@@ -212,7 +214,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .day .dt{width:6px;height:6px;border-radius:3px;background:var(--accent);margin-top:4px}
 /* memo only, no weight */
 .day .mm{width:13px;height:15px;background:var(--sub);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat}  /* same box as .wv, so its middle sits on the number's middle */
-.flagitem > :first-child{width:14px;flex:none;display:flex;justify-content:center}
+.flagitem > :first-child{width:17px;flex:none;display:flex;justify-content:center}
 .fmsp{width:14px;height:14px;flex:none;background:var(--sub);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat}
 .swipe.hasmemo{height:68px}
 .swipe.hasmemo .row-fg{padding-bottom:18px}
@@ -227,7 +229,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .calinfo{display:flex;flex-direction:column;gap:6px;padding:0;flex:1 1 auto;height:0;min-height:45px;overflow-y:auto}
 .calinfo > *{flex-shrink:0}
 .flagitem{display:flex;align-items:center;gap:8px;background:var(--card);border:0;border-radius:12px;padding:10px 12px;font-size:13px;text-align:left;min-height:44px}
-.flagicon{width:13px;height:13px;fill:var(--accent);stroke:none;flex:none}
+.flagicon{width:17px;height:17px;fill:var(--accent);stroke:none;flex:none}
 .c-star{fill:var(--accent)}
 .dpinline{display:flex;flex-direction:column;gap:8px;padding:6px 0 14px;border-bottom:1px solid var(--line2);animation:fade .2s}
 .dpick.on{box-shadow:inset 0 0 0 1.5px var(--accent)}
@@ -350,6 +352,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .periods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--bg);border-radius:12px;padding:4px}
 .periods button{height:36px;border:0;border-radius:9px;background:transparent;font-size:13px;color:var(--sub)}
 .periods button[aria-pressed="true"]{background:var(--card);color:var(--fg);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.chartcard + .stats{margin-top:6px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .stat{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .stat b{font-size:18px}
@@ -497,7 +500,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.33';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.34';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -564,8 +567,8 @@ ko:{
   tut2T:'단위 설정하기', tut2B:'먼저 무게 단위를 골라주세요.\n\n설정에서 언제든 바꿀 수 있어요.',
   tut3T:'오늘 기록하기', tut3B:'홈 화면의 ‘오늘 몸무게 기록하기’를 눌러\n오늘의 기록을 남겨요.\n\n매일 같은 시간, 같은 조건에서 재면\n변화를 더 정확히 볼 수 있어요.',
   tut4T:'목표 세우기', tut4B:'홈의 목표 카드를 눌러\n목표 몸무게와 시작 날짜를 정해요.\n\n홈에서 D-day와 목표까지 남은 무게를\n한눈에 볼 수 있어요.',
-  tut5T:'목록 보기', tut5B:'목록에서는 한 달 기록을\n날짜별로 모아 볼 수 있어요.\n\n+ 를 누르면\n다른 날의 기록도 남길 수 있어요.',
-  tut6T:'캘린더 보기', tut6B:'한 달 기록을 한눈에 볼 수 있어요.\n날짜를 누르면 그날 기록을\n남기거나 고칠 수 있어요.\n\n별이나 메모가 있는 날은\n달력 아래에 모아 보여줘요.',
+  tut5T:'목록 보기', tut5B:'목록에서는 한 달의 기록을\n날짜별로 모아 볼 수 있어요.\n\n+ 를 누르면\n다른 날의 기록도 남길 수 있어요.',
+  tut6T:'캘린더 보기', tut6B:'한 달의 기록을 한눈에 볼 수 있어요.\n\n기억하고 싶은 날에는 별을,\n남기고 싶은 말은 메모로 적어 둬요.',
   tut7T:'흐름 보기', tut7B:'<b>그래프</b> 탭에서 기간별 변화와\n7일 평균을 볼 수 있어요.\n\n<b>보관함</b>에서는 지난 목표와\n저장한 기간을 다시 볼 수 있어요.',
   prev:'이전', listLong:'긴\u00a0기간은 그래프 탭의 <span class="nw">‘표’에서</span> 한\u00a0번에 볼 수 있어요.',
   skip:'건너뛰기', next:'다음', startApp:'시작하기', tutAgain:'튜토리얼 다시 보기', tipEye:'숫자를 가리거나 다시 보여줘요.', tipChart:'그래프를 길게 누르면 그날 값을 볼 수 있어요.',
@@ -638,7 +641,7 @@ en:{
   tut3T:'Log today', tut3B:'Tap ‘Log today’s weight’ on Home\nto add today’s entry.\n\nWeigh in at the same time and\nunder the same conditions each day.',
   tut4T:'Set a goal', tut4B:'Tap the goal card on Home\nto set a target weight and start date.\n\nHome shows the days and weight\nleft at a glance.',
   tut5T:'Your list', tut5B:'The list shows a month of entries\nday by day.\n\nTap + to add an entry\nfor another day.',
-  tut6T:'Your calendar', tut6B:'See your whole month at a glance.\nTap a date to add or edit\nthat day’s entry.\n\nStarred days and days with notes\nare listed below the calendar.',
+  tut6T:'Your calendar', tut6B:'See your whole month at a glance.\n\nStar the days you want to remember\nand jot down a note.',
   tut7T:'See the trend', tut7B:'See changes and the 7-day average\nin <b>Charts</b>.\n\nThe <b>Archive</b> keeps past goals\nand saved periods.',
   prev:'Back', listLong:'For long periods, use ‘Table’ in Charts.',
   skip:'Skip', next:'Next', startApp:'Get started', tutAgain:'Replay tutorial', tipEye:'Hide or show your numbers.', tipChart:'Press and hold the chart to see each day’s value.',
@@ -940,7 +943,7 @@ function vHome(){
       <span class="big num">${fW(lw.w, true)}<small>${U()}</small></span>
       <span class="sub num">${lw.prev != null ? (hide ? '&nbsp;' : t('vsPrev', fDelta(lw.w - lw.prev))) : '&nbsp;'}</span>`
       : `<span class="sub" style="padding:24px 0 8px">${t('noRecord')}</span>`}
-    <button class="primary" style="margin-top:18px;height:50px;font-size:15px" data-act="recordToday">${t('recordToday')}</button>
+    <button class="primary" style="margin-top:7.5px;height:50px;font-size:15px" data-act="recordToday">${t('recordToday')}</button>
   </section>
   ${goalHtml}
   <div class="homelow"><p class="small" style="margin:0 4px">${t('paceNote')}<br>${t('paceSrc')}</p>
@@ -1347,7 +1350,7 @@ function openRecord(k, mode){
         <span class="small">${t('flagHint')}</span>
       </div>
     </div>
-    <p class="small" style="margin:0">${t('ruleHint')}</p>
+    <p class="small" style="margin:0;text-align:center">${t('ruleHint')}</p>
     <p class="err" id="rErr" hidden></p>
     <div style="display:flex;gap:10px"><button class="secondary solid" type="submit">${t('save')}</button>${ed ? `<button type="button" class="secondary danger" data-act="askDelete" data-k="${k}">${t('del')}</button>` : ''}</div>
   </form>`, sh => {
