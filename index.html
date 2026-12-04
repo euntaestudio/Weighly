@@ -190,7 +190,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .zw:has(> .foothint){flex:1 0 auto}
 .foothint{display:block;text-align:center;padding:0 4px;margin-top:auto;margin-bottom:calc(14px - 40px / var(--z,1))}  /* 14 below, like the 14 gap above it */
 /* calendar: the tip covers everything from the third memo row down to the tab bar, its text in the middle */
-.calinfo + .foothint{flex:1 1 auto;display:flex;align-items:center;justify-content:center;margin:-14px 0 calc(-40px / var(--z,1));background:var(--bg);position:relative;z-index:1}
+.calinfo + .foothint{flex:1 1 auto;display:flex;align-items:center;justify-content:center;margin:-14px 0 calc(-40px / var(--z,1));padding-bottom:18px;box-sizing:border-box;background:var(--bg);position:relative;z-index:1}
 .cheer,.dialog h3,.dialog p,#toast,.tbody p,.tutbox h3,.empty{text-wrap:balance}
 .cheer{margin:6px 4px 0;font-size:14px;line-height:1.5;text-align:center;color:var(--accent)}
 .banner{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accentSoft);color:var(--accentInk);border-radius:14px;padding:10px 14px;font-size:13px}
@@ -216,7 +216,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .day:disabled{color:var(--disabled);cursor:default}
 .day .n{width:30px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;box-sizing:border-box}
 .day.today .n{border:1.5px solid var(--fg)}
-.day .wv{font-size:12px;font-weight:600;color:var(--fg);line-height:15px;height:15px}
+.day .wv{font-size:13px;font-weight:600;color:var(--fg);line-height:15px;height:15px}
 .day .dt{width:6px;height:6px;border-radius:3px;background:var(--accent);margin-top:4px}
 /* memo only, no weight */
 .day .mm{width:13px;height:15px;background:var(--sub);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat}  /* same box as .wv, so its middle sits on the number's middle */
@@ -231,12 +231,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 /* marks hang under the number, so a mark never moves the number (buttons centre their content) */
 .day .wv,.day .mm,.day .dt{position:absolute;left:0;right:0;margin-left:auto;margin-right:auto;top:42px;text-align:center}
 .day .dt{top:46px}
+.days > .rl{position:relative}
+/* thin line under each week but the last: halfway between the marks' bottom (56) and the next week's date top */
+.days > .rl::after{content:'';position:absolute;left:0;right:0;top:calc((var(--dayh,62px) + 75.75px) / 2);height:1px;background:var(--line2);pointer-events:none}
 .day .fl{position:absolute;top:3px;left:calc(100% - 5px);color:var(--accent);display:flex}
 .day .fl svg{width:14px;height:14px;fill:currentColor}
 .we{color:var(--weekend)}
 .flaglist{display:flex;flex-direction:column;gap:6px}
 /* The month's list scrolls in the space left over, so the grid and the tip never move. */
-.calinfo{display:flex;flex-direction:column;gap:6px;padding:0;flex:0 0 auto;height:calc(2 * 44px + 6px);overflow-y:auto}
+.calinfo{display:flex;flex-direction:column;gap:6px;padding:0;flex:0 0 auto;height:calc(2 * 44px + 6px + 18px);overflow-y:auto}
 .calinfo > *{flex-shrink:0}
 .flagitem{display:flex;align-items:center;gap:8px;background:var(--card);border:0;border-radius:12px;padding:10px 12px;font-size:13px;text-align:left;min-height:44px}
 .flagicon{width:17px;height:17px;fill:var(--accent);stroke:none;flex:none}
@@ -514,7 +517,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.42';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.43';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -530,6 +533,7 @@ ko:{
   sampleBanner:'예시 데이터로 보여주는 중이에요.', clearSample:'예시 지우고 시작',
   num:'숫자', dot:'점', monthCount:n=>`이 달 ${n}일 기록`,
   calHint:'날짜를 누르면 그날의 기록을 추가하거나 수정할 수 있어요.',
+  chartHint:'점선은 그날까지 7일 동안의 평균이에요.\n기간을 바꾸면 그 기간의 변화와 평균을 볼 수 있어요.',
   date:'날짜', weight:'몸무게', fat:'체지방률', muscle:'골격근량', muscleS:'골격근량',
   listHint:'줄을 누르면 해당 날짜의 기록을 수정하거나 삭제할 수 있어요.', listEmpty:'+ 를 눌러 기록을 추가해 보세요.', del:'삭제',
   addTitle:'기록 추가', editTitle:'기록 수정', memo:'메모', memoPh:'예: 운동 시작', optional:'(선택)',
@@ -553,7 +557,7 @@ ko:{
   goalName:v=>`목표 ${v}`, goalNamePh:'예: 여름 전까지', loadRec:'불러오기', noRecToLoad:'불러올 기록이 없어요.', loadedRec:(d,w)=>`${d} 기록 ${w}을 불러왔어요.`,
   change:'변화', archive:'보관함', graph:'그래프', table:'표',
   p7:'1주', p30:'1개월', p90:'3개월', p182:'6개월', p365:'1년',
-  periodChange:'기간 변화', avg:'평균', min:'최저', notEnough:'이 기간에는 그래프를 그릴 기록이 부족해요.', noData:'이 기간에는 기록이 없어요.',
+  periodChange:'기간 변화', avg:'기간 평균', min:'최저', notEnough:'이 기간에는 그래프를 그릴 기록이 부족해요.', noData:'이 기간에는 기록이 없어요.',
   saveRange:'카드 추가', archiveHint:'목표가 끝나면 자동으로 저장돼요. 원하는 기간을 직접 저장할 수도 있어요.',
   inProgress:'진행 중', achieved:'목표 달성', ended:'기간 종료', manual:'저장한 기간', secLive:'진행 중인 목표', secGoals:'지난 목표', secPeriods:'저장한 기간', rangeQ:(w, lo, hi, u)=>`${w} 값을 다시 확인해 주세요.\n${lo}~${hi}${u} 사이로 입력할 수 있어요.`,
   rangeName:'이름', rangeNamePh:'예: 운동 시작 후 3개월', from:'시작일', to:'종료일',
@@ -603,6 +607,7 @@ en:{
   sampleBanner:'You’re looking at sample data.', clearSample:'Clear & start',
   num:'Numbers', dot:'Dots', monthCount:n=>`${n} days logged`,
   calHint:'Tap a date to add or edit an entry.',
+  chartHint:'The dotted line is the 7-day average.\nPick a period to see its change and average.',
   date:'Date', weight:'Weight', fat:'Body fat', muscleS:'Muscle', muscle:'Muscle mass',
   listHint:'Tap a row to edit or delete that day’s entry.', listEmpty:'Tap + to add an entry.', del:'Delete',
   addTitle:'New entry', editTitle:'Edit entry', memo:'Note', memoPh:'e.g. Started working out', optional:'(optional)',
@@ -626,7 +631,7 @@ en:{
   goalName:v=>`Goal ${v}`, goalNamePh:'e.g. Before summer', loadRec:'Load', noRecToLoad:'No entries to load.', loadedRec:(d,w)=>`Loaded ${w} from ${d}.`,
   change:'Trends', archive:'Archive', graph:'Chart', table:'Table',
   p7:'1W', p30:'1M', p90:'3M', p182:'6M', p365:'1Y',
-  periodChange:'Change', avg:'Average', min:'Lowest', notEnough:'Not enough entries to draw a chart.', noData:'No entries in this period.',
+  periodChange:'Change', avg:'Period avg', min:'Lowest', notEnough:'Not enough entries to draw a chart.', noData:'No entries in this period.',
   saveRange:'Add card', archiveHint:'Goals are saved here when they end. You can also save any period yourself.',
   inProgress:'In progress', achieved:'Reached', ended:'Ended', manual:'Saved period', secLive:'Current goal', secGoals:'Past goals', secPeriods:'Saved periods', rangeQ:(w, lo, hi, u)=>`Please check the ${w.toLowerCase()} value.\nEnter a number from ${lo} to ${hi}${u}.`,
   rangeName:'Name', rangeNamePh:'e.g. First 3 months of training', from:'From', to:'To',
@@ -979,14 +984,15 @@ function vCal(){
   const first = new Date(y, m, 1), nd = new Date(y, m + 1, 0).getDate();
   const lead = (first.getDay() - ws + 7) % 7;
   let cells = '';
-  for (let i = 0; i < lead; i++) cells += '<span></span>';
+  const lastRow = (Math.ceil((lead + nd) / 7) - 1) * 7;  // cells before this index get the thin line under their week
+  for (let i = 0; i < lead; i++) cells += '<span class="rl"></span>';
   let cnt = 0; const flags = [];
   for (let d = 1; d <= nd; d++) {
     const k = y + '-' + pad(m + 1) + '-' + pad(d), r = S.records[k], fut = k > tk;
     if (r && r.w != null) cnt++;
     if (r && (r.flag || r.memo)) flags.push(k);
     const we = isWE(k) && !fut ? ' we' : '';
-    cells += `<button class="day${k === tk ? ' today' : ''}${we}" data-act="dayTap" data-k="${k}" ${fut ? 'disabled' : ''} aria-label="${esc(longDate(k) + (r && r.w != null ? ' ' + fWU(r.w) : '') + (r && r.memo ? ' · ' + r.memo : ''))}">
+    cells += `<button class="day${k === tk ? ' today' : ''}${we}${lead + d - 1 < lastRow ? ' rl' : ''}" data-act="dayTap" data-k="${k}" ${fut ? 'disabled' : ''} aria-label="${esc(longDate(k) + (r && r.w != null ? ' ' + fWU(r.w) : '') + (r && r.memo ? ' · ' + r.memo : ''))}">
       <span class="n num">${d}${r && r.flag ? `<span class="fl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.7 5.4 2.9 7.6 8.5 8.5-5.6.9-7.8 3.1-8.5 8.5-.7-5.4-2.9-7.6-8.5-8.5 5.6-.9 7.8-3.1 8.5-8.5z"/></svg></span>` : ''}</span>
       ${r && r.w != null ? (showNum ? `<span class="wv num">${fW(r.w)}</span>` : '<span class="dt"></span>') : r && r.memo ? '<span class="mm"></span>' : ''}
     </button>`;
@@ -1000,7 +1006,7 @@ function vCal(){
   <div class="calinfo">
     ${flags.length ? `<div class="flaglist">${flags.map(k => `<button class="flagitem" data-act="dayTap" data-k="${k}">${S.records[k].flag ? flagMark() : '<span class="fmsp"></span>'}<span class="num">${fullDate(k)}</span> · ${esc(S.records[k].memo || t('flagDefault'))}</button>`).join('')}</div>` : ''}
   </div>
-  <span class="small foothint">${t('calHint')}</span>`;
+  <span class="small foothint"><span>${t('calHint')}</span></span>`;
 }
 
 function vList(){
@@ -1180,7 +1186,8 @@ function vChart(){
     <div class="periods" style="margin-top:${UI.chartPm || 0}px">${per.map(p => `<button data-act="period" data-v="${p}" aria-pressed="${!cus && UI.period === p}">${t('p' + p)}</button>`).join('')}</div>
   </div>
   ${UI.chartMode === 'table' ? body : ''}
-  ${stats}`;
+  ${stats}
+  ${UI.chartMode === 'table' ? '' : `<span class="small foothint chint">${esc(t('chartHint')).replace(/\n/g, '<br>')}</span>`}`;
 }
 
 function spark(pts){
@@ -1330,10 +1337,12 @@ function growChart(){
   const cc = view.querySelector('.chartcard'), st = view.querySelector('.chartcard + .stats'), sv = cc && cc.querySelector('svg.chart'), nv = document.querySelector('.tabbar');
   if (cc && st && sv && nv) {
     const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1;
-    const B = st.getBoundingClientRect().top - cc.getBoundingClientRect().bottom, C = nv.getBoundingClientRect().top - st.getBoundingClientRect().bottom;
-    const extra = (C - B) / z - 1, pm = Math.max(0, Math.min(12, extra)), hx = Math.max(0, (extra - pm) * 340 / (sv.getBoundingClientRect().width / z));
+    const tp = view.querySelector('.foothint'), th = tp ? (() => { const r = document.createRange(); r.selectNodeContents(tp); return r.getBoundingClientRect().height; })() : 0;
+    const floor = tp && UI.calTip ? nv.getBoundingClientRect().top - UI.calTip.off - th / 2 : nv.getBoundingClientRect().top;  // the tip's top, at the calendar tip's height
+    const B = st.getBoundingClientRect().top - cc.getBoundingClientRect().bottom, C = floor - st.getBoundingClientRect().bottom;
+    const extra = (C - B) / z - (tp ? 0 : 1), pm = Math.max(0, Math.min(12, extra)), hx = Math.max(-100, (extra - pm) * 340 / (sv.getBoundingClientRect().width / z));
     UI._fit = view.getAttribute('data-fit');
-    if (pm > 0.5) { UI.chartPm = pm; UI.chartHx = hx; UI._grow = 2; render(); }
+    if (pm > 0.5 || Math.abs(hx) > 0.5) { UI.chartPm = pm; UI.chartHx = hx; UI._grow = 2; render(); }
   }
   UI._grow = 0;
 }
@@ -1341,7 +1350,7 @@ function growChart(){
 function placeListTip(){
   const tp = view.querySelector('.foothint'), nv = document.querySelector('.tabbar'); if (!tp || !nv) return;
   const key = innerHeight + '/' + (S.settings.fs || 'm');
-  if ((!UI.calTip || UI.calTip.key !== key) && !UI._probe) { const tab = UI.tab; UI._probe = 1; UI.tab = 'cal'; render(); UI.tab = tab; render(); UI._probe = 0; return; }
+  if ((!UI.calTip || UI.calTip.key !== key) && !UI._probe) { const tab = UI.tab; UI._probe = 1; UI.tab = 'cal'; render(); UI.tab = tab; render(); UI._probe = 0; return 1; }
   if (!UI.calTip || view.scrollHeight > view.clientHeight) return;
   const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, r = tp.getBoundingClientRect(), d = (nv.getBoundingClientRect().top - UI.calTip.off) - (r.top + r.height / 2);
   tp.style.marginBottom = (parseFloat(getComputedStyle(tp).marginBottom) - d / z) + 'px';
@@ -1350,16 +1359,19 @@ function fitScreen(){
   view.removeAttribute('data-fit'); view.style.removeProperty('--fitz');
   if (UI.tab === 'list') return placeListTip();
   if (!['home','cal','chart'].includes(UI.tab) || (UI.tab === 'chart' && UI.chartSub === 'archive')) return;
+  const chTip = UI.tab === 'chart' && view.querySelector('.chint');
+  if (chTip && (!UI.calTip || UI.calTip.key !== innerHeight + '/' + (S.settings.fs || 'm')) && !UI._probe) { placeListTip(); return; }  // learn the calendar tip's height first
   const over = () => view.scrollHeight - view.clientHeight > 0;
   /* Calendar: size every month as a 6-week one, so the row height depends only on the screen and text size. */
   const days = UI.tab === 'cal' && view.querySelector('.days'), pads = [];
   if (days) while (days.children.length < 42) pads.push(days.appendChild(Object.assign(document.createElement('button'), { className:'day' })));
   if (days) {  /* calendar: rows 60, shrinking toward 45 only if two memo rows and the tip don't fit */
     view.style.setProperty('--dayh', '60px');
+    const ci = view.querySelector('.calinfo'); if (ci) ci.style.marginTop = ((UI.homeGap || 18) - 14) + 'px';  // calendar → first memo = home's today card → goal card
     const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, d = (view.scrollHeight - view.clientHeight) / z;
     if (d > 0) view.style.setProperty('--dayh', Math.max(45, 60 - d / 6) + 'px');
   } else if (UI._grow === 2) { if (UI._fit) view.setAttribute('data-fit', UI._fit); }
-  else for (let lv = 1; lv <= 3 && over(); lv++) view.setAttribute('data-fit', lv);
+  else if (!chTip) for (let lv = 1; lv <= 3 && over(); lv++) view.setAttribute('data-fit', lv);
   pads.forEach(x => x.remove());
   /* Change tab: metric chips sit exactly halfway between the Graph/Table switch and the white card. */
   const ch = UI.tab === 'chart' && view.querySelector('.chips'), sg = view.querySelector('.top .seg'), cc = view.querySelector('.chartcard');
@@ -1370,6 +1382,8 @@ function fitScreen(){
   if (st && ch) { const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, A = cc.getBoundingClientRect().top - ch.getBoundingClientRect().bottom;
     st.style.marginTop = (parseFloat(getComputedStyle(st).marginTop) + (A - (st.getBoundingClientRect().top - cc.getBoundingClientRect().bottom)) / z) + 'px'; }
   if (st && cc.querySelector('svg.chart') && !UI._grow) growChart();
+  if (chTip && UI._grow !== 1) placeListTip();
+  if (UI.tab === 'home') { const hb = [...view.querySelectorAll('.homebody > *')]; if (hb.length > 1) { const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1; UI.homeGap = (hb[1].getBoundingClientRect().top - hb[0].getBoundingClientRect().bottom) / z; } }
   if (days) { const tp = view.querySelector('.foothint'), nv = document.querySelector('.tabbar'); if (tp && nv) { const r = tp.querySelector('span') ? tp.querySelector('span').getBoundingClientRect() : tp.getBoundingClientRect(); UI.calTip = { key:innerHeight + '/' + (S.settings.fs || 'm'), off:nv.getBoundingClientRect().top - (r.top + r.height / 2) }; } }
 }
 addEventListener('resize', () => { try { fitScreen(); } catch(_) {} });
