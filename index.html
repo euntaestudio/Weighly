@@ -215,7 +215,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:0}
 .day{position:relative;height:var(--dayh,62px);border:0;background:transparent;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--fg);border-radius:12px}
 .day:disabled{color:var(--disabled);cursor:default}
-.day.oth{color:var(--disabled);opacity:.55;cursor:default}
+.day.oth{color:var(--disabled);cursor:default}
+.day.oth .n{opacity:.55}  /* fade the number only, so the week line stays even */
 .day .n{width:28px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;box-sizing:border-box}
 .day.today .n{border:1.5px solid var(--fg)}
 .day .wv{font-size:13px;font-weight:600;color:var(--fg);line-height:15px;height:15px}
@@ -233,11 +234,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 /* marks hang under the number, so a mark never moves the number (buttons centre their content) */
 .day{box-sizing:border-box}
 /* weight / bubble: centred halfway between the date's digits (bottom 25.25) and the week line (row bottom), never into today's ring (bottom 34) */
-.day .wv,.day .mm,.day .dt{position:absolute;left:0;right:0;margin-left:auto;margin-right:auto;top:max(36px, calc(var(--dayh,80px) / 2 + 5.125px));text-align:center}
-.day .dt{top:calc(max(36px, calc(var(--dayh,80px) / 2 + 5.125px)) + 4.5px)}
+.day .wv,.day .mm,.day .dt{position:absolute;left:0;right:0;margin-left:auto;margin-right:auto;top:max(36px, calc(var(--dayh,85px) / 2 + 5.125px));text-align:center}
+.day .dt{top:calc(max(36px, calc(var(--dayh,85px) / 2 + 5.125px)) + 4.5px)}
 .days > .rl{position:relative}
 /* thin line under each week but the last, on the row's bottom edge (about 15 above next week's digits) */
-.days > .rl::after{content:'';position:absolute;left:0;right:0;top:calc(var(--dayh,80px) - 1px);height:1px;background:var(--line2);pointer-events:none}
+.days > .rl::after{content:'';position:absolute;left:0;right:0;top:calc(var(--dayh,85px) - 1px);height:1px;background:var(--line2);pointer-events:none}
 .day .fl{position:absolute;top:1px;left:calc(100% - 5px);color:var(--accent);display:flex}
 .day .fl svg{width:14px;height:14px;fill:currentColor}
 .we{color:var(--weekend)}
@@ -362,6 +363,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 /* lines up with the first Archive card */
 /* Change and Archive share one header height, so their first white cards line up:
    Archive = hint box 35 + gap 14 + section title 20 + gap 14; Change = chip box 69 + gap 14. */
+.group + .stitle{margin-top:10px}  /* settings: groups 10 further apart */
 .subhd{height:35px;padding-top:0;box-sizing:border-box;display:flex;align-items:center;flex:none}  /* padding matches the section title's, so the hint sits halfway */
 .stitle{height:20px;padding-top:0!important;box-sizing:border-box;line-height:20px;white-space:nowrap;overflow:hidden}
 .chipwrap{height:69px;display:flex;flex-direction:column;justify-content:center;flex:none}
@@ -524,7 +526,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.46';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.47';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -800,11 +802,15 @@ function maybeTip(){
     if (!st.tutSeen || S.sample || !document.getElementById('tut').hidden || !layer.hidden || document.querySelector('.dlgwrap')) return;
     const lk = document.getElementById('lock'); if (lk && !lk.hidden) return;
     let k = null, tg = null;
+    const chartOn = UI.tab === 'chart' && UI.chartSub !== 'archive' && UI.chartMode !== 'table';
     if (!seen.eye && (UI.tab === 'home' || UI.tab === 'cal')) { k = 'eye'; tg = view.querySelector('[data-act="toggleHide"]'); }
-    else if (!seen.chart && UI.tab === 'chart' && UI.chartSub !== 'archive') { k = 'chart'; tg = view.querySelector('svg.chart'); }
+    else if (!seen.calTap && UI.tab === 'cal') { k = 'calTap'; tg = view.querySelector('.day.today') || view.querySelector('button.day:not(:disabled)'); }
+    else if (!seen.listTap && UI.tab === 'list') { k = 'listTap'; tg = view.querySelector('.row-fg'); }
+    else if (!seen.chart && chartOn) { k = 'chart'; tg = view.querySelector('svg.chart'); }
+    else if (!seen.avg && chartOn) { k = 'avg'; tg = view.querySelector('.avgtog'); }
     if (!tg) return;
     const el = document.createElement('div'); el.id = 'tip'; el.dataset.k = k; el.setAttribute('role', 'status');
-    el.innerHTML = esc(t(k === 'eye' ? 'tipEye' : 'tipChart')) + '<i></i>'; document.body.appendChild(el);
+    el.innerHTML = esc(t({ eye:'tipEye', chart:'tipChart', calTap:'calHint', listTap:'listHint', avg:'chartHint' }[k])) + '<i></i>'; document.body.appendChild(el);
     const tr = tg.getBoundingClientRect(), br = el.getBoundingClientRect(), vw = innerWidth, cx = tr.left + tr.width / 2;
     const left = Math.min(Math.max(16, cx - br.width / 2), vw - 16 - br.width);
     const top = k === 'chart' ? tr.top + tr.height / 2 - br.height - 10 : tr.bottom + 10;
@@ -813,7 +819,7 @@ function maybeTip(){
     const ar = el.querySelector('i'); ar.style.left = Math.min(Math.max(12, cx - left - 6), br.width - 24) + 'px';
   }, 350);
 }
-document.addEventListener('pointerdown', () => closeTip(true), true);
+document.addEventListener('pointerdown', () => { if (document.getElementById('tip')) { closeTip(true); maybeTip(); } }, true);  // next bubble on this screen, if any
 
 const layer = document.getElementById('layer');
 let dlgActs = [];
@@ -1015,7 +1021,7 @@ function vCal(){
   <div class="calinfo">
     ${flags.length ? `<div class="flaglist">${flags.map(k => `<button class="flagitem" data-act="dayTap" data-k="${k}">${S.records[k].flag ? flagMark() : '<span class="fmsp"></span>'}<span class="num">${fullDate(k)}</span> · ${esc(S.records[k].memo || t('flagDefault'))}</button>`).join('')}</div>` : ''}
   </div>
-  <span class="small foothint"><span>${t('calHint')}</span></span>`;
+`;
 }
 
 function vList(){
@@ -1043,7 +1049,7 @@ function vList(){
     ${any || n > 1 ? body : `<p class="empty">${t('listEmpty')}</p>`}
   </div>
   ${hasOlder ? `<button class="textbtn" data-act="moreMonth">${t('prevMonth', monthName(mm))}</button>` : ''}
-  ${any ? `<span class="small foothint">${t('listHint')}${n >= 3 ? ' ' + t('listLong') : ''}</span>` : ''}`;
+`;
 }
 
 function metricVal(r, met){ const x = r[met]; if (x == null) return null; return met === 'f' ? x : toU(x); }
@@ -1196,7 +1202,7 @@ function vChart(){
   </div>
   ${UI.chartMode === 'table' ? body : ''}
   ${stats}
-  ${UI.chartMode === 'table' ? '' : `<span class="small foothint chint">${esc(t('chartHint')).replace(/\n/g, '<br>')}</span>`}`;
+`;
 }
 
 function spark(pts){
@@ -1350,7 +1356,7 @@ function growChart(){
     const floor = tp && UI.calTip ? nv.getBoundingClientRect().top - UI.calTip.off - th / 2 : nv.getBoundingClientRect().top;  // the tip's top, at the calendar tip's height
     const B = st.getBoundingClientRect().top - cc.getBoundingClientRect().bottom, C = floor - st.getBoundingClientRect().bottom;
     const D = tp && UI.calTip ? UI.calTip.off - th / 2 : B;  /* with the tip: C = D (tip → tab bar); A = B */
-    const extra = (C - D) / z - 1, pm = Math.max(0, Math.min(12, extra)), hx = Math.max(-100, Math.min(400, (extra - pm) * 340 / (sv.getBoundingClientRect().width / z)));
+    const extra = (C - D) / z, pm = Math.max(0, Math.min(12, extra)), hx = Math.max(-100, Math.min(400, (extra - pm) * 340 / (sv.getBoundingClientRect().width / z)));
     UI._fit = view.getAttribute('data-fit');
     if (pm > 0.5 || Math.abs(hx) > 0.5) { UI.chartPm = pm; UI.chartHx = hx; UI._grow = 2; render(); }
   }
@@ -1375,13 +1381,13 @@ function fitScreen(){
   if (chTip && (!UI.calTip || UI.calTip.key !== innerHeight + '/' + (S.settings.fs || 'm')) && !UI._probe) { placeListTip(); return; }  // learn the calendar tip's height first
   const over = () => view.scrollHeight - view.clientHeight > 0;
   const days = UI.tab === 'cal' && view.querySelector('.days'), pads = [];
-  if (days) {  /* calendar: rows 80 in every month; tip box 45 above the tab bar; the memo list takes whatever is left */
-    view.style.setProperty('--dayh', '80px');
+  if (days) {  /* calendar: rows 85 in every month; the memo list runs down to 18 above the tab bar */
+    view.style.setProperty('--dayh', '85px');
     const ci = view.querySelector('.calinfo'), z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, nb = document.querySelector('.tabbar');
     if (ci && nb) { ci.style.marginTop = ((UI.homeGap || 18) - 14) + 'px';  // calendar → first memo = home's today card → goal card
-      const rows = days.children.length / 7, fill = () => (nb.getBoundingClientRect().top - 45 * z - ci.getBoundingClientRect().top) / z;
-      let left6 = fill() - (6 - rows) * 80 - 50;  // a six-week month must still show one memo row (50); rows shrink only if it can't
-      if (left6 < 0) view.style.setProperty('--dayh', Math.max(45, 80 + left6 / 6) + 'px');
+      const rows = days.children.length / 7, fill = () => (nb.getBoundingClientRect().top - 18 * z - ci.getBoundingClientRect().top) / z;
+      let left6 = fill() - (6 - rows) * 85 - 44;  // a six-week month must still show one memo row (44); rows shrink only if it can't
+      if (left6 < 0) view.style.setProperty('--dayh', Math.max(45, 85 + left6 / 6) + 'px');
       ci.style.height = Math.max(0, fill()) + 'px'; }
   } else if (UI._grow === 2) { if (UI._fit) view.setAttribute('data-fit', UI._fit); }
   else if (!chTip) for (let lv = 1; lv <= 3 && over(); lv++) view.setAttribute('data-fit', lv);
@@ -1396,6 +1402,7 @@ function fitScreen(){
     st.style.marginTop = (parseFloat(getComputedStyle(st).marginTop) + (A - (st.getBoundingClientRect().top - cc.getBoundingClientRect().bottom)) / z) + 'px'; }
   if (st && cc.querySelector('svg.chart') && !UI._grow) growChart();
   if (chTip && UI._grow !== 1) placeListTip();
+  if (st && UI._grow !== 1) { const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1; st.style.marginBottom = '0px'; const o = view.scrollHeight - view.clientHeight; if (o > 0) st.style.marginBottom = (-o / z) + 'px'; }  // the view's bottom padding must not make it scroll
   { const fb = UI.tab === 'home' ? view.querySelector('.homebody > *') : UI.tab === 'cal' ? view.querySelector('.calcard') : null; if (fb) UI.boxTop = fb.getBoundingClientRect().top; }
   if (UI.tab === 'home') { const hb = [...view.querySelectorAll('.homebody > *')]; if (hb.length > 1) { const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1; UI.homeGap = (hb[1].getBoundingClientRect().top - hb[0].getBoundingClientRect().bottom) / z; } }
   if (days) { const tp = view.querySelector('.foothint'), nv = document.querySelector('.tabbar'); if (tp && nv) { const r = tp.querySelector('span') ? tp.querySelector('span').getBoundingClientRect() : tp.getBoundingClientRect(); UI.calTip = { key:innerHeight + '/' + (S.settings.fs || 'm'), off:nv.getBoundingClientRect().top - (r.top + r.height / 2) }; } }
@@ -1427,7 +1434,7 @@ function openRecord(k, mode){
       <div style="display:flex;flex-direction:column;border-bottom:1px solid var(--line2);padding:6px 0 12px">
         <div class="frow" style="border:0;min-height:52px"><label for="rW">${t('weight')}</label>
           <div class="unitin"><button type="button" class="nclr" tabindex="-1" aria-label="${t('clear')}">${svg('x')}</button><input class="nin main num" id="rW" maxlength="5" inputmode="decimal" autocomplete="off" placeholder="${ph}" value="${val(r.w)}"><span>${U()}</span></div></div>
-        <p class="small" style="margin:2px 0 0">${t('sameTime')}</p>
+        <p class="small" style="margin:6px 0 0">${t('sameTime')}</p>
       </div>
       ${S.settings.items === 'w' ? '' : `<div class="frow"><label for="rF">${t('fat')} <span class="opt">${t('optional')}</span></label>
         <div class="unitin"><button type="button" class="nclr" tabindex="-1" aria-label="${t('clear')}">${svg('x')}</button><input class="nin num" id="rF" maxlength="4" inputmode="decimal" autocomplete="off" placeholder="–" value="${r.f == null ? '' : r.f.toFixed(1)}"><span>%</span></div></div>
@@ -1437,7 +1444,7 @@ function openRecord(k, mode){
         <div style="display:flex;align-items:center;gap:10px"><label for="rMemo" style="flex:none;width:64px;font-size:15px;color:var(--sub);line-height:44px">${t('memo')}</label>
           <input class="tin" id="rMemo" maxlength="40" placeholder="${t('memoPh')}" value="${esc(r.memo || '')}">
           <button type="button" class="flagbtn" id="rFlag" data-act="flagTog" aria-pressed="${!!r.flag}" aria-label="${t('flagLabel')}">${svg('star')}</button></div>
-        <span class="small">${t('flagHint')}</span>
+        <span class="small" style="margin-top:4px">${t('flagHint')}</span>
       </div>
     </div>
     <p class="small rhint" style="margin:0;text-align:center">${t('ruleHint')}</p>
