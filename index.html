@@ -48,28 +48,28 @@
   --line:#2A2B2F; --line2:#232427; --track:#2C2D31;
   --accent:#A9C7B9; --accentSoft:#1F2A26; --accentInk:#D5E6DE; --onAccent:#0F1012;
   --weekend:#D98C98; --danger:#EF7A70; --btn:#EDEDEE; --btnFg:#0F1012;
-  --scrim:rgba(0,0,0,.65); --disabled:#45464A; color-scheme:dark;
+  --scrim:rgba(0,0,0,.65); --disabled:#45464A; color-scheme:dark; --splash:var(--accentSoft); --splashFg:var(--fg);
 }
 :root:not([data-theme="light"])[data-dark="b"]{
   --bg:#121110; --card:#1C1B19; --fg:#EFEAE3; --sub:#A69F95; --faint:#746E66;
   --line:#2D2A27; --line2:#252320; --track:#302D29;
   --accent:#D6A55C; --accentSoft:#2D251A; --accentInk:#F0D9B5; --onAccent:#1A1408;
   --weekend:#E08F8F; --danger:#EF7A70; --btn:#EFEAE3; --btnFg:#121110;
-  --scrim:rgba(0,0,0,.65); --disabled:#48443F;
+  --scrim:rgba(0,0,0,.65); --disabled:#48443F; --splash:var(--accent); --splashFg:var(--bg);
 }}
 :root[data-theme="dark"]{
   --bg:#0F1012; --card:#1A1B1E; --fg:#EDEDEE; --sub:#9C9DA2; --faint:#6E6F74;
   --line:#2A2B2F; --line2:#232427; --track:#2C2D31;
   --accent:#A9C7B9; --accentSoft:#1F2A26; --accentInk:#D5E6DE; --onAccent:#0F1012;
   --weekend:#D98C98; --danger:#EF7A70; --btn:#EDEDEE; --btnFg:#0F1012;
-  --scrim:rgba(0,0,0,.65); --disabled:#45464A; color-scheme:dark;
+  --scrim:rgba(0,0,0,.65); --disabled:#45464A; color-scheme:dark; --splash:var(--accentSoft); --splashFg:var(--fg);
 }
 :root[data-theme="dark"][data-dark="b"]{
   --bg:#121110; --card:#1C1B19; --fg:#EFEAE3; --sub:#A69F95; --faint:#746E66;
   --line:#2D2A27; --line2:#252320; --track:#302D29;
   --accent:#D6A55C; --accentSoft:#2D251A; --accentInk:#F0D9B5; --onAccent:#1A1408;
   --weekend:#E08F8F; --danger:#EF7A70; --btn:#EFEAE3; --btnFg:#121110;
-  --scrim:rgba(0,0,0,.65); --disabled:#48443F;
+  --scrim:rgba(0,0,0,.65); --disabled:#48443F; --splash:var(--accent); --splashFg:var(--bg);
 }
 .zw{display:flex;flex-direction:column;gap:14px}
 /* Fit-to-screen: Home, Calendar and Charts never scroll. Each level tightens spacing; the last resort scales slightly. */
@@ -171,7 +171,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .msicon{display:block;width:44px;height:33px;margin:0 auto 8px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
 .msicon .f{fill:var(--accent);stroke-linejoin:round}
 .msbody{text-align:center;margin:5px 0 0;color:var(--sub);font-size:14px;line-height:1.5}
-#splash{position:fixed;inset:0;z-index:9999;background:var(--accent);color:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .3s}
+#splash{position:fixed;inset:0;z-index:9999;background:var(--splash,var(--accent));color:var(--splashFg,var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .3s}
 #splash b{font-size:44px;font-weight:700;letter-spacing:-.5px}
 #splash span{font-size:15px;margin-top:14px;opacity:.8}
 #splash small{position:absolute;bottom:calc(60px + env(safe-area-inset-bottom,0px));font-size:12px;opacity:.7}
@@ -378,7 +378,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .c-goaltxt{fill:var(--accent);font-size:12px;font-weight:600;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
 .c-dot{fill:var(--card);stroke:var(--accent);stroke-width:2}
 .c-end{fill:var(--accent)}
-.c-val{fill:var(--fg);font-size:13px;font-weight:700;font-family:var(--font);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.c-val{fill:var(--fg);font-size:15px;font-weight:700;font-family:var(--font);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .c-flag{stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3}
 .c-flagbox{fill:var(--accent)}
 .c-flagtxt{fill:var(--onAccent);font-size:12px;font-family:var(--font)}
@@ -514,7 +514,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.40';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.41';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -1059,9 +1059,9 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms, hx = 0)
   /* goal popup: milestone weights sit on the y axis in the accent colour; a tick label too close to one is left out */
   const msY = ms ? ms.list.concat(target != null ? [target] : []).map(Y) : [];
   ticks.forEach(v => { const yy = Y(v).toFixed(1), near = msY.some(m => Math.abs(m - yy) < 14);
-    s += `<line class="c-grid" x1="${Lm}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/>${near ? '' : `<text class="c-lab" x="${Lm - 14}" y="${(+yy + 4).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`}`; });
-  if (ms && target != null) s += `<text class="c-msax on" x="${Lm - 14}" y="${(Y(target) + 4).toFixed(1)}" text-anchor="end">${target.toFixed(1)}</text>`;
-  if (ms) ms.list.forEach((v, i) => { s += `<text class="c-msax${i < ms.hit ? ' on' : ''}" x="${Lm - 14}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`; });
+    s += `<line class="c-grid" x1="${Lm}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/>${near ? '' : `<text class="c-lab" x="${Lm - 15}" y="${(+yy + 4).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`}`; });
+  if (ms && target != null) s += `<text class="c-msax on" x="${Lm - 15}" y="${(Y(target) + 4).toFixed(1)}" text-anchor="end">${target.toFixed(1)}</text>`;
+  if (ms) ms.list.forEach((v, i) => { s += `<text class="c-msax${i < ms.hit ? ' on' : ''}" x="${Lm - 15}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`; });
   (flags || []).forEach(f => { if (f[0] < k0 || f[0] > k1) return; const xx = X(f[0]);
     if (span <= 31) {
       const txt = shortLabel(String(f[1])), bw = Math.max(36, [...txt].reduce((w, ch) => w + (/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af\u4e00-\u9fff]/.test(ch) ? 10.5 : /[A-Z]/.test(ch) ? 7 : ch === ' ' ? 3 : 5.8), 0) + 16);
@@ -1094,8 +1094,9 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms, hx = 0)
     s += `<path class="c-msflag" d="M${x.toFixed(1)},${(y - 10).toFixed(1)}V${(y - 25).toFixed(1)}"/><path class="c-msflag f" d="M${x.toFixed(1)},${(y - 25).toFixed(1)}L${(x + 8).toFixed(1)},${(y - 22).toFixed(1)}L${x.toFixed(1)},${(y - 19).toFixed(1)}Z"/><circle class="c-mshit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`; });
   s += `<circle class="c-end" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${endR}"/>`;
   s += `<text class="c-val" x="${Math.min(lx, W - Rm - 4).toFixed(1)}" y="${(ly > H/2 && !flagLast ? ly - 10 : ly + 20).toFixed(1)}" text-anchor="end">${pts[pts.length-1][1].toFixed(1)}</text>`;
+  /* the three date labels always sit at the same x: left edge, exact centre, right edge */
   const mid = addDays(k0, Math.round(span / 2));
-  [[k0,'start'],[mid,'middle'],[k1,'end']].forEach(([k, a]) => { s += `<text class="c-lab" x="${X(k).toFixed(1)}" y="${H - Bm + 24}" text-anchor="${a}">${md(k)}</text>`; });
+  [[k0,'start',Lm],[mid,'middle',(Lm + W - Rm) / 2],[k1,'end',W - Rm]].forEach(([k, a, x]) => { s += `<text class="c-lab" x="${x.toFixed(1)}" y="${(H - Bm + 23.5).toFixed(1)}" text-anchor="${a}">${md(k)}</text>`; });
   s += `<g class="c-tip" style="display:none"><line class="c-tipl" x1="0" y1="${Tm - 6}" x2="0" y2="${H - Bm}"/><circle class="c-tipd" r="5"/><rect class="c-tipb" rx="6" width="94" height="32"/><text class="c-tipt1" text-anchor="middle"></text><text class="c-tipt2" text-anchor="middle"></text></g>`;
   return s + '</svg>';
 }
