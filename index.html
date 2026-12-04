@@ -79,15 +79,13 @@
 .view[data-fit] .cheerwrap{margin:-12px 0 calc(-20px / var(--z,1));min-height:44px}
 .view[data-fit] .homebody .hero{padding:16px 20px 16px;gap:4px}
 .view[data-fit] .homebody .hero .primary{margin-top:7.5px!important;height:50px}
-.view[data-fit] .day{height:54px;padding-top:4px;gap:2px}
+.view[data-fit] .day{padding-top:4px;gap:2px}
 .view[data-fit] .chartcard{padding:16px 12px 10px;gap:8px}  /* top padding never shrinks, so the date row stays put */
 .view[data-fit] .stat{padding:10px 12px}
 .view[data-fit="2"] .big{font-size:54px}
-.view[data-fit="2"] .day{height:48px}
 .view[data-fit="2"] .card{padding:14px 18px}
 .view[data-fit="2"] .homebody .hero .primary{height:46px}
 .zw{zoom:var(--z,1)}
-.view[data-fit="3"] .day{height:44px}
 .view[data-fit="3"] .homebody{gap:8px}
 .view[data-fit="3"] .cheerwrap{min-height:32px;margin:-8px 0 calc(-20px / var(--z,1))}
 .view[data-fit="3"] .homebody .hero{padding:12px 18px 12px}
@@ -169,7 +167,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .c-ms.on{stroke:var(--accent);stroke-dasharray:none;opacity:.45}
 .c-mstxt{fill:var(--sub);font-size:10px;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}  /* wide halo: the label sits on its own line */
 .c-mstxt.on{fill:var(--accent);font-weight:600}
-.c-mshit{fill:var(--accent)}
+.c-mshit,.c-end.ring{fill:var(--bg);stroke:var(--accent);stroke-width:2}
 .msicon{display:block;width:44px;height:33px;margin:0 auto 8px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
 .msicon .f{fill:var(--accent);stroke-linejoin:round}
 .msbody{text-align:center;margin:5px 0 0;color:var(--sub);font-size:14px;line-height:1.5}
@@ -212,7 +210,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .calcard{background:var(--card);border-radius:20px;padding:20px 8px 15px}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:12px;font-weight:600;color:var(--sub);padding-bottom:8px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px}
-.day{position:relative;height:62px;border:0;background:transparent;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--fg);border-radius:12px}
+.day{position:relative;height:var(--dayh,62px);border:0;background:transparent;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--fg);border-radius:12px}
 .day:disabled{color:var(--disabled);cursor:default}
 .day .n{width:30px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;box-sizing:border-box}
 .day.today .n{border:1.5px solid var(--fg)}
@@ -228,12 +226,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .row-fg .lmemo2{position:absolute;left:98px;right:30px;bottom:10px;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row-fg .lmemo{grid-column:2 / -1;color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .day .n{position:relative}
+/* marks hang under the number, so a mark never moves the number (buttons centre their content) */
+.day .wv,.day .mm,.day .dt{position:absolute;left:0;right:0;margin-left:auto;margin-right:auto;top:40px;text-align:center}
+.day .dt{top:44px}
 .day .fl{position:absolute;top:3px;left:calc(100% - 5px);color:var(--accent);display:flex}
 .day .fl svg{width:14px;height:14px;fill:currentColor}
 .we{color:var(--weekend)}
 .flaglist{display:flex;flex-direction:column;gap:6px}
 /* The month's list scrolls in the space left over, so the grid and the tip never move. */
-.calinfo{display:flex;flex-direction:column;gap:6px;padding:0;flex:1 1 auto;height:0;min-height:calc(3 * var(--fih,44px) + 12px);overflow-y:auto}
+.calinfo{display:flex;flex-direction:column;gap:6px;padding:0;flex:0 0 auto;height:calc(3 * 44px + 12px);overflow-y:auto}
 .calinfo > *{flex-shrink:0}
 .flagitem{display:flex;align-items:center;gap:8px;background:var(--card);border:0;border-radius:12px;padding:10px 12px;font-size:13px;text-align:left;min-height:44px}
 .flagicon{width:17px;height:17px;fill:var(--accent);stroke:none;flex:none}
@@ -511,7 +512,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.37';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.38';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -1089,7 +1090,8 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
     const x = X(p[0]), y = Y(p[1]);
     if (p === pts[pts.length - 1]) flagLast = true;
     s += `<path class="c-msflag" d="M${x.toFixed(1)},${(y - 10).toFixed(1)}V${(y - 25).toFixed(1)}"/><path class="c-msflag f" d="M${x.toFixed(1)},${(y - 25).toFixed(1)}L${(x + 8).toFixed(1)},${(y - 22).toFixed(1)}L${x.toFixed(1)},${(y - 19).toFixed(1)}Z"/><circle class="c-mshit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`; });
-  s += `<circle class="c-end" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${endR}"/>`;
+  s += `<circle class="c-end${ms ? ' ring' : ''}" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${endR}"/>`;
+  if (ms) s += `<polyline class="c-line" points="${line}" style="stroke-width:${lw}"/>`;  // line on top: it meets the dot centres
   s += `<text class="c-val" x="${Math.min(lx, W - Rm - 4).toFixed(1)}" y="${(ly > H/2 && !flagLast ? ly - 10 : ly + 20).toFixed(1)}" text-anchor="end">${pts[pts.length-1][1].toFixed(1)}</text>`;
   const mid = addDays(k0, Math.round(span / 2));
   [[k0,'start'],[mid,'middle'],[k1,'end']].forEach(([k, a]) => { s += `<text class="c-lab" x="${X(k).toFixed(1)}" y="${H - Bm + 19}" text-anchor="${a}">${md(k)}</text>`; });
@@ -1320,7 +1322,11 @@ function fitScreen(){
   /* Calendar: size every month as a 6-week one, so the row height depends only on the screen and text size. */
   const days = UI.tab === 'cal' && view.querySelector('.days'), pads = [];
   if (days) while (days.children.length < 42) pads.push(days.appendChild(Object.assign(document.createElement('button'), { className:'day' })));
-  for (let lv = 1; lv <= 3 && over(); lv++) view.setAttribute('data-fit', lv);
+  if (days) {  /* calendar: rows shrink smoothly (62 down to 45) to leave room for three memo rows and the tip */
+    view.style.setProperty('--dayh', '62px');
+    const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, d = (view.scrollHeight - view.clientHeight) / z;
+    if (d > 0) view.style.setProperty('--dayh', Math.max(45, 62 - d / 6) + 'px');
+  } else for (let lv = 1; lv <= 3 && over(); lv++) view.setAttribute('data-fit', lv);
   pads.forEach(x => x.remove());
   /* Change tab: metric chips sit exactly halfway between the Graph/Table switch and the white card. */
   const ch = UI.tab === 'chart' && view.querySelector('.chips'), sg = view.querySelector('.top .seg'), cc = view.querySelector('.chartcard');
