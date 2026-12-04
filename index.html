@@ -169,7 +169,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .c-ms.on{stroke:var(--accent);stroke-dasharray:none;opacity:.45}
 .c-mstxt{fill:var(--sub);font-size:10px;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}  /* wide halo: the label sits on its own line */
 .c-mstxt.on{fill:var(--accent);font-weight:600}
-.c-mshit{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+.c-mshit{fill:var(--accent)}
 .msicon{display:block;width:44px;height:33px;margin:0 auto 8px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
 .msicon .f{fill:var(--accent);stroke-linejoin:round}
 .msbody{text-align:center;margin:5px 0 0;color:var(--sub);font-size:14px;line-height:1.5}
@@ -233,7 +233,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .we{color:var(--weekend)}
 .flaglist{display:flex;flex-direction:column;gap:6px}
 /* The month's list scrolls in the space left over, so the grid and the tip never move. */
-.calinfo{display:flex;flex-direction:column;gap:6px;padding:0;flex:1 1 auto;height:0;min-height:45px;overflow-y:auto}
+.calinfo{display:flex;flex-direction:column;gap:6px;padding:0;flex:1 1 auto;height:0;min-height:calc(3 * var(--fih,44px) + 12px);overflow-y:auto}
 .calinfo > *{flex-shrink:0}
 .flagitem{display:flex;align-items:center;gap:8px;background:var(--card);border:0;border-radius:12px;padding:10px 12px;font-size:13px;text-align:left;min-height:44px}
 .flagicon{width:17px;height:17px;fill:var(--accent);stroke:none;flex:none}
@@ -361,7 +361,8 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .periods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--bg);border-radius:12px;padding:4px}
 .periods button{height:36px;border:0;border-radius:9px;background:transparent;font-size:13px;color:var(--sub)}
 .periods button[aria-pressed="true"]{background:var(--card);color:var(--fg);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.chartcard + .stats{margin-top:11px}  /* gap 25 */
+.chartcard + .stats{margin-top:16px}  /* gap 30 */
+.sheet .chartcard + .stats{margin-top:0}  /* goal popup: stats halfway between chart and summary */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .stat{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .stat b{font-size:18px}
@@ -414,7 +415,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 /* layers */
 #layer{position:fixed;inset:0;z-index:50}
 .scrim{position:absolute;inset:0;background:var(--scrim);animation:fade .2s}
-.sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;max-height:92%;overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;box-sizing:border-box;padding-top:10px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px;animation:up .25s ease-out}
+.sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;max-height:calc(100% - env(safe-area-inset-top,0px) - 10px);overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;box-sizing:border-box;padding-top:10px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px;animation:up .25s ease-out}
 .handle{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center}
 .shead{display:flex;justify-content:space-between;align-items:center}
 .shead h2{margin:0;font-size:19px;font-weight:700}
@@ -510,7 +511,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.36';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.37';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -832,7 +833,7 @@ function archiveGoal(type, endK){
     type, start:g.start, end:endK, startW:g.startW, endW, target:g.target, pts });
   S.goal = null; persist();
 }
-function callName(){ const n = esc((S.settings.name || '').trim()); return n && S.settings.avatar ? S.settings.avatar + ' ' + n : n; }
+function callName(){ const n = esc((S.settings.name || '').trim()); return n && S.settings.avatar ? S.settings.avatar + '\u00a0 ' + n : n; }
 function withName(x){ const nm = callName(); return !nm ? x : L() === 'en' ? x.replace(/!$/, ', ' + nm + '!') : nm + '님, ' + x; }
 function checkGoal(onlyEnd){
   const g = S.goal; if (!g) return;
@@ -1061,8 +1062,9 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
   (flags || []).forEach(f => { if (f[0] < k0 || f[0] > k1) return; const xx = X(f[0]);
     if (span <= 31) {
       const txt = shortLabel(String(f[1])), bw = Math.max(36, [...txt].reduce((w, ch) => w + (/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af\u4e00-\u9fff]/.test(ch) ? 10.5 : /[A-Z]/.test(ch) ? 7 : ch === ' ' ? 3 : 5.8), 0) + 16);
-      const bx = Math.max(Lm, Math.min(xx - bw / 2, W - Rm - bw));
-      s += `<line class="c-flag" x1="${xx.toFixed(1)}" y1="27" x2="${xx.toFixed(1)}" y2="${H - Bm}"/><rect class="c-flagbox" x="${bx.toFixed(1)}" y="4" width="${bw.toFixed(1)}" height="18" rx="4"/><text class="c-flagtxt" x="${(bx + bw / 2).toFixed(1)}" y="16" text-anchor="middle">${esc(txt)}</text>`;
+      /* centred over its line if it fits inside the chart; otherwise beside the line's top, 5 apart (same as box-to-line now) */
+      const fits = xx - bw / 2 >= Lm && xx + bw / 2 <= W - Rm, bx = fits ? xx - bw / 2 : xx + bw / 2 > W - Rm ? xx - 5 - bw : xx + 5, by = fits ? 4 : 27;
+      s += `<line class="c-flag" x1="${xx.toFixed(1)}" y1="27" x2="${xx.toFixed(1)}" y2="${H - Bm}"/><rect class="c-flagbox" x="${bx.toFixed(1)}" y="${by}" width="${bw.toFixed(1)}" height="18" rx="4"/><text class="c-flagtxt" x="${(bx + bw / 2).toFixed(1)}" y="${by + 12}" text-anchor="middle">${esc(txt)}</text>`;
     } else {
       s += `<line class="c-flag" x1="${xx.toFixed(1)}" y1="21" x2="${xx.toFixed(1)}" y2="${H - Bm}"/><path class="c-star" transform="translate(${(xx - 7).toFixed(1)} 2) scale(.5833)" d="${STAR}"/>`;
     } });
@@ -1086,7 +1088,7 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
     if (!p) return;
     const x = X(p[0]), y = Y(p[1]);
     if (p === pts[pts.length - 1]) flagLast = true;
-    s += `<path class="c-msflag" d="M${x.toFixed(1)},${(y - 9).toFixed(1)}V${(y - 24).toFixed(1)}"/><path class="c-msflag f" d="M${x.toFixed(1)},${(y - 24).toFixed(1)}L${(x + 8).toFixed(1)},${(y - 21).toFixed(1)}L${x.toFixed(1)},${(y - 18).toFixed(1)}Z"/><circle class="c-mshit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`; });
+    s += `<path class="c-msflag" d="M${x.toFixed(1)},${(y - 10).toFixed(1)}V${(y - 25).toFixed(1)}"/><path class="c-msflag f" d="M${x.toFixed(1)},${(y - 25).toFixed(1)}L${(x + 8).toFixed(1)},${(y - 22).toFixed(1)}L${x.toFixed(1)},${(y - 19).toFixed(1)}Z"/><circle class="c-mshit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`; });
   s += `<circle class="c-end" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${endR}"/>`;
   s += `<text class="c-val" x="${Math.min(lx, W - Rm - 4).toFixed(1)}" y="${(ly > H/2 && !flagLast ? ly - 10 : ly + 20).toFixed(1)}" text-anchor="end">${pts[pts.length-1][1].toFixed(1)}</text>`;
   const mid = addDays(k0, Math.round(span / 2));
@@ -1527,7 +1529,7 @@ function openLive(){
   const lw = latestW(), cur = lw && lw.k >= g.start ? lw.w : g.startW;
   openSheet(`${sheetHead(g.title ? g.title : t('goalName', fWU(g.target)))}
     <span class="sub num" style="margin-top:-8px">${ymd(g.start)} – ${g.end ? ymd(g.end) + ' (' + dur(g.start, g.end) + ')' : t('noEnd')}</span>
-    <div class="chartcard" style="background:var(--bg)">${buildChart(pts, g.start, k1, flags, U(), false, null, toU(g.target), { list:msList(g), hit:g.msHit || 0, down:g.target < g.startW })}</div>
+    <div class="chartcard" style="background:var(--bg);padding-bottom:6px">${buildChart(pts, g.start, k1, flags, U(), false, null, toU(g.target), { list:msList(g), hit:g.msHit || 0, down:g.target < g.startW })}</div>
     <div class="stats num">
       <div class="stat" style="background:var(--bg)"><span class="small">${t('stStart')}</span><b>${fWU(g.startW)}</b></div>
       <div class="stat" style="background:var(--bg)"><span class="small">${t('stEnd')}</span><b>${fWU(cur)}</b></div>
