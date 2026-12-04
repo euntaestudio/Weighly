@@ -80,7 +80,7 @@
 .view[data-fit] .homebody .hero{padding:16px 20px 16px;gap:4px}
 .view[data-fit] .homebody .hero .primary{margin-top:7.5px!important;height:50px}
 .view[data-fit] .day{padding-top:4px;gap:2px}
-.view[data-fit] .chartcard{padding:16px 12px 10px;gap:8px}  /* top padding never shrinks, so the date row stays put */
+.view[data-fit] .chartcard{padding:16px 12px 12px;gap:8px}  /* top padding never shrinks, so the date row stays put */
 .view[data-fit] .stat{padding:10px 12px}
 .view[data-fit="2"] .big{font-size:54px}
 .view[data-fit="2"] .card{padding:14px 18px}
@@ -165,9 +165,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .barwrap{position:relative;width:100%;margin-top:6px}
 .c-ms{stroke:var(--faint);stroke-width:1;stroke-dasharray:2 4}
 .c-ms.on{stroke:var(--accent);stroke-dasharray:none;opacity:.45}
-.c-mstxt{fill:var(--sub);font-size:10px;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}  /* wide halo: the label sits on its own line */
+.c-mstxt{fill:var(--sub);font-size:11px;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}  /* wide halo: the label sits on its own line */
 .c-mstxt.on{fill:var(--accent);font-weight:600}
-.c-mshit,.c-end.ring{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.c-mshit{fill:var(--accent)}
 .msicon{display:block;width:44px;height:33px;margin:0 auto 8px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
 .msicon .f{fill:var(--accent);stroke-linejoin:round}
 .msbody{text-align:center;margin:5px 0 0;color:var(--sub);font-size:14px;line-height:1.5}
@@ -178,7 +178,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #splash.out{opacity:0;pointer-events:none}
 .c-msflag{stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;fill:none}
 .c-msflag.f{fill:var(--accent);stroke-linejoin:round}
-.c-msax{fill:var(--accent);font-size:10px;font-family:var(--font);opacity:.75}
+.c-msax{fill:var(--accent);font-size:11px;font-family:var(--font);opacity:.75}
 .c-msax.on{opacity:1;font-weight:600}
 .c-burst{stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;fill:none}
 .msdot{position:absolute;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:var(--faint);text-decoration:none}
@@ -234,7 +234,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .we{color:var(--weekend)}
 .flaglist{display:flex;flex-direction:column;gap:6px}
 /* The month's list scrolls in the space left over, so the grid and the tip never move. */
-.calinfo{display:flex;flex-direction:column;gap:6px;padding:0;flex:0 0 auto;height:calc(3 * 44px + 12px);overflow-y:auto}
+.calinfo{display:flex;flex-direction:column;gap:6px;padding:0;flex:1 1 auto;height:0;min-height:45px;overflow-y:auto}
 .calinfo > *{flex-shrink:0}
 .flagitem{display:flex;align-items:center;gap:8px;background:var(--card);border:0;border-radius:12px;padding:10px 12px;font-size:13px;text-align:left;min-height:44px}
 .flagicon{width:17px;height:17px;fill:var(--accent);stroke:none;flex:none}
@@ -357,7 +357,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .stitle{height:20px;padding-top:0!important;box-sizing:border-box;line-height:20px;white-space:nowrap;overflow:hidden}
 .chipwrap{height:69px;display:flex;flex-direction:column;justify-content:center;flex:none}
 .view[data-fit] .chipwrap{height:73px}
-.chartcard{background:var(--card);border-radius:20px;padding:16px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.chartcard{background:var(--card);border-radius:20px;padding:16px 12px 12px;display:flex;flex-direction:column;gap:12px}
 .chartcard svg{width:100%;height:auto;display:block}
 .periods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--bg);border-radius:12px;padding:4px}
 .periods button{height:36px;border:0;border-radius:9px;background:transparent;font-size:13px;color:var(--sub)}
@@ -368,18 +368,18 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .stat{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .stat b{font-size:18px}
 .c-grid{stroke:var(--track);stroke-width:1}
-.c-lab{fill:var(--sub);font-size:9.5px;font-family:var(--font)}
-.c-axt{fill:var(--sub);font-size:9.5px;font-weight:600;font-family:var(--font)}
+.c-lab{fill:var(--sub);font-size:11px;font-family:var(--font)}
+.c-axt{fill:var(--sub);font-size:11px;font-weight:600;font-family:var(--font)}
 .c-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .c-area{fill:var(--accent);opacity:.1}
 .c-goal{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4;opacity:.75}
-.c-goaltxt{fill:var(--accent);font-size:10px;font-weight:600;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.c-goaltxt{fill:var(--accent);font-size:11px;font-weight:600;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
 .c-dot{fill:var(--card);stroke:var(--accent);stroke-width:2}
 .c-end{fill:var(--accent)}
 .c-val{fill:var(--fg);font-size:13px;font-weight:700;font-family:var(--font);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .c-flag{stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3}
 .c-flagbox{fill:var(--accent)}
-.c-flagtxt{fill:var(--onAccent);font-size:10.5px;font-family:var(--font)}
+.c-flagtxt{fill:var(--onAccent);font-size:11px;font-family:var(--font)}
 .tbl{background:var(--card);border-radius:20px;overflow:hidden}
 .tbl .r{display:flex;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--line2);font-size:15px}
 .tbl .r:last-child{border-bottom:0}
@@ -512,7 +512,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.38';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.39';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -1036,10 +1036,10 @@ function shortLabel(x){ const ko = /[\uac00-\ud7af]/.test(x), lim = ko ? 7 : 12;
   const ws = x.split(/\s+/); let o = ''; for (const w of ws) { if ((o ? o.length + 1 : 0) + w.length > lim) break; o = o ? o + ' ' + w : w; }
   return o || x.slice(0, lim - 1) + '…'; }
 /* ms = goal popup only: {list, hit, down}. Draws 25/50/75% lines and no per-entry dots. */
-function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
+function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms, hx = 0){
   if (pts.length < 2) return `<p class="empty">${t('notEnough')}</p>`;
   const cid = 'ch' + (++chartSeq);
-  const W = 340, H = 236, Lm = 42, Rm = 13, Tm = 28, Bm = 30;
+  const W = 340, H = 236 + hx, Lm = 42, Rm = 13, Tm = 28, Bm = 30;
   const span = Math.max(1, diffDays(k0, k1));
   const vals = pts.map(p => p[1]);
   if (target != null) vals.push(target);
@@ -1056,7 +1056,7 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
   let s = `<svg id="${cid}" class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(md(pts[0][0]) + ' ' + pts[0][1].toFixed(1) + ' → ' + md(pts[pts.length-1][0]) + ' ' + pts[pts.length-1][1].toFixed(1) + unitLbl)}">`;
   /* goal popup: milestone weights sit on the y axis in the accent colour; a tick label too close to one is left out */
   const msY = ms ? ms.list.concat(target != null ? [target] : []).map(Y) : [];
-  ticks.forEach(v => { const yy = Y(v).toFixed(1), near = msY.some(m => Math.abs(m - yy) < 12);
+  ticks.forEach(v => { const yy = Y(v).toFixed(1), near = msY.some(m => Math.abs(m - yy) < 13);
     s += `<line class="c-grid" x1="${Lm}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/>${near ? '' : `<text class="c-lab" x="${Lm - 10}" y="${(+yy + 3.5).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`}`; });
   if (ms && target != null) s += `<text class="c-msax on" x="${Lm - 10}" y="${(Y(target) + 3.5).toFixed(1)}" text-anchor="end">${target.toFixed(1)}</text>`;
   if (ms) ms.list.forEach((v, i) => { s += `<text class="c-msax${i < ms.hit ? ' on' : ''}" x="${Lm - 10}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`; });
@@ -1090,8 +1090,7 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms){
     const x = X(p[0]), y = Y(p[1]);
     if (p === pts[pts.length - 1]) flagLast = true;
     s += `<path class="c-msflag" d="M${x.toFixed(1)},${(y - 10).toFixed(1)}V${(y - 25).toFixed(1)}"/><path class="c-msflag f" d="M${x.toFixed(1)},${(y - 25).toFixed(1)}L${(x + 8).toFixed(1)},${(y - 22).toFixed(1)}L${x.toFixed(1)},${(y - 19).toFixed(1)}Z"/><circle class="c-mshit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`; });
-  s += `<circle class="c-end${ms ? ' ring' : ''}" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${endR}"/>`;
-  if (ms) s += `<polyline class="c-line" points="${line}" style="stroke-width:${lw}"/>`;  // line on top: it meets the dot centres
+  s += `<circle class="c-end" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${endR}"/>`;
   s += `<text class="c-val" x="${Math.min(lx, W - Rm - 4).toFixed(1)}" y="${(ly > H/2 && !flagLast ? ly - 10 : ly + 20).toFixed(1)}" text-anchor="end">${pts[pts.length-1][1].toFixed(1)}</text>`;
   const mid = addDays(k0, Math.round(span / 2));
   [[k0,'start'],[mid,'middle'],[k1,'end']].forEach(([k, a]) => { s += `<text class="c-lab" x="${X(k).toFixed(1)}" y="${H - Bm + 19}" text-anchor="${a}">${md(k)}</text>`; });
@@ -1161,7 +1160,7 @@ function vChart(){
   }
   const body = UI.chartMode === 'table'
     ? (pts.length ? `<div class="tbl num">${pts.slice().reverse().map(p => `<div class="r"><span>${md(p[0])}&nbsp;&nbsp;<span class="${isWE(p[0]) ? 'we' : 'sub'}">${wdOf(p[0])}</span></span><b>${p[1].toFixed(1)} ${unitLbl}</b></div>`).join('')}</div>` : `<p class="empty">${t('noData')}</p>`)
-    : buildChart(pts, k0, k1, flags, unitLbl, S.settings.avgLine !== false, t(met === 'w' ? 'weight' : met === 'f' ? 'fat' : 'muscle'));
+    : buildChart(pts, k0, k1, flags, unitLbl, S.settings.avgLine !== false, t(met === 'w' ? 'weight' : met === 'f' ? 'fat' : 'muscle'), null, null, UI.chartHx || 0);
   const per = [7, 30, 90, 182, 365];
   return `
   <div class="top">${tabs}
@@ -1170,7 +1169,7 @@ function vChart(){
   <div class="chartcard">
     <div class="row" style="padding:0 6px;align-items:center;min-height:36px"><button class="rangebtn num" data-act="chartRange" data-a="${k0}" data-b="${k1}" aria-label="${t('rangeTitle')}">${ymd(k0)} – ${ymd(k1)}${svg('down')}</button><div style="display:flex;align-items:center;gap:10px">${UI.chartMode === 'table' ? '' : `<button class="avgtog" data-act="avgTog" aria-pressed="${S.settings.avgLine !== false}"><i></i>${t('avg7')}</button>`}</div></div>
     ${UI.chartMode === 'table' ? '' : body}
-    <div class="periods">${per.map(p => `<button data-act="period" data-v="${p}" aria-pressed="${!cus && UI.period === p}">${t('p' + p)}</button>`).join('')}</div>
+    <div class="periods" style="margin-top:${UI.chartPm || 0}px">${per.map(p => `<button data-act="period" data-v="${p}" aria-pressed="${!cus && UI.period === p}">${t('p' + p)}</button>`).join('')}</div>
   </div>
   ${UI.chartMode === 'table' ? body : ''}
   ${stats}`;
@@ -1322,16 +1321,28 @@ function fitScreen(){
   /* Calendar: size every month as a 6-week one, so the row height depends only on the screen and text size. */
   const days = UI.tab === 'cal' && view.querySelector('.days'), pads = [];
   if (days) while (days.children.length < 42) pads.push(days.appendChild(Object.assign(document.createElement('button'), { className:'day' })));
-  if (days) {  /* calendar: rows shrink smoothly (62 down to 45) to leave room for three memo rows and the tip */
-    view.style.setProperty('--dayh', '62px');
+  if (days) {  /* calendar: rows are 54 (as in ver 0.35), shrinking toward 45 only if needed, to leave room for three memo rows and the tip */
+    view.style.setProperty('--dayh', '54px');
     const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, d = (view.scrollHeight - view.clientHeight) / z;
-    if (d > 0) view.style.setProperty('--dayh', Math.max(45, 62 - d / 6) + 'px');
+    if (d > 0) view.style.setProperty('--dayh', Math.max(45, 54 - d / 6) + 'px');
   } else for (let lv = 1; lv <= 3 && over(); lv++) view.setAttribute('data-fit', lv);
   pads.forEach(x => x.remove());
   /* Change tab: metric chips sit exactly halfway between the Graph/Table switch and the white card. */
   const ch = UI.tab === 'chart' && view.querySelector('.chips'), sg = view.querySelector('.top .seg'), cc = view.querySelector('.chartcard');
   if (ch && sg && cc) { ch.style.position = 'relative'; ch.style.top = '0px'; const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, r = ch.getBoundingClientRect();
     ch.style.top = (((sg.getBoundingClientRect().bottom + cc.getBoundingClientRect().top) / 2 - (r.top + r.height / 2)) / z) + 'px'; }
+  /* Change tab, graph: grow the card until the space under the stats row equals the space above it (A = B = C).
+     First up to 12 more above the period buttons, then the rest goes to the plot height. */
+  const st = UI.tab === 'chart' && UI.chartSub !== 'archive' && cc && view.querySelector('.chartcard + .stats'), sv = cc && cc.querySelector('svg.chart'), nv = document.querySelector('.tabbar, nav');
+  if (st && sv && nv) {
+    const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1;
+    const A = ch ? cc.getBoundingClientRect().top - ch.getBoundingClientRect().bottom : null;
+    if (A != null) st.style.marginTop = (parseFloat(getComputedStyle(st).marginTop) + (A - (st.getBoundingClientRect().top - cc.getBoundingClientRect().bottom)) / z) + 'px';  // B = A
+    const B = st.getBoundingClientRect().top - cc.getBoundingClientRect().bottom, C = nv.getBoundingClientRect().top - st.getBoundingClientRect().bottom;
+    const extra = (C - B) / z + (UI.chartPm || 0) + (UI.chartHx || 0) * sv.getBoundingClientRect().width / 340 / z;
+    const pm = Math.max(0, Math.min(12, extra)), hx = Math.max(0, (extra - pm) * 340 / (sv.getBoundingClientRect().width / z));
+    if (Math.abs(pm - (UI.chartPm || 0)) > 1 || Math.abs(hx - (UI.chartHx || 0)) > 2) { UI.chartPm = pm; UI.chartHx = hx; if (!UI._grow) { UI._grow = 1; render(); UI._grow = 0; } }
+  }
 
 }
 addEventListener('resize', () => { try { fitScreen(); } catch(_) {} });
