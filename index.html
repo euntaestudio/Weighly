@@ -210,13 +210,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* calendar */
 .calcard{background:var(--card);border-radius:20px;padding:20px 8px 15px}
-.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:12px;font-weight:600;color:var(--sub);padding-bottom:8px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:15px;font-weight:600;color:var(--sub);padding-bottom:8px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px}
 .day{position:relative;height:var(--dayh,62px);border:0;background:transparent;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--fg);border-radius:12px}
 .day:disabled{color:var(--disabled);cursor:default}
-.day .n{width:30px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;box-sizing:border-box}
+.day .n{width:30px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;box-sizing:border-box}
 .day.today .n{border:1.5px solid var(--fg)}
-.day .wv{font-size:11px;font-weight:600;color:var(--fg);line-height:15px;height:15px}
+.day .wv{font-size:12px;font-weight:600;color:var(--fg);line-height:15px;height:15px}
 .day .dt{width:6px;height:6px;border-radius:3px;background:var(--accent);margin-top:4px}
 /* memo only, no weight */
 .day .mm{width:13px;height:15px;background:var(--sub);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat}  /* same box as .wv, so its middle sits on the number's middle */
@@ -229,14 +229,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .row-fg .lmemo{grid-column:2 / -1;color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .day .n{position:relative}
 /* marks hang under the number, so a mark never moves the number (buttons centre their content) */
-.day .wv,.day .mm,.day .dt{position:absolute;left:0;right:0;margin-left:auto;margin-right:auto;top:40px;text-align:center}
-.day .dt{top:44px}
+.day .wv,.day .mm,.day .dt{position:absolute;left:0;right:0;margin-left:auto;margin-right:auto;top:42px;text-align:center}
+.day .dt{top:46px}
 .day .fl{position:absolute;top:3px;left:calc(100% - 5px);color:var(--accent);display:flex}
 .day .fl svg{width:14px;height:14px;fill:currentColor}
 .we{color:var(--weekend)}
 .flaglist{display:flex;flex-direction:column;gap:6px}
 /* The month's list scrolls in the space left over, so the grid and the tip never move. */
-.calinfo{display:flex;flex-direction:column;gap:6px;padding:0;flex:0 0 auto;height:calc(3 * 44px + 12px);overflow-y:auto}
+.calinfo{display:flex;flex-direction:column;gap:6px;padding:0;flex:0 0 auto;height:calc(2 * 44px + 6px);overflow-y:auto}
 .calinfo > *{flex-shrink:0}
 .flagitem{display:flex;align-items:center;gap:8px;background:var(--card);border:0;border-radius:12px;padding:10px 12px;font-size:13px;text-align:left;min-height:44px}
 .flagicon{width:17px;height:17px;fill:var(--accent);stroke:none;flex:none}
@@ -514,7 +514,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.41';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.42';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -1049,7 +1049,12 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms, hx = 0)
   let mn = Math.min(...vals), mx = Math.max(...vals);
   const pd = Math.max((mx - mn) * 0.18, 0.3); mn -= pd; mx += pd;
   // kg: 1 under a 5kg spread, else 5. lb: 3 under 15lb, 5 under 30lb, else 10.
-  const lbu = unitLbl === 'lb', span5 = Math.max(...vals) - Math.min(...vals), tk5 = lbu ? (span5 < 15 ? 3 : span5 < 30 ? 5 : 10) : (span5 < 5 ? 1 : 5);
+  const lbu = unitLbl === 'lb';
+  /* Change tab: three grid lines at fixed spots; values on a 0.5 grid (1 for lb), the smallest even spread that holds the data */
+  if (!ms) { const lo = Math.min(...vals), hi = Math.max(...vals), u = lbu ? 1 : 0.5, pad = Math.max((hi - lo) * 0.1, 0.1), c = (lo + hi) / 2;
+    for (let k = 1; k < 2000; k++) { const sp = k * u, a = Math.ceil((hi + pad - sp) / u - 1e-9), b = Math.floor((lo - pad + sp) / u + 1e-9);
+      if (a <= b) { const m = Math.min(Math.max(Math.round(c / u), a), b) * u; mx = m + sp; mn = m - sp; break; } } }
+  const span5 = Math.max(...vals) - Math.min(...vals), tk5 = lbu ? (span5 < 15 ? 3 : span5 < 30 ? 5 : 10) : (span5 < 5 ? 1 : 5);
   if (ms) { mn = Math.floor((Math.min(...vals) - 0.3) / tk5) * tk5; mx = Math.ceil((Math.max(...vals) + 0.3) / tk5) * tk5; }  // goal popup: whole-number grid
   const X = k => Lm + (diffDays(k0, k) / span) * (W - Lm - Rm);
   const Y = v => Tm + (mx - v) / (mx - mn) * (H - Tm - Bm);
@@ -1349,10 +1354,10 @@ function fitScreen(){
   /* Calendar: size every month as a 6-week one, so the row height depends only on the screen and text size. */
   const days = UI.tab === 'cal' && view.querySelector('.days'), pads = [];
   if (days) while (days.children.length < 42) pads.push(days.appendChild(Object.assign(document.createElement('button'), { className:'day' })));
-  if (days) {  /* calendar: rows 55, shrinking toward 45 only if three memo rows and the tip don't fit */
-    view.style.setProperty('--dayh', '55px');
+  if (days) {  /* calendar: rows 60, shrinking toward 45 only if two memo rows and the tip don't fit */
+    view.style.setProperty('--dayh', '60px');
     const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, d = (view.scrollHeight - view.clientHeight) / z;
-    if (d > 0) view.style.setProperty('--dayh', Math.max(45, 55 - d / 6) + 'px');
+    if (d > 0) view.style.setProperty('--dayh', Math.max(45, 60 - d / 6) + 'px');
   } else if (UI._grow === 2) { if (UI._fit) view.setAttribute('data-fit', UI._fit); }
   else for (let lv = 1; lv <= 3 && over(); lv++) view.setAttribute('data-fit', lv);
   pads.forEach(x => x.remove());
