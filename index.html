@@ -165,7 +165,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .barwrap{position:relative;width:100%;margin-top:6px}
 .c-ms{stroke:var(--faint);stroke-width:1;stroke-dasharray:2 4}
 .c-ms.on{stroke:var(--accent);stroke-dasharray:none;opacity:.45}
-.c-mstxt{fill:var(--sub);font-size:11px;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}  /* wide halo: the label sits on its own line */
+.c-mstxt{fill:var(--sub);font-size:12px;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}  /* wide halo: the label sits on its own line */
 .c-mstxt.on{fill:var(--accent);font-weight:600}
 .c-mshit{fill:var(--accent)}
 .msicon{display:block;width:44px;height:33px;margin:0 auto 8px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
@@ -178,7 +178,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #splash.out{opacity:0;pointer-events:none}
 .c-msflag{stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;fill:none}
 .c-msflag.f{fill:var(--accent);stroke-linejoin:round}
-.c-msax{fill:var(--accent);font-size:11px;font-family:var(--font);opacity:.75}
+.c-msax{fill:var(--accent);font-size:12px;font-family:var(--font);opacity:.75}
 .c-msax.on{opacity:1;font-weight:600}
 .c-burst{stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;fill:none}
 .msdot{position:absolute;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:var(--faint);text-decoration:none}
@@ -189,6 +189,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 /* Bottom hints on Calendar and List sit at the same height when the page doesn't scroll. */
 .zw:has(> .foothint){flex:1 0 auto}
 .foothint{display:block;text-align:center;padding:0 4px;margin-top:auto;margin-bottom:calc(14px - 40px / var(--z,1))}  /* 14 below, like the 14 gap above it */
+/* calendar: the tip covers everything from the third memo row down to the tab bar, its text in the middle */
+.calinfo + .foothint{flex:1 1 auto;display:flex;align-items:center;justify-content:center;margin:-14px 0 calc(-40px / var(--z,1));background:var(--bg);position:relative;z-index:1}
 .cheer,.dialog h3,.dialog p,#toast,.tbody p,.tutbox h3,.empty{text-wrap:balance}
 .cheer{margin:6px 4px 0;font-size:14px;line-height:1.5;text-align:center;color:var(--accent)}
 .banner{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accentSoft);color:var(--accentInk);border-radius:14px;padding:10px 14px;font-size:13px}
@@ -234,7 +236,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .we{color:var(--weekend)}
 .flaglist{display:flex;flex-direction:column;gap:6px}
 /* The month's list scrolls in the space left over, so the grid and the tip never move. */
-.calinfo{display:flex;flex-direction:column;gap:6px;padding:0;flex:1 1 auto;height:0;min-height:45px;overflow-y:auto}
+.calinfo{display:flex;flex-direction:column;gap:6px;padding:0;flex:0 0 auto;height:calc(3 * 44px + 12px);overflow-y:auto}
 .calinfo > *{flex-shrink:0}
 .flagitem{display:flex;align-items:center;gap:8px;background:var(--card);border:0;border-radius:12px;padding:10px 12px;font-size:13px;text-align:left;min-height:44px}
 .flagicon{width:17px;height:17px;fill:var(--accent);stroke:none;flex:none}
@@ -365,21 +367,21 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .chartcard + .stats{margin-top:16px}  /* gap 30 */
 .sheet .chartcard + .stats{margin-top:0}  /* goal popup: stats halfway between chart and summary */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.stat{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.stat{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .stat b{font-size:18px}
 .c-grid{stroke:var(--track);stroke-width:1}
-.c-lab{fill:var(--sub);font-size:11px;font-family:var(--font)}
-.c-axt{fill:var(--sub);font-size:11px;font-weight:600;font-family:var(--font)}
+.c-lab{fill:var(--sub);font-size:12px;font-family:var(--font)}
+.c-axt{fill:var(--sub);font-size:12px;font-weight:600;font-family:var(--font)}
 .c-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .c-area{fill:var(--accent);opacity:.1}
 .c-goal{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4;opacity:.75}
-.c-goaltxt{fill:var(--accent);font-size:11px;font-weight:600;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.c-goaltxt{fill:var(--accent);font-size:12px;font-weight:600;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
 .c-dot{fill:var(--card);stroke:var(--accent);stroke-width:2}
 .c-end{fill:var(--accent)}
 .c-val{fill:var(--fg);font-size:13px;font-weight:700;font-family:var(--font);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .c-flag{stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3}
 .c-flagbox{fill:var(--accent)}
-.c-flagtxt{fill:var(--onAccent);font-size:11px;font-family:var(--font)}
+.c-flagtxt{fill:var(--onAccent);font-size:12px;font-family:var(--font)}
 .tbl{background:var(--card);border-radius:20px;overflow:hidden}
 .tbl .r{display:flex;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--line2);font-size:15px}
 .tbl .r:last-child{border-bottom:0}
@@ -512,7 +514,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.39';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.40';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -1039,7 +1041,7 @@ function shortLabel(x){ const ko = /[\uac00-\ud7af]/.test(x), lim = ko ? 7 : 12;
 function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms, hx = 0){
   if (pts.length < 2) return `<p class="empty">${t('notEnough')}</p>`;
   const cid = 'ch' + (++chartSeq);
-  const W = 340, H = 236 + hx, Lm = 42, Rm = 13, Tm = 28, Bm = 30;
+  const W = 340, H = 236 + hx, Lm = 48, Rm = 13, Tm = 28, Bm = 36;
   const span = Math.max(1, diffDays(k0, k1));
   const vals = pts.map(p => p[1]);
   if (target != null) vals.push(target);
@@ -1056,10 +1058,10 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms, hx = 0)
   let s = `<svg id="${cid}" class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(md(pts[0][0]) + ' ' + pts[0][1].toFixed(1) + ' → ' + md(pts[pts.length-1][0]) + ' ' + pts[pts.length-1][1].toFixed(1) + unitLbl)}">`;
   /* goal popup: milestone weights sit on the y axis in the accent colour; a tick label too close to one is left out */
   const msY = ms ? ms.list.concat(target != null ? [target] : []).map(Y) : [];
-  ticks.forEach(v => { const yy = Y(v).toFixed(1), near = msY.some(m => Math.abs(m - yy) < 13);
-    s += `<line class="c-grid" x1="${Lm}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/>${near ? '' : `<text class="c-lab" x="${Lm - 10}" y="${(+yy + 3.5).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`}`; });
-  if (ms && target != null) s += `<text class="c-msax on" x="${Lm - 10}" y="${(Y(target) + 3.5).toFixed(1)}" text-anchor="end">${target.toFixed(1)}</text>`;
-  if (ms) ms.list.forEach((v, i) => { s += `<text class="c-msax${i < ms.hit ? ' on' : ''}" x="${Lm - 10}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`; });
+  ticks.forEach(v => { const yy = Y(v).toFixed(1), near = msY.some(m => Math.abs(m - yy) < 14);
+    s += `<line class="c-grid" x1="${Lm}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/>${near ? '' : `<text class="c-lab" x="${Lm - 14}" y="${(+yy + 4).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`}`; });
+  if (ms && target != null) s += `<text class="c-msax on" x="${Lm - 14}" y="${(Y(target) + 4).toFixed(1)}" text-anchor="end">${target.toFixed(1)}</text>`;
+  if (ms) ms.list.forEach((v, i) => { s += `<text class="c-msax${i < ms.hit ? ' on' : ''}" x="${Lm - 14}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`; });
   (flags || []).forEach(f => { if (f[0] < k0 || f[0] > k1) return; const xx = X(f[0]);
     if (span <= 31) {
       const txt = shortLabel(String(f[1])), bw = Math.max(36, [...txt].reduce((w, ch) => w + (/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af\u4e00-\u9fff]/.test(ch) ? 10.5 : /[A-Z]/.test(ch) ? 7 : ch === ' ' ? 3 : 5.8), 0) + 16);
@@ -1093,7 +1095,7 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms, hx = 0)
   s += `<circle class="c-end" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${endR}"/>`;
   s += `<text class="c-val" x="${Math.min(lx, W - Rm - 4).toFixed(1)}" y="${(ly > H/2 && !flagLast ? ly - 10 : ly + 20).toFixed(1)}" text-anchor="end">${pts[pts.length-1][1].toFixed(1)}</text>`;
   const mid = addDays(k0, Math.round(span / 2));
-  [[k0,'start'],[mid,'middle'],[k1,'end']].forEach(([k, a]) => { s += `<text class="c-lab" x="${X(k).toFixed(1)}" y="${H - Bm + 19}" text-anchor="${a}">${md(k)}</text>`; });
+  [[k0,'start'],[mid,'middle'],[k1,'end']].forEach(([k, a]) => { s += `<text class="c-lab" x="${X(k).toFixed(1)}" y="${H - Bm + 24}" text-anchor="${a}">${md(k)}</text>`; });
   s += `<g class="c-tip" style="display:none"><line class="c-tipl" x1="0" y1="${Tm - 6}" x2="0" y2="${H - Bm}"/><circle class="c-tipd" r="5"/><rect class="c-tipb" rx="6" width="94" height="32"/><text class="c-tipt1" text-anchor="middle"></text><text class="c-tipt2" text-anchor="middle"></text></g>`;
   return s + '</svg>';
 }
@@ -1314,36 +1316,55 @@ function render(keepScroll){
   fitScreen();
   maybeTip();
 }
+/* Change tab, graph: render once with no extra height (the baseline), then grow the card so the space under the stats
+   row matches the space above it (A = B = C): up to 12 more above the period buttons, the rest to the plot.
+   Always starting from the baseline gives the same result on first open and after switching periods. */
+function growChart(){
+  UI.chartHx = UI.chartPm = 0; UI._grow = 1; render();
+  const cc = view.querySelector('.chartcard'), st = view.querySelector('.chartcard + .stats'), sv = cc && cc.querySelector('svg.chart'), nv = document.querySelector('.tabbar');
+  if (cc && st && sv && nv) {
+    const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1;
+    const B = st.getBoundingClientRect().top - cc.getBoundingClientRect().bottom, C = nv.getBoundingClientRect().top - st.getBoundingClientRect().bottom;
+    const extra = (C - B) / z - 1, pm = Math.max(0, Math.min(12, extra)), hx = Math.max(0, (extra - pm) * 340 / (sv.getBoundingClientRect().width / z));
+    UI._fit = view.getAttribute('data-fit');
+    if (pm > 0.5) { UI.chartPm = pm; UI.chartHx = hx; UI._grow = 2; render(); }
+  }
+  UI._grow = 0;
+}
+/* List tip sits at the same height as the calendar tip (measured on the calendar for this screen and text size). */
+function placeListTip(){
+  const tp = view.querySelector('.foothint'), nv = document.querySelector('.tabbar'); if (!tp || !nv) return;
+  const key = innerHeight + '/' + (S.settings.fs || 'm');
+  if ((!UI.calTip || UI.calTip.key !== key) && !UI._probe) { const tab = UI.tab; UI._probe = 1; UI.tab = 'cal'; render(); UI.tab = tab; render(); UI._probe = 0; return; }
+  if (!UI.calTip || view.scrollHeight > view.clientHeight) return;
+  const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, r = tp.getBoundingClientRect(), d = (nv.getBoundingClientRect().top - UI.calTip.off) - (r.top + r.height / 2);
+  tp.style.marginBottom = (parseFloat(getComputedStyle(tp).marginBottom) - d / z) + 'px';
+}
 function fitScreen(){
   view.removeAttribute('data-fit'); view.style.removeProperty('--fitz');
+  if (UI.tab === 'list') return placeListTip();
   if (!['home','cal','chart'].includes(UI.tab) || (UI.tab === 'chart' && UI.chartSub === 'archive')) return;
   const over = () => view.scrollHeight - view.clientHeight > 0;
   /* Calendar: size every month as a 6-week one, so the row height depends only on the screen and text size. */
   const days = UI.tab === 'cal' && view.querySelector('.days'), pads = [];
   if (days) while (days.children.length < 42) pads.push(days.appendChild(Object.assign(document.createElement('button'), { className:'day' })));
-  if (days) {  /* calendar: rows are 54 (as in ver 0.35), shrinking toward 45 only if needed, to leave room for three memo rows and the tip */
-    view.style.setProperty('--dayh', '54px');
+  if (days) {  /* calendar: rows 55, shrinking toward 45 only if three memo rows and the tip don't fit */
+    view.style.setProperty('--dayh', '55px');
     const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, d = (view.scrollHeight - view.clientHeight) / z;
-    if (d > 0) view.style.setProperty('--dayh', Math.max(45, 54 - d / 6) + 'px');
-  } else for (let lv = 1; lv <= 3 && over(); lv++) view.setAttribute('data-fit', lv);
+    if (d > 0) view.style.setProperty('--dayh', Math.max(45, 55 - d / 6) + 'px');
+  } else if (UI._grow === 2) { if (UI._fit) view.setAttribute('data-fit', UI._fit); }
+  else for (let lv = 1; lv <= 3 && over(); lv++) view.setAttribute('data-fit', lv);
   pads.forEach(x => x.remove());
   /* Change tab: metric chips sit exactly halfway between the Graph/Table switch and the white card. */
   const ch = UI.tab === 'chart' && view.querySelector('.chips'), sg = view.querySelector('.top .seg'), cc = view.querySelector('.chartcard');
   if (ch && sg && cc) { ch.style.position = 'relative'; ch.style.top = '0px'; const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, r = ch.getBoundingClientRect();
     ch.style.top = (((sg.getBoundingClientRect().bottom + cc.getBoundingClientRect().top) / 2 - (r.top + r.height / 2)) / z) + 'px'; }
-  /* Change tab, graph: grow the card until the space under the stats row equals the space above it (A = B = C).
-     First up to 12 more above the period buttons, then the rest goes to the plot height. */
-  const st = UI.tab === 'chart' && UI.chartSub !== 'archive' && cc && view.querySelector('.chartcard + .stats'), sv = cc && cc.querySelector('svg.chart'), nv = document.querySelector('.tabbar, nav');
-  if (st && sv && nv) {
-    const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1;
-    const A = ch ? cc.getBoundingClientRect().top - ch.getBoundingClientRect().bottom : null;
-    if (A != null) st.style.marginTop = (parseFloat(getComputedStyle(st).marginTop) + (A - (st.getBoundingClientRect().top - cc.getBoundingClientRect().bottom)) / z) + 'px';  // B = A
-    const B = st.getBoundingClientRect().top - cc.getBoundingClientRect().bottom, C = nv.getBoundingClientRect().top - st.getBoundingClientRect().bottom;
-    const extra = (C - B) / z + (UI.chartPm || 0) + (UI.chartHx || 0) * sv.getBoundingClientRect().width / 340 / z;
-    const pm = Math.max(0, Math.min(12, extra)), hx = Math.max(0, (extra - pm) * 340 / (sv.getBoundingClientRect().width / z));
-    if (Math.abs(pm - (UI.chartPm || 0)) > 1 || Math.abs(hx - (UI.chartHx || 0)) > 2) { UI.chartPm = pm; UI.chartHx = hx; if (!UI._grow) { UI._grow = 1; render(); UI._grow = 0; } }
-  }
-
+  /* Change tab, graph: stats row as far below the card as the card is below the chips (B = A) */
+  const st = UI.tab === 'chart' && UI.chartSub !== 'archive' && cc && view.querySelector('.chartcard + .stats');
+  if (st && ch) { const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, A = cc.getBoundingClientRect().top - ch.getBoundingClientRect().bottom;
+    st.style.marginTop = (parseFloat(getComputedStyle(st).marginTop) + (A - (st.getBoundingClientRect().top - cc.getBoundingClientRect().bottom)) / z) + 'px'; }
+  if (st && cc.querySelector('svg.chart') && !UI._grow) growChart();
+  if (days) { const tp = view.querySelector('.foothint'), nv = document.querySelector('.tabbar'); if (tp && nv) { const r = tp.querySelector('span') ? tp.querySelector('span').getBoundingClientRect() : tp.getBoundingClientRect(); UI.calTip = { key:innerHeight + '/' + (S.settings.fs || 'm'), off:nv.getBoundingClientRect().top - (r.top + r.height / 2) }; } }
 }
 addEventListener('resize', () => { try { fitScreen(); } catch(_) {} });
 /* If one style label needs two lines, break both the same way so the rows match. */
