@@ -425,6 +425,9 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 /* layers */
 #layer{position:fixed;inset:0;z-index:50}
 .scrim{position:absolute;inset:0;background:var(--scrim);animation:fade .2s}
+.sheet.tall > .zw{flex:1 0 auto}
+.sheet.tall #recForm{flex:1 0 auto}
+.sheet.tall .rhint{flex:1 0 auto;display:flex;align-items:center;justify-content:center}  /* halfway between the star hint and Save */
 .sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;max-height:calc(100% - env(safe-area-inset-top,0px) - 10px);overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;box-sizing:border-box;padding-top:10px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px;animation:up .25s ease-out}
 .handle{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center}
 .shead{display:flex;justify-content:space-between;align-items:center}
@@ -521,7 +524,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.45';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.46';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -988,8 +991,8 @@ function vCal(){
   const first = new Date(y, m, 1), nd = new Date(y, m + 1, 0).getDate();
   const lead = (first.getDay() - ws + 7) % 7;
   let cells = '';
-  /* as many weeks as the month needs; the partial first/last week is filled with the neighbouring days in faint grey */
-  const rows = Math.ceil((lead + nd) / 7), lastRow = (rows - 1) * 7, pnd = new Date(y, m, 0).getDate();
+  /* as many weeks as the month needs, at least five (a four-week February shows March's first week); the partial first/last week is filled with the neighbouring days in faint grey */
+  const rows = Math.max(5, Math.ceil((lead + nd) / 7)), lastRow = (rows - 1) * 7, pnd = new Date(y, m, 0).getDate();
   for (let i = 0; i < lead; i++) cells += `<span class="day oth rl"><span class="n num">${pnd - lead + 1 + i}</span></span>`;
   let cnt = 0; const flags = [];
   for (let d = 1; d <= nd; d++) {
@@ -1346,8 +1349,8 @@ function growChart(){
     const tp = view.querySelector('.foothint'), th = tp ? (() => { const r = document.createRange(); r.selectNodeContents(tp); return r.getBoundingClientRect().height; })() : 0;
     const floor = tp && UI.calTip ? nv.getBoundingClientRect().top - UI.calTip.off - th / 2 : nv.getBoundingClientRect().top;  // the tip's top, at the calendar tip's height
     const B = st.getBoundingClientRect().top - cc.getBoundingClientRect().bottom, C = floor - st.getBoundingClientRect().bottom;
-    const D = tp ? 15 * z : B;  /* with the tip: C = 15 (A = B = 25) */
-    const extra = (C - D) / z - (tp ? 0 : 1), pm = Math.max(0, Math.min(12, extra)), hx = Math.max(-100, Math.min(400, (extra - pm) * 340 / (sv.getBoundingClientRect().width / z)));
+    const D = tp && UI.calTip ? UI.calTip.off - th / 2 : B;  /* with the tip: C = D (tip → tab bar); A = B */
+    const extra = (C - D) / z - 1, pm = Math.max(0, Math.min(12, extra)), hx = Math.max(-100, Math.min(400, (extra - pm) * 340 / (sv.getBoundingClientRect().width / z)));
     UI._fit = view.getAttribute('data-fit');
     if (pm > 0.5 || Math.abs(hx) > 0.5) { UI.chartPm = pm; UI.chartHx = hx; UI._grow = 2; render(); }
   }
@@ -1383,16 +1386,17 @@ function fitScreen(){
   } else if (UI._grow === 2) { if (UI._fit) view.setAttribute('data-fit', UI._fit); }
   else if (!chTip) for (let lv = 1; lv <= 3 && over(); lv++) view.setAttribute('data-fit', lv);
   pads.forEach(x => x.remove());
-  /* Change tab: metric chips sit 25 above the white card (A = 25). */
+  /* Change tab: metric chips sit exactly halfway between the Graph/Table switch and the white card. */
   const ch = UI.tab === 'chart' && view.querySelector('.chips'), sg = view.querySelector('.top .seg'), cc = view.querySelector('.chartcard');
   if (ch && sg && cc) { ch.style.position = 'relative'; ch.style.top = '0px'; const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, r = ch.getBoundingClientRect();
-    ch.style.top = ((cc.getBoundingClientRect().top - 25 * z - r.bottom) / z) + 'px'; }
+    ch.style.top = (((sg.getBoundingClientRect().bottom + cc.getBoundingClientRect().top) / 2 - (r.top + r.height / 2)) / z) + 'px'; }
   /* Change tab, graph: stats row as far below the card as the card is below the chips (B = A) */
   const st = UI.tab === 'chart' && UI.chartSub !== 'archive' && cc && view.querySelector('.chartcard + .stats');
   if (st && ch) { const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, A = cc.getBoundingClientRect().top - ch.getBoundingClientRect().bottom;
     st.style.marginTop = (parseFloat(getComputedStyle(st).marginTop) + (A - (st.getBoundingClientRect().top - cc.getBoundingClientRect().bottom)) / z) + 'px'; }
   if (st && cc.querySelector('svg.chart') && !UI._grow) growChart();
   if (chTip && UI._grow !== 1) placeListTip();
+  { const fb = UI.tab === 'home' ? view.querySelector('.homebody > *') : UI.tab === 'cal' ? view.querySelector('.calcard') : null; if (fb) UI.boxTop = fb.getBoundingClientRect().top; }
   if (UI.tab === 'home') { const hb = [...view.querySelectorAll('.homebody > *')]; if (hb.length > 1) { const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1; UI.homeGap = (hb[1].getBoundingClientRect().top - hb[0].getBoundingClientRect().bottom) / z; } }
   if (days) { const tp = view.querySelector('.foothint'), nv = document.querySelector('.tabbar'); if (tp && nv) { const r = tp.querySelector('span') ? tp.querySelector('span').getBoundingClientRect() : tp.getBoundingClientRect(); UI.calTip = { key:innerHeight + '/' + (S.settings.fs || 'm'), off:nv.getBoundingClientRect().top - (r.top + r.height / 2) }; } }
 }
@@ -1436,13 +1440,13 @@ function openRecord(k, mode){
         <span class="small">${t('flagHint')}</span>
       </div>
     </div>
-    <p class="small" style="margin:0;text-align:center">${t('ruleHint')}</p>
+    <p class="small rhint" style="margin:0;text-align:center">${t('ruleHint')}</p>
     <p class="err" id="rErr" hidden></p>
     <div style="display:flex;gap:10px"><button class="secondary solid" type="submit">${t('save')}</button>${ed ? `<button type="button" class="secondary danger" data-act="askDelete" data-k="${k}">${t('del')}</button>` : ''}</div>
   </form>`, sh => {
     const f = sh.querySelector('#recForm');
+    if (UI.boxTop) { sh.style.maxHeight = 'none'; sh.style.height = Math.max(sh.offsetHeight, layer.getBoundingClientRect().bottom - UI.boxTop) + 'px'; sh.classList.add('tall'); }
     f.addEventListener('submit', e => { e.preventDefault(); submitRecord(k, ed); });
-    if (!ed) { const w = sh.querySelector('#rW'); if (w) w.focus({ preventScroll:true }); }  // in the same tap, so iOS shows the focus at once
   });
 }
 const LIM = { w:[20, 300], f:[2, 75], m:[5, 80] };
