@@ -47,28 +47,28 @@
   --bg:#0F1012; --card:#1A1B1E; --fg:#EDEDEE; --sub:#9C9DA2; --faint:#6E6F74;
   --line:#2A2B2F; --line2:#232427; --track:#2C2D31;
   --accent:#A9C7B9; --accentSoft:#1F2A26; --accentInk:#D5E6DE; --onAccent:#0F1012;
-  --weekend:#D98C98; --danger:#EF7A70; --btn:#EDEDEE; --btnFg:#0F1012;
+  --weekend:#D98C98; --danger:#EF7A70; --dangerFg:#0F1012; --btn:#EDEDEE; --btnFg:#0F1012;
   --scrim:rgba(0,0,0,.65); --disabled:#45464A; color-scheme:dark; --splash:var(--accentSoft); --splashFg:var(--fg);
 }
 :root:not([data-theme="light"])[data-dark="b"]{
   --bg:#121110; --card:#1C1B19; --fg:#EFEAE3; --sub:#A69F95; --faint:#746E66;
   --line:#2D2A27; --line2:#252320; --track:#302D29;
   --accent:#D6A55C; --accentSoft:#2D251A; --accentInk:#F0D9B5; --onAccent:#1A1408;
-  --weekend:#E08F8F; --danger:#EF7A70; --btn:#EFEAE3; --btnFg:#121110;
+  --weekend:#E08F8F; --danger:#EF7A70; --dangerFg:#121110; --btn:#EFEAE3; --btnFg:#121110;
   --scrim:rgba(0,0,0,.65); --disabled:#48443F; --splash:var(--accent); --splashFg:var(--bg);
 }}
 :root[data-theme="dark"]{
   --bg:#0F1012; --card:#1A1B1E; --fg:#EDEDEE; --sub:#9C9DA2; --faint:#6E6F74;
   --line:#2A2B2F; --line2:#232427; --track:#2C2D31;
   --accent:#A9C7B9; --accentSoft:#1F2A26; --accentInk:#D5E6DE; --onAccent:#0F1012;
-  --weekend:#D98C98; --danger:#EF7A70; --btn:#EDEDEE; --btnFg:#0F1012;
+  --weekend:#D98C98; --danger:#EF7A70; --dangerFg:#0F1012; --btn:#EDEDEE; --btnFg:#0F1012;
   --scrim:rgba(0,0,0,.65); --disabled:#45464A; color-scheme:dark; --splash:var(--accentSoft); --splashFg:var(--fg);
 }
 :root[data-theme="dark"][data-dark="b"]{
   --bg:#121110; --card:#1C1B19; --fg:#EFEAE3; --sub:#A69F95; --faint:#746E66;
   --line:#2D2A27; --line2:#252320; --track:#302D29;
   --accent:#D6A55C; --accentSoft:#2D251A; --accentInk:#F0D9B5; --onAccent:#1A1408;
-  --weekend:#E08F8F; --danger:#EF7A70; --btn:#EFEAE3; --btnFg:#121110;
+  --weekend:#E08F8F; --danger:#EF7A70; --dangerFg:#121110; --btn:#EFEAE3; --btnFg:#121110;
   --scrim:rgba(0,0,0,.65); --disabled:#48443F; --splash:var(--accent); --splashFg:var(--bg);
 }
 .zw{display:flex;flex-direction:column;gap:14px}
@@ -481,7 +481,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .dacts button{min-width:96px;padding:0 16px;white-space:nowrap;height:44px;border-radius:12px;border:0;font-size:15px;font-weight:600;background:var(--line2)}
 .dacts button.two{letter-spacing:.2em;text-indent:.2em}
 .dacts .go{background:var(--btn);color:var(--btnFg)}
-.dacts .bad{background:var(--danger);color:#FFFFFF}
+.dacts .bad{background:var(--danger);color:var(--dangerFg,#FFFFFF)}
 .picky{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .picky button,.pickm button{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:15px;padding:0 16px;flex:none}
 .pickm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -528,7 +528,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.49';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.50';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -838,6 +838,10 @@ function dialog(title, text, acts, note){
   const da = box.querySelector('.dacts'), bs = da.querySelectorAll('button');
   if (bs.length === 2) { let lo = 1e9, hi = -1e9; box.querySelectorAll('.dialog h3, .dialog > p:not(.dnote)').forEach(e => { const r = document.createRange(); r.selectNodeContents(e); [...r.getClientRects()].forEach(q => { lo = Math.min(lo, q.left); hi = Math.max(hi, q.right); }); });
     const need = bs[0].offsetWidth + bs[1].offsetWidth + 16;
+    if (hi - lo < need && !box.dataset.ref) {  // too narrow: borrow the span of the 'erase all data' text, laid out in this same dialog
+      const dg = box.querySelector('.dialog'), ref = document.createElement('div'); ref.style.cssText = 'visibility:hidden;position:absolute;left:20px;right:20px;top:0;display:flex;flex-direction:column;gap:10px';
+      ref.innerHTML = `<h3>${esc(t('clearAllQ'))}</h3>${t('clearAllB') ? `<p>${esc(t('clearAllB'))}</p>` : ''}`; dg.appendChild(ref);
+      lo = 1e9; hi = -1e9; ref.querySelectorAll('h3, p').forEach(e => { const r = document.createRange(); r.selectNodeContents(e); [...r.getClientRects()].forEach(q => { lo = Math.min(lo, q.left); hi = Math.max(hi, q.right); }); }); ref.remove(); }
     if (hi - lo >= need) { da.style.cssText = `display:flex;justify-content:space-between;width:${hi - lo}px;margin-left:${lo - box.querySelector('.dialog').getBoundingClientRect().left - 20}px;margin-right:0`; } }
   const b = box.querySelector('.dacts button:last-child'); if (b) b.focus();
 }
