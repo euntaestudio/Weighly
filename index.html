@@ -127,7 +127,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .sub{color:var(--sub);font-size:14px}
 .small{font-size:12px;line-height:1.5;color:var(--sub)}
 .todaybtn{font-size:13px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
-.iconbtn{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;color:var(--fg)}
+.iconbtn{width:45px;height:45px;border-radius:22.5px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;color:var(--fg)}
 .iconbtn svg{width:22px;height:22px}
 .ymbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;min-height:52px}
 .ymbtn{border:0;background:none;display:flex;align-items:center;gap:4px;height:44px;padding:0 4px;font-weight:600}
@@ -153,7 +153,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .aval .delta{margin-left:8px}
 .primary{width:100%;height:56px;border-radius:16px;border:0;background:var(--btn);color:var(--btnFg);font-size:17px;font-weight:600}
 .secondary{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600}
-.secondary{letter-spacing:.2em;text-indent:.2em}  /* text-indent offsets the space added after the last letter */
+html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; text-indent offsets the space added after the last letter */
 .secondary.solid{background:var(--btn);color:var(--btnFg);border-color:var(--btn)}
 .textbtn{border:0;background:none;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;padding:10px 4px;min-height:44px}
 .danger{color:var(--danger)}
@@ -528,7 +528,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.48';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.49';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -831,9 +831,14 @@ function dialog(title, text, acts, note){
   const box = document.createElement('div'); box.className = 'dlgwrap';
   box.innerHTML = `<div class="scrim" data-act="dlgCancel"></div><div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlgT">
     <h3 id="dlgT">${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}
-    <div class="dacts">${acts.map((a,i) => `<button data-act="dlg" data-i="${i}" class="${a.kind||''}${[...a.label].length <= 2 ? ' two' : ''}">${esc(a.label)}</button>`).join('')}</div>${note ? `<p class="small dnote">${esc(note)}</p>` : ''}</div>`;
+    <div class="dacts">${acts.map((a,i) => `<button data-act="dlg" data-i="${i}" class="${a.kind||''}${/^[가-힣]{2}$/.test(a.label) ? ' two' : ''}">${esc(a.label)}</button>`).join('')}</div>${note ? `<p class="small dnote">${esc(note)}</p>` : ''}</div>`;
   box.style.cssText = 'position:fixed;inset:0;z-index:60';
   document.body.appendChild(box);
+  /* the two buttons span exactly the width of the widest line of text above them: left edge to left edge, right to right */
+  const da = box.querySelector('.dacts'), bs = da.querySelectorAll('button');
+  if (bs.length === 2) { let lo = 1e9, hi = -1e9; box.querySelectorAll('.dialog h3, .dialog > p:not(.dnote)').forEach(e => { const r = document.createRange(); r.selectNodeContents(e); [...r.getClientRects()].forEach(q => { lo = Math.min(lo, q.left); hi = Math.max(hi, q.right); }); });
+    const need = bs[0].offsetWidth + bs[1].offsetWidth + 16;
+    if (hi - lo >= need) { da.style.cssText = `display:flex;justify-content:space-between;width:${hi - lo}px;margin-left:${lo - box.querySelector('.dialog').getBoundingClientRect().left - 20}px;margin-right:0`; } }
   const b = box.querySelector('.dacts button:last-child'); if (b) b.focus();
 }
 function closeDialog(){ document.querySelectorAll('.dlgwrap').forEach(x => x.remove()); closeSwipes(); }
@@ -1427,6 +1432,31 @@ function fitSubLabels(){
 addEventListener('resize', () => { if (UI.tab === 'set') render(true); });
 
 /* ---------- record sheet ---------- */
+/* Where the letters themselves sit (not the line box): measured with the canvas, so space under/over the glyphs doesn't skew centring. */
+function inkBox(el, last){
+  const r = document.createRange(); r.selectNodeContents(el); const ls = r.getClientRects(); if (!ls.length) return null;
+  const ln = last ? ls[ls.length - 1] : ls[0], cs = getComputedStyle(el), z = parseFloat(getComputedStyle(el.closest('.zw') || el).zoom) || 1;
+  const font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, txt = el.textContent.trim(), key = font + '|' + txt;
+  inkBox.m = inkBox.m || {};
+  if (!inkBox.m[key]) {  // draw the text at 4x and find the first/last rows that have ink, relative to the baseline
+    const S = 4, cv = document.createElement('canvas'), cx = cv.getContext('2d'); cx.font = font;
+    const mt = cx.measureText(txt), fa = mt.fontBoundingBoxAscent, fd = mt.fontBoundingBoxDescent;
+    cv.width = Math.ceil(mt.width * S) + 8; cv.height = Math.ceil((fa + fd) * S) + 8;
+    const c2 = cv.getContext('2d'); c2.scale(S, S); c2.font = font; c2.textBaseline = 'alphabetic'; c2.fillText(txt, 1, fa + 1);
+    const d = c2.getImageData(0, 0, cv.width, cv.height).data; let t0 = -1, t1 = -1;
+    for (let y = 0; y < cv.height; y++) { let on = false; for (let x = 0; x < cv.width; x++) if (d[(y * cv.width + x) * 4 + 3] > 60) { on = true; break; } if (on) { if (t0 < 0) t0 = y; t1 = y; } }
+    inkBox.m[key] = { fa, fd, up: (fa + 1) - t0 / S, dn: (t1 + 1) / S - (fa + 1) };
+  }
+  const k = inkBox.m[key], base = ln.top + (ln.height - (k.fa + k.fd) * z) / 2 + k.fa * z;
+  return { top: base - k.up * z, bottom: base + k.dn * z };
+}
+/* Move el so its letters sit exactly halfway between the letters of 'above' and the top of 'below'. */
+function centreInk(el, above, below){
+  if (!el || !above || !below) return; el.style.transform = '';
+  const a = inkBox(above, true), b = inkBox(el); if (!a || !b) return;
+  const z = parseFloat(getComputedStyle(el.closest('.zw') || el).zoom) || 1;
+  el.style.transform = `translateY(${(((a.bottom + below.getBoundingClientRect().top) / 2 - (b.top + b.bottom) / 2) / z).toFixed(2)}px)`;
+}
 function openRecord(k, mode){
   const r = S.records[k] || {}, ed = mode === 'edit', lw = latestW(), tk = todayK();
   const val = x => x == null ? '' : toU(x).toFixed(1);
@@ -1449,7 +1479,7 @@ function openRecord(k, mode){
         <div style="display:flex;align-items:center;gap:10px"><label for="rMemo" style="flex:none;width:64px;font-size:15px;color:var(--sub);line-height:44px">${t('memo')}</label>
           <input class="tin" id="rMemo" maxlength="40" placeholder="${t('memoPh')}" value="${esc(r.memo || '')}">
           <button type="button" class="flagbtn" id="rFlag" data-act="flagTog" aria-pressed="${!!r.flag}" aria-label="${t('flagLabel')}">${svg('star')}</button></div>
-        <span class="small" style="margin-top:4px">${t('flagHint')}</span>
+        <span class="small flaghint" style="margin-top:4px">${t('flagHint')}</span>
       </div>
     </div>
     <p class="small rhint" style="margin:0;text-align:center">${t('ruleHint')}</p>
@@ -1458,6 +1488,7 @@ function openRecord(k, mode){
   </form>`, sh => {
     const f = sh.querySelector('#recForm');
     if (UI.boxTop) { sh.style.maxHeight = 'none'; sh.style.height = Math.max(sh.offsetHeight, layer.getBoundingClientRect().bottom - UI.boxTop) + 'px'; sh.classList.add('tall'); }
+    centreInk(sh.querySelector('.rhint'), sh.querySelector('.flaghint'), sh.querySelector('button[type=submit]'));
     f.addEventListener('submit', e => { e.preventDefault(); submitRecord(k, ed); });
   });
 }
