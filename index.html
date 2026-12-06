@@ -81,7 +81,6 @@
 .view[data-fit] .homebody .hero .primary{margin-top:7.5px!important;height:50px}
 .view[data-fit] .day{padding-top:4px;gap:2px}
 .view[data-fit] .chartcard{padding:16px 12px 12px;gap:8px}  /* top padding never shrinks, so the date row stays put */
-.view[data-fit] .stat{padding:10px 12px}
 .view[data-fit="2"] .big{font-size:55px}
 .view[data-fit="2"] .card{padding:14px 18px}
 .view[data-fit="2"] .homebody .hero .primary{height:46px}
@@ -232,7 +231,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .fmsp{width:14px;height:14px;flex:none;background:var(--sub);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 13px no-repeat}
 .swipe.hasmemo{height:68px}
 .swipe.hasmemo .row-fg{padding-bottom:18px}
-.row-fg .lmemo2{position:absolute;left:98px;right:30px;bottom:10px;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-fg .lmemo2{position:absolute;left:calc(30px + var(--dcol,70px));right:var(--lpr,30px);bottom:10px;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row-fg .lmemo{grid-column:2 / -1;color:var(--sub);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .day .n{position:relative}
 /* marks hang under the number, so a mark never moves the number (buttons centre their content) */
@@ -329,13 +328,13 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 
 /* list */
 .lcard{background:var(--card);border-radius:20px}
-.lgrid{display:grid;grid-template-columns:84px repeat(3,minmax(0,1fr));align-items:center;text-align:center}
-.lhead{padding:13px 30px 13px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--sub);position:sticky;top:0;z-index:3;background:var(--card);border-radius:20px 20px 0 0}
+.lgrid{display:grid;grid-template-columns:calc(var(--dcol,70px) + 10px) repeat(3,minmax(0,1fr));align-items:center;text-align:center}
+.lhead{padding:13px var(--lpr,30px) 13px 20px;border-bottom:1px solid var(--line);font-size:12px;color:var(--sub);position:sticky;top:0;z-index:3;background:var(--card);border-radius:20px 20px 0 0}
 .lgrid > :first-child{text-align:center;justify-content:center}
 .swipe{position:relative;height:52px;border-bottom:1px solid var(--line2);overflow:hidden}
 .swipe:last-child{border-bottom:0;border-radius:0 0 20px 20px}
 .swipe .delbtn{position:absolute;right:0;top:0;width:80px;height:100%;border:0;background:var(--danger);color:#FFFFFF;font-size:15px;font-weight:600}
-.row-fg{position:absolute;inset:0;background:var(--card);border:0;padding:0 30px 0 14px;font-size:15px;transition:transform .2s;width:100%}
+.row-fg{position:absolute;inset:0;background:var(--card);border:0;padding:0 var(--lpr,30px) 0 20px;font-size:15px;transition:transform .2s;width:100%}
 .row-fg.open{transform:translateX(-80px)}
 .row-fg.tdy{background:var(--accentSoft)}
 .row-fg .d{font-size:15px;position:relative;display:flex;justify-content:center;align-items:center}
@@ -343,7 +342,8 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .row-fg .d > span:first-child > span{text-align:left}
 .row-fg .d > span:first-child > span{position:relative}
 .row-fg .d .dstar{position:absolute;left:calc(100% + 2px);top:50%;transform:translateY(-50%);display:flex}
-.lgrid.wo{grid-template-columns:84px minmax(0,1fr)}
+.lgrid.wo{grid-template-columns:calc(var(--dcol,70px) + 10px) minmax(0,1fr)}
+.lgrid > :first-child{padding-right:10px;box-sizing:border-box}  /* 10 more between the date and the first number */
 .rangebtn{border:0;background:none;padding:0;display:flex;align-items:center;gap:4px;font-size:13px;min-height:36px;color:var(--sub)}
 .chartcard .rangebtn svg{width:14px;height:14px;display:inline;flex:none}
 svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
@@ -380,7 +380,9 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .chartcard + .stats{margin-top:16px}  /* gap 30 */
 .sheet .chartcard + .stats{margin-top:0}  /* goal popup: stats halfway between chart and summary */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.stat{background:var(--card);border-radius:16px;padding:9.5px 14px 3.5px;display:flex;flex-direction:column;gap:6px;min-width:0}
+/* letters 15 from the left, top and bottom (digits' baseline); line-height 1 so iPhone and desktop place the glyphs alike */
+.stat{background:var(--card);border-radius:16px;padding:13.5px 14px 12.3px;display:flex;flex-direction:column;gap:14.5px;min-width:0}
+.stat .small,.stat b{line-height:1}
 .stat b{font-size:18px}
 .c-grid{stroke:var(--track);stroke-width:1}
 .c-lab{fill:var(--sub);font-size:12px;font-family:var(--font)}
@@ -536,7 +538,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.58';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.59';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -1424,7 +1426,14 @@ function placeListTip(){
 }
 function fitScreen(){
   view.removeAttribute('data-fit'); view.style.removeProperty('--fitz');
-  if (UI.tab === 'list') return placeListTip();
+  if (UI.tab === 'list') {  /* list: dates start 20 from the left edge; the last column's header ends 20 from the right edge */
+    const lc = view.querySelector('.lcard'), hd = lc && lc.querySelector('.lhead');
+    if (lc && hd) { const z = parseFloat(getComputedStyle(view.querySelector('.zw')).zoom) || 1, wd = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width / z; };
+      let dw = wd(hd.children[0]); lc.querySelectorAll('.row-fg > .d').forEach(d => { dw = Math.max(dw, wd(d)); });
+      const W = lc.getBoundingClientRect().width / z, hw = wd(hd.lastElementChild), n = hd.children.length - 1;
+      const pr = Math.max(0, (20 + hw / 2 - (W - 30 - dw) / (2 * n)) / (1 - 1 / (2 * n)));
+      lc.style.setProperty('--dcol', dw + 'px'); lc.style.setProperty('--lpr', pr + 'px'); }
+    return placeListTip(); }
   if (!['home','cal','chart'].includes(UI.tab) || (UI.tab === 'chart' && UI.chartSub === 'archive')) return;
   const chTip = UI.tab === 'chart' && view.querySelector('.chint');
   if (chTip && (!UI.calTip || UI.calTip.key !== innerHeight + '/' + (S.settings.fs || 'm')) && !UI._probe) { placeListTip(); return; }  // learn the calendar tip's height first
