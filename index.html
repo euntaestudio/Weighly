@@ -249,7 +249,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 /* The month's list scrolls in the space left over, so the grid and the tip never move. */
 .calinfo{display:flex;flex-direction:column;gap:5px;padding:0;flex:0 0 auto;height:100px;overflow-y:auto}
 .calinfo > *{flex-shrink:0}
-.flagitem{display:flex;align-items:center;gap:8px;background:var(--card);border:0;border-radius:12px;padding:10px 12px;font-size:15px;text-align:left;height:45px;box-sizing:border-box;flex:none;white-space:nowrap;overflow:hidden}
+.flagitem{display:flex;align-items:center;gap:8px;background:var(--card);border:0;border-radius:12px;padding:10px 12px;font-size:13px;text-align:left;height:45px;box-sizing:border-box;flex:none;white-space:nowrap;overflow:hidden}
 .flagicon{width:17px;height:17px;fill:var(--accent);stroke:none;flex:none}
 .c-star{fill:var(--accent)}
 .dpinline{display:flex;flex-direction:column;gap:8px;padding:6px 0 14px;border-bottom:1px solid var(--line2);animation:fade .2s}
@@ -277,7 +277,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .tutic.logo{background:none;border-radius:14px}
 .tutic.logo img{display:block;width:56px;height:56px}
 .tutbox > *{flex-shrink:0}
-.tutskip{position:absolute;top:10px;right:12px;border:0;background:none;font-size:12px;color:var(--sub);min-height:36px;padding:0 6px}
+.tutskip{position:absolute;top:10px;right:12px;border:0;background:none;font-size:15px;color:var(--sub);min-height:36px;padding:0 6px}
 .dacts button:disabled{opacity:.4;cursor:default}
 .tutbox h3{margin:10px 0 2px;font-size:18px;line-height:1.35;white-space:nowrap;letter-spacing:-.2px}
 .tbody{display:flex;flex-direction:column;gap:6px;flex:1 0 auto;justify-content:center}  /* text block centred between title and dots */
@@ -329,7 +329,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 /* list */
 .lcard{background:var(--card);border-radius:20px}
 .lgrid{display:grid;grid-template-columns:84px repeat(3,minmax(0,1fr));align-items:center;text-align:center}
-.lhead{padding:12px 30px 12px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--sub);position:sticky;top:0;z-index:3;background:var(--card);border-radius:20px 20px 0 0}
+.lhead{padding:12.5px 30px 12.5px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub);position:sticky;top:0;z-index:3;background:var(--card);border-radius:20px 20px 0 0}
 .lgrid > :first-child{text-align:center;justify-content:center}
 .swipe{position:relative;height:52px;border-bottom:1px solid var(--line2);overflow:hidden}
 .swipe:last-child{border-bottom:0;border-radius:0 0 20px 20px}
@@ -343,7 +343,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .row-fg .d > span:first-child > span{position:relative}
 .row-fg .d .dstar{position:absolute;left:calc(100% + 2px);top:50%;transform:translateY(-50%);display:flex}
 .lgrid.wo{grid-template-columns:84px minmax(0,1fr)}
-.rangebtn{border:0;background:none;padding:0;display:flex;align-items:center;gap:4px;font-size:15px;min-height:36px;color:var(--sub)}
+.rangebtn{border:0;background:none;padding:0;display:flex;align-items:center;gap:4px;font-size:13px;min-height:36px;color:var(--sub)}
 .chartcard .rangebtn svg{width:14px;height:14px;display:inline;flex:none}
 svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .c-tipl{stroke:var(--fg);stroke-width:1;opacity:.35}
@@ -374,7 +374,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .chartcard{background:var(--card);border-radius:20px;padding:16px 12px 12px;display:flex;flex-direction:column;gap:12px}
 .chartcard svg{width:100%;height:auto;display:block}
 .periods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--bg);border-radius:12px;padding:4px}
-.periods button{height:36px;border:0;border-radius:9px;background:transparent;font-size:15px;color:var(--sub)}
+.periods button{height:36px;border:0;border-radius:9px;background:transparent;font-size:13px;color:var(--sub)}
 .periods button[aria-pressed="true"]{background:var(--card);color:var(--fg);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .chartcard + .stats{margin-top:16px}  /* gap 30 */
 .sheet .chartcard + .stats{margin-top:0}  /* goal popup: stats halfway between chart and summary */
@@ -416,7 +416,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .pill svg{width:16px;height:16px}
 
 /* settings */
-.stitle{font-size:13px;font-weight:600;color:var(--sub);padding:10px 4px 0}
+.stitle{font-size:15px;font-weight:600;color:var(--sub);padding:10px 4px 0}
 .group{background:var(--card);border-radius:16px;padding:0 16px}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:65px;box-sizing:border-box;border-bottom:1px solid var(--line2);width:100%;background:none;border-left:0;border-right:0;border-top:0;padding:15px 0;text-align:left;font-size:15px;line-height:1.4}
 .srow > *{min-height:34px;display:flex;align-items:center}
@@ -482,6 +482,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .dialog .dnote{margin:6px 0 0;text-align:center;font-size:12px}
 .dialog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,calc(100% - 40px));background:var(--card);border-radius:20px;padding:24px 20px 16px;display:flex;flex-direction:column;gap:10px;animation:fade .15s}
 .dialog h3{margin:0;font-size:18px;line-height:1.45;text-align:center;white-space:pre-line}
+.dialog h3.plain{font-size:15px;font-weight:400;line-height:1.55}
 .dialog p{margin:0;font-size:15px;line-height:1.55;text-align:center;color:var(--sub)}
 .dacts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px;margin:10px auto 0;width:fit-content}
 .dacts button{min-width:95px;padding:0 16px;white-space:nowrap;height:45px;border-radius:12px;border:0;font-size:15px;font-weight:600;background:var(--line2)}
@@ -534,7 +535,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.55';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.56';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -831,13 +832,13 @@ document.addEventListener('pointerdown', () => { if (document.getElementById('ti
 
 const layer = document.getElementById('layer');
 let dlgActs = [];
-function dialog(title, text, acts, note){
-  if (!text && /\n/.test(title)) { const i = title.indexOf('\n'); text = title.slice(i + 1); title = title.slice(0, i); }
+function dialog(title, text, acts, note, plain){
+  if (!plain && !text && /\n/.test(title)) { const i = title.indexOf('\n'); text = title.slice(i + 1); title = title.slice(0, i); }
   dlgActs = acts;
   const prev = layer.innerHTML && !layer.hidden ? layer.querySelector('.sheet') : null;
   const box = document.createElement('div'); box.className = 'dlgwrap';
   box.innerHTML = `<div class="scrim" data-act="dlgCancel"></div><div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlgT">
-    <h3 id="dlgT">${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}
+    <h3 id="dlgT"${plain ? ' class="plain"' : ''}>${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}
     <div class="dacts">${acts.map((a,i) => `<button data-act="dlg" data-i="${i}" class="${a.kind||''}${/^[가-힣]{2}$/.test(a.label) ? ' two' : ''}">${esc(a.label)}</button>`).join('')}</div>${note ? `<p class="small dnote">${esc(note)}</p>` : ''}</div>`;
   box.style.cssText = 'position:fixed;inset:0;z-index:60';
   document.body.appendChild(box);
@@ -1534,7 +1535,7 @@ const LIM = { w:[20, 300], f:[2, 75], m:[5, 80] };
 function limDlg(kind){ const [lo, hi] = LIM[kind], wt = kind !== 'f';
   const l = wt ? Math.round(toU(lo)) : lo, h = wt ? Math.round(toU(hi)) : hi, u = wt ? U() : '%';
   const name = kind === 'w' ? t('weight') : kind === 'f' ? t('fat') : t('muscle');
-  dialog(t('rangeQ', name, l, h, u), '', [{label:t('ok'), kind:'go'}]); }
+  dialog(t('rangeQ', name, l, h, u), '', [{label:t('ok'), kind:'go'}], null, true); }
 const inLim = (kind, kgOrPct) => kgOrPct >= LIM[kind][0] && kgOrPct <= LIM[kind][1];
 function submitRecord(k0, ed){
   const err = document.getElementById('rErr'); const fail = m => { err.textContent = m; err.hidden = false; };
