@@ -47,28 +47,28 @@
   --bg:#0F1012; --card:#1A1B1E; --fg:#EDEDEE; --sub:#9C9DA2; --faint:#6E6F74;
   --line:#2A2B2F; --line2:#232427; --track:#2C2D31;
   --accent:#A9C7B9; --accentSoft:#1F2A26; --accentInk:#D5E6DE; --onAccent:#0F1012;
-  --weekend:#D98C98; --danger:#EF7A70; --dangerFg:#0F1012; --btn:#EDEDEE; --btnFg:#0F1012;
+  --weekend:#D98C98; --danger:#EF7A70; --dangerFg:#0B0B0B; --btn:#EDEDEE; --btnFg:#0F1012;
   --scrim:rgba(0,0,0,.65); --disabled:#45464A; color-scheme:dark; --splash:var(--accentSoft); --splashFg:var(--fg);
 }
 :root:not([data-theme="light"])[data-dark="b"]{
   --bg:#121110; --card:#1C1B19; --fg:#EFEAE3; --sub:#A69F95; --faint:#746E66;
   --line:#2D2A27; --line2:#252320; --track:#302D29;
   --accent:#D6A55C; --accentSoft:#2D251A; --accentInk:#F0D9B5; --onAccent:#1A1408;
-  --weekend:#E08F8F; --danger:#EF7A70; --dangerFg:#121110; --btn:#EFEAE3; --btnFg:#121110;
+  --weekend:#E08F8F; --danger:#EF7A70; --dangerFg:#0B0B0B; --btn:#EFEAE3; --btnFg:#121110;
   --scrim:rgba(0,0,0,.65); --disabled:#48443F; --splash:var(--accent); --splashFg:var(--bg);
 }}
 :root[data-theme="dark"]{
   --bg:#0F1012; --card:#1A1B1E; --fg:#EDEDEE; --sub:#9C9DA2; --faint:#6E6F74;
   --line:#2A2B2F; --line2:#232427; --track:#2C2D31;
   --accent:#A9C7B9; --accentSoft:#1F2A26; --accentInk:#D5E6DE; --onAccent:#0F1012;
-  --weekend:#D98C98; --danger:#EF7A70; --dangerFg:#0F1012; --btn:#EDEDEE; --btnFg:#0F1012;
+  --weekend:#D98C98; --danger:#EF7A70; --dangerFg:#0B0B0B; --btn:#EDEDEE; --btnFg:#0F1012;
   --scrim:rgba(0,0,0,.65); --disabled:#45464A; color-scheme:dark; --splash:var(--accentSoft); --splashFg:var(--fg);
 }
 :root[data-theme="dark"][data-dark="b"]{
   --bg:#121110; --card:#1C1B19; --fg:#EFEAE3; --sub:#A69F95; --faint:#746E66;
   --line:#2D2A27; --line2:#252320; --track:#302D29;
   --accent:#D6A55C; --accentSoft:#2D251A; --accentInk:#F0D9B5; --onAccent:#1A1408;
-  --weekend:#E08F8F; --danger:#EF7A70; --dangerFg:#121110; --btn:#EFEAE3; --btnFg:#121110;
+  --weekend:#E08F8F; --danger:#EF7A70; --dangerFg:#0B0B0B; --btn:#EFEAE3; --btnFg:#121110;
   --scrim:rgba(0,0,0,.65); --disabled:#48443F; --splash:var(--accent); --splashFg:var(--bg);
 }
 .zw{display:flex;flex-direction:column;gap:14px}
@@ -104,7 +104,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column}
 .view{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
 .tabbar{display:flex;background:var(--card);border-top:1px solid var(--line);padding-block:8px 6px;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
-.tab{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;color:var(--sub);font-size:11px;min-height:48px;justify-content:center}
+.tab{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;color:var(--sub);font-size:12px;min-height:48px;justify-content:center}
 .tab[aria-current="page"]{color:var(--fg);font-weight:600}
 .tab svg{width:24px;height:24px}
 .ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -347,8 +347,8 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .c-tipl{stroke:var(--fg);stroke-width:1;opacity:.35}
 .c-tipd{fill:var(--accent);stroke:var(--card);stroke-width:2}
 .c-tipb{fill:var(--btn)}
-.c-tipt1{fill:var(--btnFg);font-size:9.5px;opacity:.8;font-family:var(--font)}
-.c-tipt2{fill:var(--btnFg);font-size:12px;font-weight:700;font-family:var(--font)}
+.c-tipt1{fill:var(--btnFg);font-size:12px;opacity:.8;font-family:var(--font)}
+.c-tipt2{fill:var(--btnFg);font-size:15px;font-weight:700;font-family:var(--font)}
 .row-fg .dw{color:var(--sub)}
 .row-fg .w{font-weight:inherit}
 .dash{color:var(--faint)}
@@ -377,7 +377,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .chartcard + .stats{margin-top:16px}  /* gap 30 */
 .sheet .chartcard + .stats{margin-top:0}  /* goal popup: stats halfway between chart and summary */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.stat{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.stat{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .stat b{font-size:18px}
 .c-grid{stroke:var(--track);stroke-width:1}
 .c-lab{fill:var(--sub);font-size:12px;font-family:var(--font)}
@@ -433,7 +433,8 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .sheet.tall #recForm{flex:1 0 auto}
 .sheet.tall .rhint{flex:1 0 auto;display:flex;align-items:center;justify-content:center}  /* halfway between the star hint and Save */
 .sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;max-height:calc(100% - env(safe-area-inset-top,0px) - 10px);overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;box-sizing:border-box;padding-top:10px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px;animation:up .25s ease-out}
-.handle{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center}
+.handle{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center;touch-action:none}
+.sheet > .zw > .shead{touch-action:none}
 .shead{display:flex;justify-content:space-between;align-items:center}
 .shead h2{margin:0;font-size:19px;font-weight:700}
 .xbtn{width:44px;height:44px;border:0;background:none;color:var(--sub);display:flex;align-items:center;justify-content:center;margin-right:-10px}
@@ -528,7 +529,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.50';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.51';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -851,7 +852,19 @@ function openSheet(html, onMount){
   layer.innerHTML = `<div class="scrim" data-act="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true"><div class="zw sz">${html}</div></div>`;
   layer.hidden = false;
   if (onMount) onMount(layer.querySelector('.sheet'));
+  lockIfFits(layer.querySelector('.sheet'));
 }
+let shDrag = null;
+document.addEventListener('pointerdown', e => {
+  const h = e.target.closest && e.target.closest('.sheet > .zw > .handle, .sheet > .zw > .shead'); if (!h || e.target.closest('button')) return;
+  const sh = h.closest('.sheet'); shDrag = { sh, y:e.clientY, t:Date.now(), dy:0 }; sh.style.transition = 'none';
+});
+document.addEventListener('pointermove', e => { if (!shDrag) return; shDrag.dy = Math.max(0, e.clientY - shDrag.y); shDrag.sh.style.transform = `translateY(${shDrag.dy}px)`; });
+const shDragEnd = () => { if (!shDrag) return; const { sh, dy, t:t0 } = shDrag; shDrag = null; sh.style.transition = 'transform .2s ease';
+  if (dy > 100 || (dy > 20 && dy / (Date.now() - t0) > 0.6)) { sh.style.transform = 'translateY(100%)'; setTimeout(closeSheet, 200); } else sh.style.transform = ''; };
+document.addEventListener('pointerup', shDragEnd); document.addEventListener('pointercancel', shDragEnd);
+/* 5-2: a page or sheet only scrolls when there is more to see */
+function lockIfFits(el){ if (!el) return; el.style.overflowY = ''; if (el.scrollHeight <= el.clientHeight + 1) el.style.overflowY = 'hidden'; }
 function closeSheet(){ layer.hidden = true; layer.innerHTML = ''; maybeTip(); }
 const sheetHead = title => `<div class="handle"></div><div class="shead"><h2>${esc(title)}</h2><button class="xbtn" data-act="closeSheet" aria-label="${t('close')}">${svg('x')}</button></div>`;
 
@@ -1136,7 +1149,7 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms, hx = 0)
   /* the three date labels always sit at the same x: left edge, exact centre, right edge */
   const mid = addDays(k0, Math.round(span / 2));
   [[k0,'start',Lm],[mid,'middle',(Lm + W - Rm) / 2],[k1,'end',W - Rm]].forEach(([k, a, x]) => { s += `<text class="c-lab" x="${x.toFixed(1)}" y="${(H - Bm + 23.5).toFixed(1)}" text-anchor="${a}">${md(k)}</text>`; });
-  s += `<g class="c-tip" style="display:none"><line class="c-tipl" x1="0" y1="${Tm - 6}" x2="0" y2="${H - Bm}"/><circle class="c-tipd" r="5"/><rect class="c-tipb" rx="6" width="94" height="32"/><text class="c-tipt1" text-anchor="middle"></text><text class="c-tipt2" text-anchor="middle"></text></g>`;
+  s += `<g class="c-tip" style="display:none"><line class="c-tipl" x1="0" y1="${Tm - 6}" x2="0" y2="${H - Bm}"/><circle class="c-tipd" r="5"/><rect class="c-tipb" rx="8" width="110" height="44"/><text class="c-tipt1" text-anchor="middle"></text><text class="c-tipt2" text-anchor="middle"></text></g>`;
   return s + '</svg>';
 }
 let tipSvg = null;
@@ -1147,11 +1160,11 @@ function tipAt(el, clientX){
   const g = el.querySelector('.c-tip'); g.style.display = '';
   const ln = g.querySelector('.c-tipl'); ln.setAttribute('x1', b.x); ln.setAttribute('x2', b.x);
   const d = g.querySelector('.c-tipd'); d.setAttribute('cx', b.x); d.setAttribute('cy', b.y);
-  const bw = 94, bh = 32, bx = Math.min(Math.max(b.x - bw / 2, 2), c.W - bw - 2); let by = b.y - bh - 12; if (by < 2) by = b.y + 12;
+  const bw = 110, bh = 44, bx = Math.min(Math.max(b.x - bw / 2, 2), c.W - bw - 2); let by = b.y - bh - 12; if (by < 2) by = b.y + 12;
   const rc = g.querySelector('.c-tipb'); rc.setAttribute('x', bx); rc.setAttribute('y', by);
   const t1 = g.querySelector('.c-tipt1'), t2 = g.querySelector('.c-tipt2');
-  t1.setAttribute('x', bx + bw / 2); t1.setAttribute('y', by + 13); t1.textContent = fullDate(b.k);
-  t2.setAttribute('x', bx + bw / 2); t2.setAttribute('y', by + 26.5); t2.textContent = b.v.toFixed(1) + ' ' + c.unit;
+  t1.setAttribute('x', bx + bw / 2); t1.setAttribute('y', by + 17.5); t1.textContent = fullDate(b.k);
+  t2.setAttribute('x', bx + bw / 2); t2.setAttribute('y', by + 36); t2.textContent = b.v.toFixed(1) + ' ' + c.unit;
 }
 document.addEventListener('pointerdown', e => { const s = e.target.closest && e.target.closest('svg.chart'); if (!s) return; tipSvg = s; try { s.setPointerCapture(e.pointerId); } catch(_) {} tipAt(s, e.clientX); });
 document.addEventListener('pointermove', e => { if (tipSvg) tipAt(tipSvg, e.clientX); });
@@ -1282,7 +1295,7 @@ function vSet(){
     <div class="srow"><span>${t('theme')}</span><div class="seg eq" style="width:200px">${segBtn('theme','auto',st.theme || 'auto',t('thAuto'))}${segBtn('theme','light',st.theme,t('thLight'))}${segBtn('theme','dark',st.theme,t('thDark'))}</div></div>
     <div class="srow${lRow}"><span class="sublbl">${t('lightStyle')}</span><div class="seg eq" style="width:200px">${segBtn('lstyle','a',st.lightStyle || 'a',t('lsA'))}${segBtn('lstyle','b',st.lightStyle,t('lsB'))}</div></div>
     <div class="srow${dRow}"><span class="sublbl">${t('darkStyle')}</span><div class="seg eq" style="width:200px">${segBtn('dstyle','b',st.darkStyle || 'b',t('dsB'))}${segBtn('dstyle','a',st.darkStyle,t('dsA'))}</div></div>
-    <div class="srow"><span>${t('fontSize')}</span><div class="seg eq" style="width:200px">${segBtn('fs','s',st.fs,t('fsS'))}${segBtn('fs','m',st.fs || 'm',t('fsM'))}${segBtn('fs','l',st.fs,t('fsL'))}</div></div>
+    <div class="srow"><span>${t('fontSize')}</span><div class="seg eq" style="width:200px">${segBtn('fs','m',st.fs || 'm',t('fsM'))}${segBtn('fs','l',st.fs,t('fsL'))}</div></div>
     <div class="srow"><span>${t('hideNums')}</span><button class="sw" data-act="toggleHide" aria-pressed="${!!st.hideNum}" aria-label="${t('hideNums')}"></button></div>
   </div>
   <span class="stitle">${t('secRegion')}</span>
@@ -1341,7 +1354,8 @@ function applyTheme(){
   r.setAttribute('data-dark', S.settings.darkStyle === 'a' ? 'a' : 'b');
   r.setAttribute('data-light', S.settings.lightStyle === 'b' ? 'b' : 'a');
   setAppIcon();
-  r.setAttribute('data-fs', S.settings.fs || 'm'); r.style.setProperty('--wdw', L() === 'en' ? '2.3em' : '1.1em'); r.style.setProperty('--z', ({ s:0.9, m:1, l:1.12 })[S.settings.fs || 'm'] || 1);
+  r.setAttribute('data-fs', S.settings.fs || 'm'); r.style.setProperty('--wdw', L() === 'en' ? '2.3em' : '1.1em'); if (S.settings.fs === 's') S.settings.fs = 'm';  // 'small' was removed (ver 0.51)
+  r.style.setProperty('--z', ({ m:1, l:1.12 })[S.settings.fs || 'm'] || 1);
 }
 function render(keepScroll){
   const y = view.scrollTop;
@@ -1355,6 +1369,7 @@ function render(keepScroll){
   if (keepScroll) view.scrollTop = y; else view.scrollTop = 0;
   fitSubLabels();
   fitScreen();
+  lockIfFits(view);
   maybeTip();
 }
 /* Change tab, graph: render once with no extra height (the baseline), then grow the card so the space under the stats
