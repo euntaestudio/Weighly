@@ -5,6 +5,7 @@ require 'fileutils'
 Dir.chdir(__dir__)
 
 FileUtils.cp('native/MainViewController.swift', 'ios/App/App/')
+FileUtils.cp('native/PrivacyInfo.xcprivacy', 'ios/App/App/')
 FileUtils.cp('native/group.entitlements', 'ios/App/App/App.entitlements')
 FileUtils.mkdir_p('ios/App/Widget')
 FileUtils.cp(Dir['native/widget/*'], 'ios/App/Widget/')
@@ -25,6 +26,8 @@ project = Xcodeproj::Project.open('ios/App/App.xcodeproj')
 app = project.targets.find { |t| t.name == 'App' }
 app_group = project.main_group['App']
 app.add_file_references([app_group.new_file('MainViewController.swift')])
+# Privacy manifest (UserDefaults via App Group, reason 1C8F.1) bundled as a resource
+app.add_resources([app_group.new_file('PrivacyInfo.xcprivacy')])
 app.build_configurations.each do |c|
   c.build_settings['CODE_SIGN_ENTITLEMENTS'] = 'App/App.entitlements'
   c.build_settings['TARGETED_DEVICE_FAMILY'] = '1' # iPhone only
@@ -33,6 +36,7 @@ end
 widget = project.new_target(:app_extension, 'Widget', :ios, '15.0')
 group = project.main_group.new_group('Widget', 'Widget')
 widget.add_file_references([group.new_file('WeighlyWidget.swift')])
+widget.add_resources([group.new_file('PrivacyInfo.xcprivacy')])
 widget.build_configurations.each do |c|
   c.build_settings.merge!(
     'PRODUCT_BUNDLE_IDENTIFIER' => 'com.euntaestudio.weighly.widget',
