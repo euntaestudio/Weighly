@@ -126,6 +126,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .homebody .cheer{margin-top:0}
 .sub{color:var(--sub);font-size:15px}
 .small{font-size:12px;line-height:1.5;color:var(--sub)}
+.stat .small{font-size:13px}
 .todaybtn{font-size:12px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .iconbtn{width:45px;height:45px;border-radius:22.5px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;color:var(--fg)}
 .iconbtn svg{width:22px;height:22px}
@@ -277,7 +278,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .tutic.logo{background:none;border-radius:14px}
 .tutic.logo img{display:block;width:56px;height:56px}
 .tutbox > *{flex-shrink:0}
-.tutskip{position:absolute;top:10px;right:12px;border:0;background:none;font-size:15px;color:var(--sub);min-height:36px;padding:0 6px}
+.tutskip{position:absolute;top:6px;right:12px;border:0;background:none;font-size:13px;color:var(--sub);min-height:36px;padding:0 6px}
 .dacts button:disabled{opacity:.4;cursor:default}
 .tutbox h3{margin:10px 0 2px;font-size:18px;line-height:1.35;white-space:nowrap;letter-spacing:-.2px}
 .tbody{display:flex;flex-direction:column;gap:6px;flex:1 0 auto;justify-content:center}  /* text block centred between title and dots */
@@ -329,7 +330,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 /* list */
 .lcard{background:var(--card);border-radius:20px}
 .lgrid{display:grid;grid-template-columns:84px repeat(3,minmax(0,1fr));align-items:center;text-align:center}
-.lhead{padding:12.5px 30px 12.5px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub);position:sticky;top:0;z-index:3;background:var(--card);border-radius:20px 20px 0 0}
+.lhead{padding:13px 30px 13px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--sub);position:sticky;top:0;z-index:3;background:var(--card);border-radius:20px 20px 0 0}
 .lgrid > :first-child{text-align:center;justify-content:center}
 .swipe{position:relative;height:52px;border-bottom:1px solid var(--line2);overflow:hidden}
 .swipe:last-child{border-bottom:0;border-radius:0 0 20px 20px}
@@ -379,7 +380,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .chartcard + .stats{margin-top:16px}  /* gap 30 */
 .sheet .chartcard + .stats{margin-top:0}  /* goal popup: stats halfway between chart and summary */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.stat{background:var(--card);border-radius:16px;padding:11px 14px 8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stat{background:var(--card);border-radius:16px;padding:9.5px 14px 3.5px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .stat b{font-size:18px}
 .c-grid{stroke:var(--track);stroke-width:1}
 .c-lab{fill:var(--sub);font-size:12px;font-family:var(--font)}
@@ -535,7 +536,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.56';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.57';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
