@@ -536,7 +536,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.57';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.58';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -578,7 +578,7 @@ ko:{
   p7:'1주', p30:'1개월', p90:'3개월', p182:'6개월', p365:'1년',
   periodChange:'기간 내 변화', avg:'기간 내 평균', min:'기간 내 최저', notEnough:'이 기간에는 그래프를 그릴 기록이 부족해요.', noData:'이 기간에는 기록이 없어요.',
   saveRange:'카드 추가', archiveHint:'목표가 끝나면 자동으로 저장돼요. 원하는 기간을 직접 저장할 수도 있어요.',
-  inProgress:'진행 중', achieved:'목표 달성', ended:'기간 종료', manual:'저장한 기간', secLive:'진행 중인 목표', secGoals:'지난 목표', secPeriods:'저장한 기간', rangeQ:(w, lo, hi, u)=>`${w} 값을 다시 확인해 주세요.\n${lo}~${hi}${u} 사이로 입력할 수 있어요.`,
+  inProgress:'진행 중', achieved:'목표 달성', ended:'기간 종료', manual:'저장한 기간', secLive:'진행 중인 목표', secGoals:'지난 목표', secPeriods:'저장한 기간', rangeQ:(w, lo, hi, u)=>`${w}${/[가-힣]$/.test(w) && (w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? '은' : '는'} ${lo}~${hi}${u} 사이로 입력해 주세요.`,
   rangeName:'이름', rangeNamePh:'예: 운동 시작 후 3개월', from:'시작일', to:'종료일',
   errRange:'기간을 다시 확인해 주세요.', errNoData:'이 기간에는 몸무게 기록이 없어요.', errName:'이름을 적어 주세요.',
   archiveEmpty:'아직 저장된 기간이 없어요.', deleteArchive:'이 기간 삭제', deleteArchiveQ:'이 카드를 보관함에서 삭제할까요?',
@@ -652,7 +652,7 @@ en:{
   p7:'1W', p30:'1M', p90:'3M', p182:'6M', p365:'1Y',
   periodChange:'Change', avg:'Average', min:'Lowest', notEnough:'Not enough entries to draw a chart.', noData:'No entries in this period.',
   saveRange:'Add card', archiveHint:'Goals are saved here when they end. You can also save any period yourself.',
-  inProgress:'In progress', achieved:'Reached', ended:'Ended', manual:'Saved period', secLive:'Current goal', secGoals:'Past goals', secPeriods:'Saved periods', rangeQ:(w, lo, hi, u)=>`Please check the ${w.toLowerCase()} value.\nEnter a number from ${lo} to ${hi}${u}.`,
+  inProgress:'In progress', achieved:'Reached', ended:'Ended', manual:'Saved period', secLive:'Current goal', secGoals:'Past goals', secPeriods:'Saved periods', rangeQ:(w, lo, hi, u)=>`Enter a ${w.toLowerCase()} from ${lo} to ${hi}${u}.`,
   rangeName:'Name', rangeNamePh:'e.g. First 3 months of training', from:'From', to:'To',
   errRange:'Please check the dates.', errNoData:'No weight entries in this period.', errName:'Enter a name.',
   archiveEmpty:'No saved periods yet.', deleteArchive:'Delete this period', deleteArchiveQ:'Delete this card?',
@@ -1536,7 +1536,8 @@ const LIM = { w:[20, 300], f:[2, 75], m:[5, 80] };
 function limDlg(kind){ const [lo, hi] = LIM[kind], wt = kind !== 'f';
   const l = wt ? Math.round(toU(lo)) : lo, h = wt ? Math.round(toU(hi)) : hi, u = wt ? U() : '%';
   const name = kind === 'w' ? t('weight') : kind === 'f' ? t('fat') : t('muscle');
-  dialog(t('rangeQ', name, l, h, u), '', [{label:t('ok'), kind:'go'}], null, true); }
+  const er = layer.querySelector('.sheet .err');  // same as other form errors: red line above the button
+  if (er) { er.textContent = t('rangeQ', name, l, h, u); er.hidden = false; } else dialog(t('rangeQ', name, l, h, u), '', [{label:t('ok'), kind:'go'}], null, true); }
 const inLim = (kind, kgOrPct) => kgOrPct >= LIM[kind][0] && kgOrPct <= LIM[kind][1];
 function submitRecord(k0, ed){
   const err = document.getElementById('rErr'); const fail = m => { err.textContent = m; err.hidden = false; };
