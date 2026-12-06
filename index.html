@@ -94,7 +94,7 @@
 
 .zw.sz{gap:16px}
 [hidden]{display:none!important}
-html,body{height:100%;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{height:100%;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;-webkit-tap-highlight-color:transparent;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
@@ -111,7 +111,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* top bars */
 .top{display:flex;justify-content:space-between;align-items:center;min-height:52px}
-.top h1{margin:0;font-size:24px;font-weight:700;line-height:1.2}
+.top h1{margin:0;font-size:25px;font-weight:700;line-height:1.2}
 .hdate{height:34px;display:flex;align-items:center}
 .zw:has(.homebody){flex:1 0 auto}
 .homebody{display:flex;flex-direction:column;gap:18px;flex:1}
@@ -124,7 +124,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .homebody .hero .big{margin-top:3px}
 .homebody .hero .big + .sub{margin-top:4.5px}  /* gap 6 + 7.5 = 13.5 above and below this line */
 .homebody .cheer{margin-top:0}
-.sub{color:var(--sub);font-size:14px}
+.sub{color:var(--sub);font-size:15px}
 .small{font-size:12px;line-height:1.5;color:var(--sub)}
 .todaybtn{font-size:13px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .iconbtn{width:45px;height:45px;border-radius:22.5px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;color:var(--fg)}
@@ -132,10 +132,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .ymbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;min-height:52px}
 .ymbtn{border:0;background:none;display:flex;align-items:center;gap:4px;height:44px;padding:0 4px;font-weight:600}
 .ymbtn svg{width:16px;height:16px}
-.ymbtn.y{justify-self:start;font-size:17px}
+.ymbtn.y{justify-self:start;font-size:18px}
 .ymbtn.m{justify-self:center;font-size:20px;font-weight:700;position:relative}
 .ymwrap{display:flex;flex-direction:column;gap:0}
-.ymwrap .ymbtn.y{align-self:flex-start;height:34px;font-size:16px}
+.ymwrap .ymbtn.y{align-self:flex-start;height:34px;font-size:18px}
 .mnav{justify-self:center;display:flex;align-items:center}
 .mnav .ymbtn.m{margin:0 6px;min-width:64px;justify-content:center}
 .lmon{padding:10px 16px 6px;font-size:13px;font-weight:600;color:var(--sub);background:var(--bg);border-bottom:1px solid var(--line2)}
@@ -151,11 +151,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .aval{white-space:nowrap}
 .aval small{margin-left:.3em}
 .aval .delta{margin-left:8px}
-.primary{width:100%;height:56px;border-radius:16px;border:0;background:var(--btn);color:var(--btnFg);font-size:17px;font-weight:600}
+.primary{width:100%;height:56px;border-radius:16px;border:0;background:var(--btn);color:var(--btnFg);font-size:18px;font-weight:600}
 .secondary{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600}
 html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; text-indent offsets the space added after the last letter */
 .secondary.solid{background:var(--btn);color:var(--btnFg);border-color:var(--btn)}
-.textbtn{border:0;background:none;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;padding:10px 4px;min-height:44px}
+.textbtn{border:0;background:none;color:var(--accent);text-decoration:none;font-weight:600;font-size:15px;padding:10px 4px;min-height:44px}
 .danger{color:var(--danger)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .gline{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:15px}
@@ -171,7 +171,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .c-mshit{fill:var(--accent)}
 .msicon{display:block;width:44px;height:33px;margin:0 auto 8px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
 .msicon .f{fill:var(--accent);stroke-linejoin:round}
-.msbody{text-align:center;margin:5px 0 0;color:var(--sub);font-size:14px;line-height:1.5}
+.msbody{text-align:center;margin:5px 0 0;color:var(--sub);font-size:15px;line-height:1.5}
 #splash{position:fixed;inset:0;z-index:9999;background:var(--splash,var(--accent));color:var(--splashFg,var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .3s}
 #splash b{font-size:44px;font-weight:700;letter-spacing:-.5px}
 #splash span{font-size:15px;margin-top:14px;opacity:.8}
@@ -194,7 +194,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .foothint.chint{margin-bottom:calc(-40px / var(--z,1))}
 .calinfo + .foothint{flex:1 1 auto;display:flex;align-items:center;justify-content:center;margin:-14px 0 calc(-40px / var(--z,1));background:var(--bg);position:relative;z-index:1}
 .cheer,.dialog h3,.dialog p,#toast,.tbody p,.tutbox h3,.empty{text-wrap:balance}
-.cheer{margin:6px 4px 0;font-size:14px;line-height:1.5;text-align:center;color:var(--accent)}
+.cheer{margin:6px 4px 0;font-size:15px;line-height:1.5;text-align:center;color:var(--accent)}
 .banner{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accentSoft);color:var(--accentInk);border-radius:14px;padding:10px 14px;font-size:13px}
 .banner button{border:0;background:none;color:var(--accentInk);font-weight:600;text-decoration:underline;min-height:40px;padding:0 4px;flex:none}
 
@@ -255,8 +255,8 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .dph{display:flex;flex-direction:column;align-items:stretch}
 .dph .ymbtn.y{align-self:flex-start}
 .dph .mnav{align-self:center}
-.dph .ymbtn.y{font-size:16px}
-.dph .ymbtn.m{font-size:17px}
+.dph .ymbtn.y{font-size:18px}
+.dph .ymbtn.m{font-size:18px}
 .dph .ymbtn[aria-pressed="true"]{color:var(--accent)}
 .dpnav{justify-self:end;display:flex}
 .qchips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 0 12px;border-bottom:1px solid var(--line2)}
@@ -281,8 +281,8 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .tbody{display:flex;flex-direction:column;gap:6px;flex:1 0 auto;justify-content:center}  /* text block centred between title and dots */
 .tbody.top{flex:0 0 auto}
 .tutseg{flex:1 0 auto;display:flex;align-items:center;justify-content:center}
-.tutbox h3 .pron{font-size:14px;font-weight:600;color:var(--sub)}
-.tutbox p{margin:0;font-size:14px;line-height:1.5;color:var(--sub);white-space:pre-line}
+.tutbox h3 .pron{font-size:15px;font-weight:600;color:var(--sub)}
+.tutbox p{margin:0;font-size:15px;line-height:1.5;color:var(--sub);white-space:pre-line}
 .tutbox p b{color:var(--accent);font-weight:700}
 .tdots{display:flex;gap:6px;justify-content:center;margin-top:auto;padding-top:6px}
 .tdots i{width:6px;height:6px;border-radius:3px;background:var(--line)}
@@ -299,7 +299,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .dpov-m{top:88px;left:50%;transform:translateX(-50%);width:252px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .ph{color:var(--faint);font-weight:500}
 .seg button:disabled{opacity:.7;cursor:default}
-.sublbl{padding-left:16px;font-size:14px;color:var(--sub)}
+.sublbl{padding-left:16px;font-size:15px;color:var(--sub)}
 :root[data-fs="l"] .sublbl{padding-left:8px}
 /* Choice boxes keep one real size whatever the text size (zoom is undone here). */
 .srow .seg{height:calc(34px / var(--z,1))!important}
@@ -331,11 +331,11 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .lgrid > :first-child{text-align:center;justify-content:center}
 .swipe{position:relative;height:52px;border-bottom:1px solid var(--line2);overflow:hidden}
 .swipe:last-child{border-bottom:0;border-radius:0 0 20px 20px}
-.swipe .delbtn{position:absolute;right:0;top:0;width:80px;height:100%;border:0;background:var(--danger);color:#FFFFFF;font-size:14px;font-weight:600}
+.swipe .delbtn{position:absolute;right:0;top:0;width:80px;height:100%;border:0;background:var(--danger);color:#FFFFFF;font-size:15px;font-weight:600}
 .row-fg{position:absolute;inset:0;background:var(--card);border:0;padding:0 30px 0 14px;font-size:15px;transition:transform .2s;width:100%}
 .row-fg.open{transform:translateX(-80px)}
 .row-fg.tdy{background:var(--accentSoft)}
-.row-fg .d{font-size:14px;position:relative;display:flex;justify-content:center;align-items:center}
+.row-fg .d{font-size:15px;position:relative;display:flex;justify-content:center;align-items:center}
 .row-fg .d > span:first-child{display:inline-grid;grid-template-columns:auto var(--wdw,1.2em);column-gap:6px;align-items:center;white-space:nowrap}
 .row-fg .d > span:first-child > span{text-align:left}
 .row-fg .d > span:first-child > span{position:relative}
@@ -352,14 +352,14 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .row-fg .dw{color:var(--sub)}
 .row-fg .w{font-weight:inherit}
 .dash{color:var(--faint)}
-.empty{color:var(--sub);text-align:center;padding:28px 12px;font-size:14px;margin:0}
+.empty{color:var(--sub);text-align:center;padding:28px 12px;font-size:15px;margin:0}
 
 /* chart */
 .htabs{display:flex;gap:16px;align-items:baseline}
-.htabs button{border:0;background:none;padding:0;font-size:24px;font-weight:700;color:var(--faint);min-height:44px}
+.htabs button{border:0;background:none;padding:0;font-size:25px;font-weight:700;color:var(--faint);min-height:44px}
 .htabs button[aria-current="page"]{color:var(--fg)}
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.chip{height:43px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.chip{height:43px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:15px}
 .chip[aria-pressed="true"]{background:var(--btn);color:var(--btnFg);border-color:var(--btn);font-weight:600}
 /* lines up with the first Archive card */
 /* Change and Archive share one header height, so their first white cards line up:
@@ -397,7 +397,8 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .tbl .r:last-child{border-bottom:0}
 
 /* archive */
-.acard{background:var(--card);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;border:1.5px solid transparent;text-align:left;width:100%}
+.atitle{font-size:18px;font-weight:600}
+.acard{background:var(--card);border-radius:20px;padding:var(--acpt,13px) 18px 18px;display:flex;flex-direction:column;gap:10px;border:1.5px solid transparent;text-align:left;width:100%}
 .acard.live{border-color:var(--accent)}
 /* the text sat 1px low on iPhone (measured from the screenshot): 2px bottom padding lifts it 1px to the middle */
 .badge{font-size:12px;font-weight:600;border-radius:11px;height:22px;min-width:76px;padding:0 9px 2px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none}
@@ -405,11 +406,11 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .b-done{color:var(--onAccent);background:var(--accent)}
 .b-plain{color:var(--sub);background:var(--line2)}
 .aval{font-size:20px;font-weight:700}
-.aval small{font-size:14px;font-weight:500}
+.aval small{font-size:15px;font-weight:500}
 .spark{width:110px;height:36px;flex:0 1 110px;min-width:48px;margin-left:8px}
 .spark polyline{fill:none;stroke:var(--fg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .acard.live .spark polyline{stroke:var(--accent)}
-.pill{height:40px;padding:0 14px;border:0;border-radius:20px;background:var(--btn);color:var(--btnFg);font-size:14px;font-weight:600;display:flex;align-items:center;gap:4px}
+.pill{height:40px;padding:0 14px;border:0;border-radius:20px;background:var(--btn);color:var(--btnFg);font-size:15px;font-weight:600;display:flex;align-items:center;gap:4px}
 .pill svg{width:16px;height:16px}
 
 /* settings */
@@ -436,7 +437,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .handle{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center;touch-action:none}
 .sheet > .zw > .shead{touch-action:none}
 .shead{display:flex;justify-content:space-between;align-items:center}
-.shead h2{margin:0;font-size:19px;font-weight:700}
+.shead h2{margin:0;font-size:20px;font-weight:700}
 .xbtn{width:44px;height:44px;border:0;background:none;color:var(--sub);display:flex;align-items:center;justify-content:center;margin-right:-10px}
 .xbtn svg{width:22px;height:22px}
 .fields{display:flex;flex-direction:column}
@@ -446,16 +447,16 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .unitin{display:flex;align-items:center;justify-content:flex-end;width:164px;height:44px;box-sizing:border-box;padding:0 12px;border-radius:10px;background:var(--bg);flex:none}
 .unitin:focus-within{box-shadow:inset 0 0 0 1.5px var(--fg)}
 .unitin span{font-size:15px;font-weight:500;color:var(--sub);margin-left:4px;flex:none}
-.nin{flex:1;min-width:0;width:100%;height:40px;border:0;background:transparent;text-align:right;padding:0;font-size:17px;font-weight:600;outline:none}
+.nin{flex:1;min-width:0;width:100%;height:40px;border:0;background:transparent;text-align:right;padding:0;font-size:18px;font-weight:600;outline:none}
 .nin:focus-visible{outline:none}
 /* × to empty a number field for good (tapping a field alone keeps the old value) */
 .nclr{flex:none;width:28px;height:28px;margin-left:-6px;border:0;border-radius:14px;background:transparent;color:var(--faint);display:flex;align-items:center;justify-content:center;padding:0}
 .nclr svg{width:14px;height:14px}
 .nclr[hidden]{display:none}
-.din{display:flex;align-items:center;justify-content:flex-end;width:164px;height:44px;box-sizing:border-box;border:0;border-radius:10px;padding:0 12px;background:var(--bg);font-size:17px;font-weight:600;flex:none}
-.dpick{position:relative;display:inline-flex;align-items:center;justify-content:flex-end;width:164px;height:44px;box-sizing:border-box;flex:none;padding:0 12px;border:0;border-radius:10px;background:var(--bg);color:var(--fg);font-size:17px;font-weight:600}
+.din{display:flex;align-items:center;justify-content:flex-end;width:164px;height:44px;box-sizing:border-box;border:0;border-radius:10px;padding:0 12px;background:var(--bg);font-size:18px;font-weight:600;flex:none}
+.dpick{position:relative;display:inline-flex;align-items:center;justify-content:flex-end;width:164px;height:44px;box-sizing:border-box;flex:none;padding:0 12px;border:0;border-radius:10px;background:var(--bg);color:var(--fg);font-size:18px;font-weight:600}
 .dpick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0}
-.avatar{width:40px;height:40px;border-radius:20px;background:var(--accentSoft);color:var(--accentInk);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
+.avatar{width:40px;height:40px;border-radius:20px;background:var(--accentSoft);color:var(--accentInk);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
 .avatar svg{width:22px;height:22px}
 .avatar.emo{font-size:22px;font-weight:400}
 .avpick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
@@ -493,7 +494,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 #tip i{position:absolute;width:12px;height:12px;background:var(--btn);transform:rotate(45deg);border-radius:2px}
 #tip.below i{top:-5px}
 #tip.above i{bottom:-5px}
-#toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:var(--btn);color:var(--btnFg);padding:10px 18px;border-radius:20px;font-size:14px;z-index:70;pointer-events:none;animation:fade .2s}
+#toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:var(--btn);color:var(--btnFg);padding:10px 18px;border-radius:20px;font-size:15px;z-index:70;pointer-events:none;animation:fade .2s}
 
 /* lock */
 #lock{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px}
@@ -503,7 +504,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
 .pad button{height:72px;border-radius:36px;border:0;background:var(--card);font-size:26px;font-weight:500}
 .pad button.blank{visibility:hidden}
-.pad button.padtxt{background:none;font-size:16px;font-weight:600;color:var(--accent)}
+.pad button.padtxt{background:none;font-size:18px;font-weight:600;color:var(--accent)}
 .shake{animation:shake .35s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
@@ -529,7 +530,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.51';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.52';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -863,7 +864,13 @@ document.addEventListener('pointermove', e => { if (!shDrag) return; shDrag.dy =
 const shDragEnd = () => { if (!shDrag) return; const { sh, dy, t:t0 } = shDrag; shDrag = null; sh.style.transition = 'transform .2s ease';
   if (dy > 100 || (dy > 20 && dy / (Date.now() - t0) > 0.6)) { sh.style.transform = 'translateY(100%)'; setTimeout(closeSheet, 200); } else sh.style.transform = ''; };
 document.addEventListener('pointerup', shDragEnd); document.addEventListener('pointercancel', shDragEnd);
-/* 5-2: a page or sheet only scrolls when there is more to see */
+/* 5-2: a page or sheet only scrolls when there is more to see; with nothing more, an upward (or any) drag does nothing */
+document.addEventListener('touchmove', e => {
+  if (shDrag) { e.preventDefault(); return; }
+  const t0 = e.target; if (!t0.closest || t0.closest('input, textarea')) return;
+  for (let el = t0; el && el !== document.body; el = el.parentElement) { const oy = getComputedStyle(el).overflowY; if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return; }
+  e.preventDefault();
+}, { passive:false });
 function lockIfFits(el){ if (!el) return; el.style.overflowY = ''; if (el.scrollHeight <= el.clientHeight + 1) el.style.overflowY = 'hidden'; }
 function closeSheet(){ layer.hidden = true; layer.innerHTML = ''; maybeTip(); }
 const sheetHead = title => `<div class="handle"></div><div class="shead"><h2>${esc(title)}</h2><button class="xbtn" data-act="closeSheet" aria-label="${t('close')}">${svg('x')}</button></div>`;
@@ -1149,7 +1156,7 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms, hx = 0)
   /* the three date labels always sit at the same x: left edge, exact centre, right edge */
   const mid = addDays(k0, Math.round(span / 2));
   [[k0,'start',Lm],[mid,'middle',(Lm + W - Rm) / 2],[k1,'end',W - Rm]].forEach(([k, a, x]) => { s += `<text class="c-lab" x="${x.toFixed(1)}" y="${(H - Bm + 23.5).toFixed(1)}" text-anchor="${a}">${md(k)}</text>`; });
-  s += `<g class="c-tip" style="display:none"><line class="c-tipl" x1="0" y1="${Tm - 6}" x2="0" y2="${H - Bm}"/><circle class="c-tipd" r="5"/><rect class="c-tipb" rx="8" width="110" height="44"/><text class="c-tipt1" text-anchor="middle"></text><text class="c-tipt2" text-anchor="middle"></text></g>`;
+  s += `<g class="c-tip" style="display:none"><line class="c-tipl" x1="0" y1="${Tm - 6}" x2="0" y2="${H - Bm}"/><circle class="c-tipd" r="5"/><rect class="c-tipb" rx="8" width="110" height="45"/><text class="c-tipt1" text-anchor="middle"></text><text class="c-tipt2" text-anchor="middle"></text></g>`;
   return s + '</svg>';
 }
 let tipSvg = null;
@@ -1160,11 +1167,11 @@ function tipAt(el, clientX){
   const g = el.querySelector('.c-tip'); g.style.display = '';
   const ln = g.querySelector('.c-tipl'); ln.setAttribute('x1', b.x); ln.setAttribute('x2', b.x);
   const d = g.querySelector('.c-tipd'); d.setAttribute('cx', b.x); d.setAttribute('cy', b.y);
-  const bw = 110, bh = 44, bx = Math.min(Math.max(b.x - bw / 2, 2), c.W - bw - 2); let by = b.y - bh - 12; if (by < 2) by = b.y + 12;
+  const bw = 110, bh = 45, bx = Math.min(Math.max(b.x - bw / 2, 2), c.W - bw - 2); let by = b.y - bh - 12; if (by < 2) by = b.y + 12;
   const rc = g.querySelector('.c-tipb'); rc.setAttribute('x', bx); rc.setAttribute('y', by);
   const t1 = g.querySelector('.c-tipt1'), t2 = g.querySelector('.c-tipt2');
-  t1.setAttribute('x', bx + bw / 2); t1.setAttribute('y', by + 17.5); t1.textContent = fullDate(b.k);
-  t2.setAttribute('x', bx + bw / 2); t2.setAttribute('y', by + 36); t2.textContent = b.v.toFixed(1) + ' ' + c.unit;
+  t1.setAttribute('x', bx + bw / 2); t1.setAttribute('y', by + 18); t1.textContent = fullDate(b.k);
+  t2.setAttribute('x', bx + bw / 2); t2.setAttribute('y', by + 36.5); t2.textContent = b.v.toFixed(1) + ' ' + c.unit;
 }
 document.addEventListener('pointerdown', e => { const s = e.target.closest && e.target.closest('svg.chart'); if (!s) return; tipSvg = s; try { s.setPointerCapture(e.pointerId); } catch(_) {} tipAt(s, e.clientX); });
 document.addEventListener('pointermove', e => { if (tipSvg) tipAt(tipSvg, e.clientX); });
@@ -1245,14 +1252,14 @@ function vArchive(tabs){
   if (g) {
     const pts = seriesBetween(g.start, tk), cur = lw ? lw.w : g.startW;
     live = `<button class="acard live" data-act="openLive">
-      <div class="row" style="width:100%;align-items:center"><span style="font-size:16px;font-weight:600">${g.title ? esc(g.title) : t('goalName', fWU(g.target))}</span><span class="badge b-live">${t('inProgress')}</span></div>
+      <div class="row" style="width:100%;align-items:center"><span class="atitle">${g.title ? esc(g.title) : t('goalName', fWU(g.target))}</span><span class="badge b-live">${t('inProgress')}</span></div>
       <span class="sub num" style="font-size:13px;margin-top:-6px">${ymd(g.start)} – ${g.end ? ymd(g.end) + ' (' + dur(g.start, g.end) + ')' : t('noEnd')}</span>
       <div class="row" style="width:100%;align-items:flex-end"><span class="aval num">${fW(g.startW)} → ${fW(g.target)}<small>${U()}</small></span>${spark(pts)}</div></button>`;
   }
   const card = a => {
     const badge = a.type === 'achieved' ? `<span class="badge b-done">${t('achieved')}</span>` : a.type === 'ended' ? `<span class="badge b-plain">${t('ended')}</span>` : '';
     return `<button class="acard" data-act="openArch" data-id="${esc(a.id)}">
-      <div class="row" style="width:100%;align-items:center"><span style="font-size:16px;font-weight:600">${esc(archTitle(a))}</span>${badge}</div>
+      <div class="row" style="width:100%;align-items:center"><span class="atitle">${esc(archTitle(a))}</span>${badge}</div>
       <span class="sub num" style="font-size:13px;margin-top:-6px">${ymd(a.start)} – ${ymd(a.end)} (${dur(a.start, a.end)})${a.target != null ? ' · ' + t('targetWas', fWU(a.target)) : ''}</span>
       <div class="row" style="width:100%;align-items:flex-end"><span class="aval num">${fW(a.startW)} → ${fW(a.endW)}<small>${U()}</small> <small class="sub" style="margin-left:8px">${fDelta(a.endW - a.startW).replace(/(kg|lb)$/, ' $1')}</small></span>${spark(a.pts)}</div></button>`;
   };
@@ -1562,7 +1569,7 @@ function openGoal(){
     <p class="small" style="margin:0">${t('paceNote')}<br>${t('paceSrc')}</p>
     <p class="err" id="gErr" hidden></p>
     <button class="primary" type="submit">${t('save')}</button>
-    ${g ? `<button type="button" class="textbtn danger" style="font-size:17px" data-act="removeGoal">${t('removeGoal')}</button>` : ''}
+    ${g ? `<button type="button" class="textbtn danger" style="font-size:18px" data-act="removeGoal">${t('removeGoal')}</button>` : ''}
   </form>`, sh => {
     const gW = sh.querySelector('#gW');
     const upd = () => {
