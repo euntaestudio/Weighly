@@ -82,7 +82,7 @@
 .view[data-fit] .day{padding-top:4px;gap:2px}
 .view[data-fit] .chartcard{padding:16px 12px 12px;gap:8px}  /* top padding never shrinks, so the date row stays put */
 .view[data-fit] .stat{padding:10px 12px}
-.view[data-fit="2"] .big{font-size:54px}
+.view[data-fit="2"] .big{font-size:55px}
 .view[data-fit="2"] .card{padding:14px 18px}
 .view[data-fit="2"] .homebody .hero .primary{height:46px}
 .zw{zoom:var(--z,1)}
@@ -126,7 +126,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .homebody .cheer{margin-top:0}
 .sub{color:var(--sub);font-size:15px}
 .small{font-size:12px;line-height:1.5;color:var(--sub)}
-.todaybtn{font-size:13px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.todaybtn{font-size:12px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .iconbtn{width:45px;height:45px;border-radius:22.5px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;color:var(--fg)}
 .iconbtn svg{width:22px;height:22px}
 .ymbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;min-height:52px}
@@ -173,7 +173,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .msicon .f{fill:var(--accent);stroke-linejoin:round}
 .msbody{text-align:center;margin:5px 0 0;color:var(--sub);font-size:15px;line-height:1.5}
 #splash{position:fixed;inset:0;z-index:9999;background:var(--splash,var(--accent));color:var(--splashFg,var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .3s}
-#splash b{font-size:44px;font-weight:700;letter-spacing:-.5px}
+#splash b{font-size:45px;font-weight:700;letter-spacing:-.5px}
 #splash span{font-size:15px;margin-top:14px;opacity:.8}
 #splash small{position:absolute;bottom:calc(60px + env(safe-area-inset-bottom,0px));font-size:12px;opacity:.7}
 #splash.out{opacity:0;pointer-events:none}
@@ -205,6 +205,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .sw[aria-pressed="true"]::after{left:22px}
 .sw:disabled{opacity:.45}
 .seg{display:flex;background:var(--track);border-radius:10px;padding:3px}
+.seg.cmode button{font-size:12px}
 .seg button{border:0;background:transparent;border-radius:8px;height:34px;padding:0 14px;font-size:13px;color:var(--sub)}
 .seg.eq{width:168px;box-sizing:border-box}
 .seg.eq button{flex:1 1 0;min-width:0;padding:0 6px}
@@ -341,7 +342,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .row-fg .d > span:first-child > span{position:relative}
 .row-fg .d .dstar{position:absolute;left:calc(100% + 2px);top:50%;transform:translateY(-50%);display:flex}
 .lgrid.wo{grid-template-columns:84px minmax(0,1fr)}
-.rangebtn{border:0;background:none;padding:0;display:flex;align-items:center;gap:4px;font-size:13px;min-height:36px;color:var(--sub)}
+.rangebtn{border:0;background:none;padding:0;display:flex;align-items:center;gap:4px;font-size:12px;min-height:36px;color:var(--sub)}
 .chartcard .rangebtn svg{width:14px;height:14px;display:inline;flex:none}
 svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .c-tipl{stroke:var(--fg);stroke-width:1;opacity:.35}
@@ -365,14 +366,14 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 /* Change and Archive share one header height, so their first white cards line up:
    Archive = hint box 35 + gap 14 + section title 20 + gap 14; Change = chip box 69 + gap 14. */
 .group + .stitle{margin-top:10px}  /* settings: groups 10 further apart */
-.subhd{height:35px;padding-top:0;box-sizing:border-box;display:flex;align-items:center;flex:none}  /* padding matches the section title's, so the hint sits halfway */
+.subhd{height:36px;padding-top:0;box-sizing:border-box;display:flex;align-items:center;flex:none}  /* padding matches the section title's, so the hint sits halfway */
 .stitle{height:20px;padding-top:0!important;box-sizing:border-box;line-height:20px;white-space:nowrap;overflow:hidden}
-.chipwrap{height:69px;display:flex;flex-direction:column;justify-content:center;flex:none}
-.view[data-fit] .chipwrap{height:73px}
+.chipwrap{height:70px;display:flex;flex-direction:column;justify-content:center;flex:none}
+.view[data-fit] .chipwrap{height:74px}
 .chartcard{background:var(--card);border-radius:20px;padding:16px 12px 12px;display:flex;flex-direction:column;gap:12px}
 .chartcard svg{width:100%;height:auto;display:block}
 .periods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--bg);border-radius:12px;padding:4px}
-.periods button{height:36px;border:0;border-radius:9px;background:transparent;font-size:13px;color:var(--sub)}
+.periods button{height:36px;border:0;border-radius:9px;background:transparent;font-size:12px;color:var(--sub)}
 .periods button[aria-pressed="true"]{background:var(--card);color:var(--fg);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .chartcard + .stats{margin-top:16px}  /* gap 30 */
 .sheet .chartcard + .stats{margin-top:0}  /* goal popup: stats halfway between chart and summary */
@@ -398,7 +399,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 
 /* archive */
 .atitle{font-size:18px;font-weight:600}
-.acard{background:var(--card);border-radius:20px;padding:var(--acpt,13px) 18px 18px;display:flex;flex-direction:column;gap:10px;border:1.5px solid transparent;text-align:left;width:100%}
+.acard{background:var(--card);border-radius:20px;padding:13px 18px 14px;display:flex;flex-direction:column;gap:10px;border:1.5px solid transparent;text-align:left;width:100%}
 .acard.live{border-color:var(--accent)}
 /* the text sat 1px low on iPhone (measured from the screenshot): 2px bottom padding lifts it 1px to the middle */
 .badge{font-size:12px;font-weight:600;border-radius:11px;height:22px;min-width:76px;padding:0 9px 2px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none}
@@ -436,6 +437,8 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;max-height:calc(100% - env(safe-area-inset-top,0px) - 10px);overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;box-sizing:border-box;padding-top:10px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px;animation:up .25s ease-out}
 .handle{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center;touch-action:none}
 .sheet > .zw > .shead{touch-action:none}
+.sheet.nopan{touch-action:none}
+.sheet.nopan input,.sheet.nopan textarea,.sheet.nopan svg.chart{touch-action:auto}
 .shead{display:flex;justify-content:space-between;align-items:center}
 .shead h2{margin:0;font-size:20px;font-weight:700}
 .xbtn{width:44px;height:44px;border:0;background:none;color:var(--sub);display:flex;align-items:center;justify-content:center;margin-right:-10px}
@@ -460,7 +463,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .avatar svg{width:22px;height:22px}
 .avatar.emo{font-size:22px;font-weight:400}
 .avpick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.avpick button{aspect-ratio:1;border:0;border-radius:14px;background:var(--track);font-size:24px;display:flex;align-items:center;justify-content:center;color:var(--accentInk);font-weight:700;padding:0}
+.avpick button{aspect-ratio:1;border:0;border-radius:14px;background:var(--track);font-size:25px;display:flex;align-items:center;justify-content:center;color:var(--accentInk);font-weight:700;padding:0}
 .avpick button svg{width:24px;height:24px}
 .avpick button .avnone{color:var(--faint)}
 .avpick button[aria-pressed="true"] .avnone{color:var(--accent)}
@@ -502,7 +505,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .dots i{width:14px;height:14px;border-radius:7px;border:1.5px solid var(--fg)}
 .dots i.on{background:var(--fg)}
 .pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
-.pad button{height:72px;border-radius:36px;border:0;background:var(--card);font-size:26px;font-weight:500}
+.pad button{height:72px;border-radius:36px;border:0;background:var(--card);font-size:25px;font-weight:500}
 .pad button.blank{visibility:hidden}
 .pad button.padtxt{background:none;font-size:18px;font-weight:600;color:var(--accent)}
 .shake{animation:shake .35s}
@@ -530,7 +533,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.52';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.53';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -855,23 +858,30 @@ function openSheet(html, onMount){
   if (onMount) onMount(layer.querySelector('.sheet'));
   lockIfFits(layer.querySelector('.sheet'));
 }
-let shDrag = null;
+let shDrag = null, shNoClick = false;
 document.addEventListener('pointerdown', e => {
-  const h = e.target.closest && e.target.closest('.sheet > .zw > .handle, .sheet > .zw > .shead'); if (!h || e.target.closest('button')) return;
-  const sh = h.closest('.sheet'); shDrag = { sh, y:e.clientY, t:Date.now(), dy:0 }; sh.style.transition = 'none';
+  const sh = e.target.closest && e.target.closest('.sheet'); if (!sh) return;
+  const grip = e.target.closest('.sheet > .zw > .handle, .sheet > .zw > .shead');
+  if (!grip && (!sh.classList.contains('nopan') || e.target.closest('input, textarea, select, svg.chart'))) return;
+  if (grip && e.target.closest('button')) return;
+  shDrag = { sh, y:e.clientY, t:Date.now(), dy:0, on:false };
 });
-document.addEventListener('pointermove', e => { if (!shDrag) return; shDrag.dy = Math.max(0, e.clientY - shDrag.y); shDrag.sh.style.transform = `translateY(${shDrag.dy}px)`; });
-const shDragEnd = () => { if (!shDrag) return; const { sh, dy, t:t0 } = shDrag; shDrag = null; sh.style.transition = 'transform .2s ease';
+document.addEventListener('pointermove', e => { if (!shDrag) return; const dy = e.clientY - shDrag.y;
+  if (!shDrag.on) { if (dy > 8) { shDrag.on = true; shDrag.y = e.clientY; shDrag.t = Date.now(); shDrag.sh.style.transition = 'none'; } return; }
+  shDrag.dy = Math.max(0, e.clientY - shDrag.y); shDrag.sh.style.transform = `translateY(${shDrag.dy}px)`; });  // down only
+const shDragEnd = () => { if (!shDrag) return; const { sh, dy, t:t0, on } = shDrag; shDrag = null; if (!on) return; shNoClick = true; setTimeout(() => { shNoClick = false; }, 300);
+  sh.style.transition = 'transform .2s ease';
   if (dy > 100 || (dy > 20 && dy / (Date.now() - t0) > 0.6)) { sh.style.transform = 'translateY(100%)'; setTimeout(closeSheet, 200); } else sh.style.transform = ''; };
 document.addEventListener('pointerup', shDragEnd); document.addEventListener('pointercancel', shDragEnd);
+document.addEventListener('click', e => { if (shNoClick) { e.stopPropagation(); e.preventDefault(); shNoClick = false; } }, true);  // a drag is not a tap
 /* 5-2: a page or sheet only scrolls when there is more to see; with nothing more, an upward (or any) drag does nothing */
 document.addEventListener('touchmove', e => {
-  if (shDrag) { e.preventDefault(); return; }
+  if (shDrag && shDrag.on) { e.preventDefault(); return; }
   const t0 = e.target; if (!t0.closest || t0.closest('input, textarea')) return;
   for (let el = t0; el && el !== document.body; el = el.parentElement) { const oy = getComputedStyle(el).overflowY; if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return; }
   e.preventDefault();
 }, { passive:false });
-function lockIfFits(el){ if (!el) return; el.style.overflowY = ''; if (el.scrollHeight <= el.clientHeight + 1) el.style.overflowY = 'hidden'; }
+function lockIfFits(el){ if (!el) return; el.style.overflowY = ''; const fit = el.scrollHeight <= el.clientHeight + 1; if (fit) el.style.overflowY = 'hidden'; if (el.classList.contains('sheet')) el.classList.toggle('nopan', fit); }
 function closeSheet(){ layer.hidden = true; layer.innerHTML = ''; maybeTip(); }
 const sheetHead = title => `<div class="handle"></div><div class="shead"><h2>${esc(title)}</h2><button class="xbtn" data-act="closeSheet" aria-label="${t('close')}">${svg('x')}</button></div>`;
 
@@ -1226,7 +1236,7 @@ function vChart(){
   const per = [7, 30, 90, 182, 365];
   return `
   <div class="top">${tabs}
-    <div class="seg eq" style="width:140px"><button data-act="chartMode" data-v="graph" aria-pressed="${UI.chartMode === 'graph'}">${t('graph')}</button><button data-act="chartMode" data-v="table" aria-pressed="${UI.chartMode === 'table'}">${t('table')}</button></div></div>
+    <div class="seg eq cmode" style="width:140px"><button data-act="chartMode" data-v="graph" aria-pressed="${UI.chartMode === 'graph'}">${t('graph')}</button><button data-act="chartMode" data-v="table" aria-pressed="${UI.chartMode === 'table'}">${t('table')}</button></div></div>
   <div class="chipwrap">${S.settings.items === 'w' ? '' : `<div class="chips">${['w','f','m'].map(x => `<button class="chip" data-act="metric" data-v="${x}" aria-pressed="${met === x}">${t(x === 'w' ? 'weight' : x === 'f' ? 'fat' : 'muscle')}</button>`).join('')}</div>`}</div>
   <div class="chartcard">
     <div class="row" style="padding:0 6px;align-items:center;min-height:36px"><button class="rangebtn num" data-act="chartRange" data-a="${k0}" data-b="${k1}" aria-label="${t('rangeTitle')}">${ymd(k0)} – ${ymd(k1)}${svg('down')}</button><div style="display:flex;align-items:center;gap:10px">${UI.chartMode === 'table' ? '' : `<button class="avgtog" data-act="avgTog" aria-pressed="${S.settings.avgLine !== false}"><i></i>${t('avg7')}</button>`}</div></div>
@@ -1662,7 +1672,7 @@ function openArch(id){
 }
 
 /* In-progress goal: chart from the goal's start to today, with the target as a dashed line. */
-function openLive(){
+function openLive(hx = 0){
   const g = S.goal; if (!g) return;
   const tk = todayK(), k1 = tk > g.start ? tk : g.start;
   const pts = seriesBetween(g.start, k1).map(p => [p[0], toU(p[1])]);
@@ -1670,7 +1680,7 @@ function openLive(){
   const lw = latestW(), cur = lw && lw.k >= g.start ? lw.w : g.startW;
   openSheet(`${sheetHead(g.title ? g.title : t('goalName', fWU(g.target)))}
     <span class="sub num" style="margin-top:-8px">${ymd(g.start)} – ${g.end ? ymd(g.end) + ' (' + dur(g.start, g.end) + ')' : t('noEnd')}</span>
-    <div class="chartcard" style="background:var(--bg);padding-bottom:6px">${buildChart(pts, g.start, k1, flags, U(), false, null, toU(g.target), { list:msList(g), hit:g.msHit || 0, down:g.target < g.startW, start:r1(toU(g.startW)) })}</div>
+    <div class="chartcard" style="background:var(--bg);padding-bottom:6px">${buildChart(pts, g.start, k1, flags, U(), false, null, toU(g.target), { list:msList(g), hit:g.msHit || 0, down:g.target < g.startW, start:r1(toU(g.startW)) }, hx)}</div>
     <div class="stats num">
       <div class="stat" style="background:var(--bg)"><span class="small">${t('stStart')}</span><b>${fWU(g.startW)}</b></div>
       <div class="stat" style="background:var(--bg)"><span class="small">${t('stEnd')}</span><b>${fWU(cur)}</b></div>
@@ -1681,6 +1691,8 @@ function openLive(){
       <button class="secondary" data-act="openGoal">${t('edit')}</button>
       <button class="secondary danger" data-act="removeGoal">${t('del')}</button>
     </div>`);
+  const sh = layer.querySelector('.sheet'), sv = sh && sh.querySelector('svg.chart');
+  if (sh && sv && !hx) { const o = sh.scrollHeight - sh.clientHeight; if (o > 1) openLive(-(o + 1) * 340 / sv.getBoundingClientRect().width); }  // too tall for this phone: a shorter chart
 }
 
 /* ---------- CSV ---------- */
