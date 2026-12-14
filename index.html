@@ -573,7 +573,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.66';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.67';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -1328,8 +1328,9 @@ function vArchive(tabs){
 function vSet(){
   const st = S.settings;
   const auto = !st.theme || st.theme === 'auto';
-  let curDark = st.theme === 'dark'; try { if (auto) curDark = matchMedia('(prefers-color-scheme: dark)').matches; } catch(_) {}
-  const rest = auto ? ' idle' : ' rest', lRow = curDark ? rest : '', dRow = curDark ? '' : rest;
+  let curDark = st.theme === 'dark'; if (auto) curDark = phoneDark();
+  const rest = auto ? ' idle' : ' rest', md = !!st.mood;
+  const tRow = md ? ' rest' : '', lRow = md ? ' rest' : curDark ? rest : '', dRow = md ? ' rest' : curDark ? '' : rest, mRow = md ? '' : ' rest';
   const segBtn = (act, v, cur, label, off) => `<button data-act="${act}" data-v="${v}" aria-pressed="${cur === v}" ${off ? 'disabled' : ''}>${label}</button>`;
   return `
   <header class="top"><h1>${t('settings')}</h1></header>
@@ -1340,8 +1341,8 @@ function vSet(){
   </div>
   <span class="stitle">${t('secEntries')}</span>
   <div class="group">
-    <div class="srow"><span>${t('items')}</span><div class="seg eq">${segBtn('items','all',st.items || 'all',t('itemsAll'))}${segBtn('items','w',st.items,t('itemsW'))}</div></div>
-    <div class="srow"><span>${t('unit')}</span><div class="seg">${segBtn('unit','kg',st.unit,'kg')}${segBtn('unit','lb',st.unit,'lb')}</div></div>
+    <div class="srow"><span>${t('items')}</span><div class="seg eq" style="width:200px">${segBtn('items','all',st.items || 'all',t('itemsAll'))}${segBtn('items','w',st.items,t('itemsW'))}</div></div>
+    <div class="srow"><span>${t('unit')}</span><div class="seg eq" style="width:200px">${segBtn('unit','kg',st.unit,'kg')}${segBtn('unit','lb',st.unit,'lb')}</div></div>
   </div>
   <span class="stitle">${t('notif')}</span>
   <div class="group">
@@ -1350,18 +1351,18 @@ function vSet(){
   </div>
   <span class="stitle">${t('display')}</span>
   <div class="group">
-    <div class="srow"><span>${t('theme')}</span><div class="seg eq" style="width:200px">${segBtn('theme','auto',st.theme || 'auto',t('thAuto'))}${segBtn('theme','light',st.theme,t('thLight'))}${segBtn('theme','dark',st.theme,t('thDark'))}</div></div>
+    <div class="srow${tRow}"><span>${t('theme')}</span><div class="seg eq" style="width:200px">${segBtn('theme','auto',st.theme || 'auto',t('thAuto'))}${segBtn('theme','light',st.theme,t('thLight'))}${segBtn('theme','dark',st.theme,t('thDark'))}</div></div>
     <div class="srow${lRow}"><span class="sublbl">${t('lightStyle')}</span><div class="seg eq" style="width:200px">${segBtn('lstyle','a',st.lightStyle || 'a',t('lsA'))}${segBtn('lstyle','b',st.lightStyle,t('lsB'))}</div></div>
     <div class="srow${dRow}"><span class="sublbl">${t('darkStyle')}</span><div class="seg eq" style="width:200px">${segBtn('dstyle','b',st.darkStyle || 'b',t('dsB'))}${segBtn('dstyle','a',st.darkStyle,t('dsA'))}</div></div>
-    <div class="srow${dRow}"><span class="sublbl">${t('moodStyle')}</span><div class="seg eq" style="width:200px">${segBtn('dstyle','c',st.darkStyle,t('dsC'))}${segBtn('dstyle','d',st.darkStyle,t('dsD'))}</div></div>
+    <div class="srow${mRow}"><span>${t('moodStyle')}</span><div class="seg eq" style="width:200px">${segBtn('mood','c',st.mood,t('dsC'))}${segBtn('mood','d',st.mood,t('dsD'))}</div></div>
     <div class="srow"><span>${t('fontSize')}</span><div class="seg eq" style="width:200px">${segBtn('fs','m',st.fs || 'm',t('fsM'))}${segBtn('fs','l',st.fs,t('fsL'))}</div></div>
     <div class="srow"><span>${t('hideNums')}</span><button class="sw" data-act="toggleHide" aria-pressed="${!!st.hideNum}" aria-label="${t('hideNums')}"></button></div>
   </div>
   <span class="stitle">${t('secRegion')}</span>
   <div class="group">
-    <div class="srow"><span>${t('language')}</span><div class="seg eq">${segBtn('lang','ko',st.lang,'한국어')}${segBtn('lang','en',st.lang,'English')}</div></div>
-    <div class="srow"><span>${t('dateFmt')}</span><div class="seg eq">${['ymd','mdy','dmy'].map(f => `<button data-act="dfmt" data-v="${f}" aria-pressed="${DF() === f}">${t('df_' + f)}</button>`).join('')}</div></div>
-    <div class="srow"><span>${t('weekStart')}</span><div class="seg eq"><button data-act="week" data-v="0" aria-pressed="${st.weekStart === 0}">${t('sun')}</button><button data-act="week" data-v="1" aria-pressed="${st.weekStart === 1}">${t('mon')}</button></div></div>
+    <div class="srow"><span>${t('language')}</span><div class="seg eq" style="width:200px">${segBtn('lang','ko',st.lang,'한국어')}${segBtn('lang','en',st.lang,'English')}</div></div>
+    <div class="srow"><span>${t('dateFmt')}</span><div class="seg eq" style="width:200px">${['ymd','mdy','dmy'].map(f => `<button data-act="dfmt" data-v="${f}" aria-pressed="${DF() === f}">${t('df_' + f)}</button>`).join('')}</div></div>
+    <div class="srow"><span>${t('weekStart')}</span><div class="seg eq" style="width:200px"><button data-act="week" data-v="0" aria-pressed="${st.weekStart === 0}">${t('sun')}</button><button data-act="week" data-v="1" aria-pressed="${st.weekStart === 1}">${t('mon')}</button></div></div>
   </div>
   <span class="stitle">${t('security')}</span>
   <div class="group">
@@ -1390,10 +1391,11 @@ function vSet(){
 
 /* ---------- render ---------- */
 const view = document.getElementById('view'), tabbar = document.getElementById('tabbar');
-function isDarkNow(){ const th = S.settings.theme || 'auto'; if (th !== 'auto') return th === 'dark'; try { return matchMedia('(prefers-color-scheme: dark)').matches; } catch(_) { return false; } }
+function phoneDark(){ try { return matchMedia('(prefers-color-scheme: dark)').matches; } catch(_) { return false; } }
+function isDarkNow(){ if (S.settings.mood) return true; const th = S.settings.theme || 'auto'; if (th !== 'auto') return th === 'dark'; try { return matchMedia('(prefers-color-scheme: dark)').matches; } catch(_) { return false; } }
 function appIconSvg(){
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim(), dk = isDarkNow();
-  const ds = S.settings.darkStyle, mood = dk && (ds === 'c' || ds === 'd');
+  const mood = !!S.settings.mood;
   // icon rule: only colours that exist in the app (Weighly_status.md 5. 앱 아이콘 table)
   const bg = mood ? v('--line') : dk ? v('--faint') : v('--bg'), edge = dk ? 'none' : v('--line'), body = dk ? v('--bg') : v('--accent');
   const win = mood ? v('--fg') : bg, st = mood ? v('--bg') : v('--accent'), pad = mood ? v('--fg') : dk ? bg : v('--accentSoft'), op = mood ? .75 : .35;
@@ -1411,11 +1413,14 @@ function setAppIcon(){
   } catch(_) {}
 }
 function applyTheme(){
-  const r = document.documentElement, th = S.settings.theme || 'auto';
-  if (th === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', th);
-  const ds = ['a','c','d'].includes(S.settings.darkStyle) ? S.settings.darkStyle : 'b', dk = isDarkNow();
+  const st0 = S.settings;
+  if (st0.darkStyle === 'c' || st0.darkStyle === 'd') { st0.mood = st0.darkStyle; st0.darkStyle = 'b'; }  // ver 0.62~0.66 kept the mood inside darkStyle
+  const r = document.documentElement, th = st0.theme || 'auto', mood = st0.mood === 'c' || st0.mood === 'd' ? st0.mood : null;
+  /* a mood theme is neutral: it shows on light and dark phones alike, so it forces the dark token set with its own colours */
+  if (mood) r.setAttribute('data-theme', 'dark'); else if (th === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', th);
+  const ds = mood || (st0.darkStyle === 'a' ? 'a' : 'b'), dk = isDarkNow();
   r.setAttribute('data-dark', ds);
-  r.toggleAttribute('data-mode-dark', dk); r.toggleAttribute('data-mood', dk && (ds === 'c' || ds === 'd'));
+  r.toggleAttribute('data-mode-dark', dk); r.toggleAttribute('data-mood', !!mood);
   r.setAttribute('data-light', S.settings.lightStyle === 'b' ? 'b' : 'a');
   setAppIcon();
   r.setAttribute('data-fs', S.settings.fs || 'm'); r.style.setProperty('--wdw', L() === 'en' ? '2.3em' : '1.1em'); if (S.settings.fs === 's') S.settings.fs = 'm';  // 'small' was removed (ver 0.51)
@@ -1978,9 +1983,10 @@ document.addEventListener('click', e => {
     case 'chartRange': openChartRange(el.dataset.a, el.dataset.b); break;
     case 'resetRange': UI.custom = null; closeSheet(); render(true); break;
     case 'items': S.settings.items = v; persist(); render(true); break;
-    case 'theme': S.settings.theme = v; persist(); render(true); break;
-    case 'dstyle': S.settings.darkStyle = v; if (!isDarkNow()) S.settings.theme = 'dark';  /* also from Auto on a light phone, so the choice shows at once */ persist(); render(true); break;
-    case 'lstyle': S.settings.lightStyle = v; if (isDarkNow()) S.settings.theme = 'light'; persist(); render(true); break;
+    case 'theme': S.settings.theme = v; S.settings.mood = null; persist(); render(true); break;
+    case 'mood': S.settings.mood = S.settings.mood === v ? null : v; persist(); render(true); break;  /* tap the chosen mood again to turn it off */
+    case 'dstyle': S.settings.darkStyle = v; S.settings.mood = null; if (!isDarkNow()) S.settings.theme = 'dark';  /* also from Auto on a light phone, so the choice shows at once */ persist(); render(true); break;
+    case 'lstyle': S.settings.lightStyle = v; S.settings.mood = null; if (isDarkNow()) S.settings.theme = 'light'; persist(); render(true); break;
     case 'fs': S.settings.fs = v; persist(); render(true); break;
     case 'newRange': openRange(); break;
     case 'openArch': openArch(el.dataset.id); break;
