@@ -573,7 +573,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.68';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.69';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -1341,8 +1341,8 @@ function vSet(){
   </div>
   <span class="stitle">${t('secEntries')}</span>
   <div class="group">
-    <div class="srow"><span>${t('items')}</span><div class="seg eq" style="width:200px">${segBtn('items','all',st.items || 'all',t('itemsAll'))}${segBtn('items','w',st.items,t('itemsW'))}</div></div>
-    <div class="srow"><span>${t('unit')}</span><div class="seg eq" style="width:200px">${segBtn('unit','kg',st.unit,'kg')}${segBtn('unit','lb',st.unit,'lb')}</div></div>
+    <div class="srow"><span>${t('items')}</span><div class="seg eq" style="width:180px">${segBtn('items','all',st.items || 'all',t('itemsAll'))}${segBtn('items','w',st.items,t('itemsW'))}</div></div>
+    <div class="srow"><span>${t('unit')}</span><div class="seg eq" style="width:180px">${segBtn('unit','kg',st.unit,'kg')}${segBtn('unit','lb',st.unit,'lb')}</div></div>
   </div>
   <span class="stitle">${t('notif')}</span>
   <div class="group">
@@ -1351,18 +1351,18 @@ function vSet(){
   </div>
   <span class="stitle">${t('display')}</span>
   <div class="group">
-    <div class="srow${tRow}"><span>${t('theme')}</span><div class="seg eq" style="width:200px">${segBtn('theme','auto',st.theme || 'auto',t('thAuto'))}${segBtn('theme','light',st.theme,t('thLight'))}${segBtn('theme','dark',st.theme,t('thDark'))}</div></div>
-    <div class="srow${lRow}"><span class="sublbl">${t('lightStyle')}</span><div class="seg eq" style="width:200px">${segBtn('lstyle','a',st.lightStyle || 'a',t('lsA'))}${segBtn('lstyle','b',st.lightStyle,t('lsB'))}</div></div>
-    <div class="srow${dRow}"><span class="sublbl">${t('darkStyle')}</span><div class="seg eq" style="width:200px">${segBtn('dstyle','b',st.darkStyle || 'b',t('dsB'))}${segBtn('dstyle','a',st.darkStyle,t('dsA'))}</div></div>
-    <div class="srow${mRow}"><span class="sublbl">${t('moodStyle')}</span><div class="seg eq" style="width:200px">${segBtn('mood','c',st.mood,t('dsC'))}${segBtn('mood','d',st.mood,t('dsD'))}</div></div>
-    <div class="srow"><span>${t('fontSize')}</span><div class="seg eq" style="width:200px">${segBtn('fs','m',st.fs || 'm',t('fsM'))}${segBtn('fs','l',st.fs,t('fsL'))}</div></div>
+    <div class="srow${tRow}"><span>${t('theme')}</span><div class="seg eq" style="width:180px">${segBtn('theme','auto',st.theme || 'auto',t('thAuto'))}${segBtn('theme','light',st.theme,t('thLight'))}${segBtn('theme','dark',st.theme,t('thDark'))}</div></div>
+    <div class="srow${lRow}"><span class="sublbl">${t('lightStyle')}</span><div class="seg eq" style="width:180px">${segBtn('lstyle','a',st.lightStyle || 'a',t('lsA'))}${segBtn('lstyle','b',st.lightStyle,t('lsB'))}</div></div>
+    <div class="srow${dRow}"><span class="sublbl">${t('darkStyle')}</span><div class="seg eq" style="width:180px">${segBtn('dstyle','b',st.darkStyle || 'b',t('dsB'))}${segBtn('dstyle','a',st.darkStyle,t('dsA'))}</div></div>
+    <div class="srow${mRow}"><span class="sublbl">${t('moodStyle')}</span><div class="seg eq" style="width:180px">${segBtn('mood','c',st.mood,t('dsC'))}${segBtn('mood','d',st.mood,t('dsD'))}</div></div>
+    <div class="srow"><span>${t('fontSize')}</span><div class="seg eq" style="width:180px">${segBtn('fs','m',st.fs || 'm',t('fsM'))}${segBtn('fs','l',st.fs,t('fsL'))}</div></div>
     <div class="srow"><span>${t('hideNums')}</span><button class="sw" data-act="toggleHide" aria-pressed="${!!st.hideNum}" aria-label="${t('hideNums')}"></button></div>
   </div>
   <span class="stitle">${t('secRegion')}</span>
   <div class="group">
-    <div class="srow"><span>${t('language')}</span><div class="seg eq" style="width:200px">${segBtn('lang','ko',st.lang,'한국어')}${segBtn('lang','en',st.lang,'English')}</div></div>
-    <div class="srow"><span>${t('dateFmt')}</span><div class="seg eq" style="width:200px">${['ymd','mdy','dmy'].map(f => `<button data-act="dfmt" data-v="${f}" aria-pressed="${DF() === f}">${t('df_' + f)}</button>`).join('')}</div></div>
-    <div class="srow"><span>${t('weekStart')}</span><div class="seg eq" style="width:200px"><button data-act="week" data-v="0" aria-pressed="${st.weekStart === 0}">${t('sun')}</button><button data-act="week" data-v="1" aria-pressed="${st.weekStart === 1}">${t('mon')}</button></div></div>
+    <div class="srow"><span>${t('language')}</span><div class="seg eq" style="width:180px">${segBtn('lang','ko',st.lang,'한국어')}${segBtn('lang','en',st.lang,'English')}</div></div>
+    <div class="srow"><span>${t('dateFmt')}</span><div class="seg eq" style="width:180px">${['ymd','mdy','dmy'].map(f => `<button data-act="dfmt" data-v="${f}" aria-pressed="${DF() === f}">${t('df_' + f)}</button>`).join('')}</div></div>
+    <div class="srow"><span>${t('weekStart')}</span><div class="seg eq" style="width:180px"><button data-act="week" data-v="0" aria-pressed="${st.weekStart === 0}">${t('sun')}</button><button data-act="week" data-v="1" aria-pressed="${st.weekStart === 1}">${t('mon')}</button></div></div>
   </div>
   <span class="stitle">${t('security')}</span>
   <div class="group">
@@ -2030,7 +2030,11 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (document.querySelector('.dpinline')) dpClose(); else if (document.querySelector('.dlgwrap')) closeDialog(); else if (!layer.hidden) closeSheet(); } });
 
 /* ---------- iOS app only (does nothing in the web app) ---------- */
-function nativePlugin(n){ const c = window.Capacitor; return c && c.isNativePlatform && c.isNativePlatform() && c.Plugins ? c.Plugins[n] : null; }
+const nativeCache = {};
+/* Capacitor.Plugins only lists plugins that some JS registered; with no bundler nothing does, so register by name (the native side already has it) */
+function nativePlugin(n){ const c = window.Capacitor; if (!(c && c.isNativePlatform && c.isNativePlatform())) return null;
+  if (!nativeCache[n]) { try { nativeCache[n] = (c.Plugins && c.Plugins[n]) || (c.registerPlugin ? c.registerPlugin(n) : null); } catch(_) { nativeCache[n] = null; } }
+  return nativeCache[n]; }
 /* The widget sits on the Home Screen, so hide-numbers and app lock both mask it. */
 function widgetSync(){
   const w = nativePlugin('WidgetBridge'); if (!w) return;
@@ -2041,7 +2045,7 @@ function widgetSync(){
   w.update({ json:JSON.stringify(data) }).catch(() => {});
 }
 function openFromWidget(url){ if (url && url.startsWith('weighly://record') && lockEl.hidden) { closeDialog(); openRecord(todayK(), 'new'); } }
-{ const a = nativePlugin('App'); if (a) { a.addListener('appUrlOpen', d => openFromWidget(d.url)); setTimeout(() => a.getLaunchUrl().then(d => openFromWidget(d && d.url)), 300); widgetSync(); } }
+{ const a = nativePlugin('App'); if (a) { a.addListener('appUrlOpen', d => openFromWidget(d.url)); setTimeout(() => a.getLaunchUrl().then(d => openFromWidget(d && d.url)), 300); } widgetSync(); }
 
 /* ---------- boot ---------- */
 msInit();
