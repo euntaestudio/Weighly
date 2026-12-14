@@ -95,7 +95,7 @@ jobs:
             -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
           if [ "$DEST" = "upload" ]; then
-            echo "### Uploaded build 1.0 ($BUILD_NUMBER) to TestFlight" >> "$GITHUB_STEP_SUMMARY"
+            echo "### Uploaded build $(grep -oE "APP_VER = '[0-9.]+'" "$GITHUB_WORKSPACE/index.html" | grep -oE "[0-9]+\.[0-9]+") ($BUILD_NUMBER) to TestFlight" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "### Signed build made, not uploaded: register the app in App Store Connect first" >> "$GITHUB_STEP_SUMMARY"
           fi
