@@ -187,7 +187,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .aval .delta{margin-left:8px}
 .primary{width:100%;height:56px;border-radius:16px;border:0;background:var(--btn);color:var(--btnFg);font-size:18px;font-weight:600}
 .secondary{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600}
-html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; text-indent offsets the space added after the last letter */
 .secondary.solid{background:var(--btn);color:var(--btnFg);border-color:var(--btn)}
 .textbtn{border:0;background:none;color:var(--accent);text-decoration:none;font-weight:600;font-size:15px;padding:10px 4px;min-height:45px}
 .danger{color:var(--danger)}
@@ -299,7 +298,6 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .dpnav{justify-self:end;display:flex}
 .qchips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 0 12px;border-bottom:1px solid var(--line2)}
 .qchip{height:34px;padding:0 4px;border-radius:17px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--fg);white-space:nowrap}
-.spaced{letter-spacing:.3em;text-indent:.3em}
 .srow.off .sublbl{opacity:.7}
 .srow.idle .sublbl{opacity:.8}
 .c-avg{fill:none;stroke:var(--sub);stroke-width:1.6;stroke-dasharray:4 3;stroke-linejoin:round;stroke-linecap:round}
@@ -310,6 +308,7 @@ html:lang(ko) .secondary{letter-spacing:.2em;text-indent:.2em}  /* Korean only; 
 .tutbox{position:relative;width:min(340px,100%);height:354px;max-height:calc(100% - 20px);box-sizing:border-box;background:var(--card);border-radius:24px;padding:28px 18px 18px;display:flex;flex-direction:column;gap:12px;text-align:center;animation:fade .2s}
 .tutic{width:56px;height:56px;border-radius:28px;background:var(--accentSoft);color:var(--accent);display:flex;align-items:center;justify-content:center;align-self:center;overflow:hidden}
 .tutic svg{width:28px;height:28px}
+:root[data-mood] .tutic{background:var(--line)}  /* mood: card and soft accent are the same colour, so the circle needs the line colour to show */
 .tutic.logo{background:none;border-radius:14px}
 .tutic.logo img{display:block;width:56px;height:56px}
 .tutbox > *{flex-shrink:0}
@@ -525,7 +524,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .dialog p{margin:0;font-size:15px;line-height:1.55;text-align:center;color:var(--sub)}
 .dacts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px;margin:10px auto 0;width:fit-content}
 .dacts button{min-width:95px;padding:0 16px;white-space:nowrap;height:45px;border-radius:12px;border:0;font-size:15px;font-weight:600;background:var(--line2)}
-.dacts button.two{letter-spacing:.2em;text-indent:.2em}
+.ko2{letter-spacing:.2em;text-indent:.2em}  /* action buttons whose label is exactly two Hangul letters (저장·삭제 등); set by tagKo2(); text-indent offsets the space after the last letter */
 .dacts .go{background:var(--btn);color:var(--btnFg)}
 .dacts .bad{background:var(--danger);color:var(--dangerFg,#FFFFFF)}
 .picky{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
@@ -574,7 +573,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.64';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.65';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -878,7 +877,7 @@ function dialog(title, text, acts, note, plain){
   const box = document.createElement('div'); box.className = 'dlgwrap';
   box.innerHTML = `<div class="scrim" data-act="dlgCancel"></div><div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlgT">
     <h3 id="dlgT"${plain ? ' class="plain"' : ''}>${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}
-    <div class="dacts">${acts.map((a,i) => `<button data-act="dlg" data-i="${i}" class="${a.kind||''}${/^[가-힣]{2}$/.test(a.label) ? ' two' : ''}">${esc(a.label)}</button>`).join('')}</div>${note ? `<p class="small dnote">${esc(note)}</p>` : ''}</div>`;
+    <div class="dacts">${acts.map((a,i) => `<button data-act="dlg" data-i="${i}" class="${a.kind||''}">${esc(a.label)}</button>`).join('')}</div>${note ? `<p class="small dnote">${esc(note)}</p>` : ''}</div>`;
   box.style.cssText = 'position:fixed;inset:0;z-index:60';
   document.body.appendChild(box);
   /* the two buttons span exactly the width of the widest line of text above them: left edge to left edge, right to right */
@@ -1776,7 +1775,7 @@ function showTut(i){
     <h3 id="tutT">${t(tt)}</h3><div class="tbody${i === 1 ? ' top' : ''}">${t(tb).split('\n\n').map(x => `<p>${x}</p>`).join('')}</div>
     ${i === 1 ? `<div class="tutseg"><div class="seg eq" style="width:168px"><button data-act="unit" data-v="kg" aria-pressed="${st.unit !== 'lb'}">kg</button><button data-act="unit" data-v="lb" aria-pressed="${st.unit === 'lb'}">lb</button></div></div>` : ''}
     <div class="tdots" aria-hidden="true">${TUT.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</div>
-    <div class="dacts"><button class="two" data-act="tutPrev" ${i === 0 ? 'disabled' : ''}>${t('prev')}</button><button class="go${[...(last ? t('startApp') : t('next'))].length <= 2 ? ' two' : ''}" data-act="tutNext">${last ? t('startApp') : t('next')}</button></div></div>`;
+    <div class="dacts"><button data-act="tutPrev" ${i === 0 ? 'disabled' : ''}>${t('prev')}</button><button class="go" data-act="tutNext">${last ? t('startApp') : t('next')}</button></div></div>`;
   el.hidden = false;
 }
 function endTut(){ document.getElementById('tut').hidden = true; S.settings.tutSeen = true; persist(); maybeTip(); }
@@ -2086,6 +2085,9 @@ document.addEventListener('touchmove', e => { if (e.touches && e.touches.length 
 let lastTouchEnd = 0; document.addEventListener('touchend', e => { const n = Date.now(); if (n - lastTouchEnd < 320 && !e.target.closest('input,textarea,.nclr')) e.preventDefault(); lastTouchEnd = n; }, { passive:false });
 document.addEventListener('dblclick', e => e.preventDefault(), { passive:false });
 render();
+/* letter-spacing 0.2em only for action buttons labelled with exactly two Hangul letters (저장, 삭제, 다음 …) */
+function tagKo2(){ document.querySelectorAll('.primary,.secondary,.dacts button').forEach(b => b.classList.toggle('ko2', /^[가-힣]{2}$/.test(b.textContent.trim()))); }
+tagKo2(); new MutationObserver(tagKo2).observe(document.body, { childList:true, subtree:true, characterData:true });
 { const sp = document.getElementById('splash'); document.getElementById('splTag').textContent = t('splashTag'); setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 350); }, 1500); }
 checkGoal(true);
 if (!S.settings.tutSeen) showTut(0); else checkBackupNag();
