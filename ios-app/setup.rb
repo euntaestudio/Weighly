@@ -20,7 +20,13 @@ plist = 'ios/App/App/Info.plist'
 info = Xcodeproj::Plist.read_from_path(plist)
 info['CFBundleURLTypes'] = [{ 'CFBundleURLSchemes' => ['weighly'] }]
 info['UISupportedInterfaceOrientations'] = ['UIInterfaceOrientationPortrait']
+info['ITSAppUsesNonExemptEncryption'] = false # no encryption beyond HTTPS: skips the export question in TestFlight
 Xcodeproj::Plist.write_to_path(info, plist)
+
+# App icon (sage, 1024×1024, no transparency) replaces Capacitor's placeholder
+icons = Dir['ios/App/App/Assets.xcassets/AppIcon.appiconset/*.png']
+abort 'app icon set not found' if icons.empty?
+icons.each { |f| FileUtils.cp('native/AppIcon-1024.png', f) }
 
 project = Xcodeproj::Project.open('ios/App/App.xcodeproj')
 app = project.targets.find { |t| t.name == 'App' }

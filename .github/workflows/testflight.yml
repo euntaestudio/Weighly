@@ -1,0 +1,86 @@
+# © 2026 Euntae Studio. All rights reserved.
+# Builds the signed iOS app on a cloud Mac and uploads it to TestFlight.
+# Run it by hand: Actions → TestFlight upload → Run workflow.
+# Uses the repository secrets ASC_ISSUER_ID, ASC_KEY_ID, ASC_KEY_P8 (App Store Connect API team key).
+name: TestFlight upload
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: testflight
+jobs:
+  upload:
+    runs-on: macos-26
+    env:
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: Write the API key file
+        env: { ASC_KEY_P8: '${{ secrets.ASC_KEY_P8 }}' }
+        run: |
+          test -n "$ASC_ISSUER_ID" && test -n "$ASC_KEY_ID" && test -n "$ASC_KEY_P8" || { echo "A secret is missing"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8"
+          echo "ASC_KEY_PATH=$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8" >> "$GITHUB_ENV"
+
+      - name: Check the key and register bundle IDs
+        id: asc
+        run: |
+          python3 -m pip install --quiet --break-system-packages 'pyjwt[crypto]' || python3 -m pip install --quiet 'pyjwt[crypto]'
+          python3 ios-app/asc.py prepare
+
+      - name: Copy web files into the app
+        run: |
+          mkdir -p ios-app/www
+          cp index.html privacy.html manifest.webmanifest *.png ios-app/www/
+
+      - name: Create the iOS project
+        working-directory: ios-app
+        run: |
+          npm install
+          npx cap add ios
+          gem list -i xcodeproj || sudo gem install xcodeproj
+          ruby setup.rb
+
+      - name: Archive (signed)
+        working-directory: ios-app/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Weighly.xcarchive" archive \
+            DEVELOPMENT_TEAM=${{ steps.asc.outputs.team_id }} CODE_SIGN_STYLE=Automatic \
+            MARKETING_VERSION=1.0 CURRENT_PROJECT_VERSION=$BUILD_NUMBER \
+            -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Export and upload to TestFlight
+        run: |
+          if [ "${{ steps.asc.outputs.app_exists }}" = "true" ]; then DEST=upload; else DEST=export; fi
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>$DEST</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>${{ steps.asc.outputs.team_id }}</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Weighly.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          if [ "$DEST" = "upload" ]; then
+            echo "### Uploaded build 1.0 ($BUILD_NUMBER) to TestFlight" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Signed build made, not uploaded: register the app in App Store Connect first" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Remove the key file
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
