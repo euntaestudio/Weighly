@@ -1,6 +1,6 @@
 {
-  "name": "Everyweigh",
-  "short_name": "Everyweigh",
+  "name": "Weighly",
+  "short_name": "Weighly",
   "description": "하루 한 번 몸무게를 기록하고 흐름을 보는 앱",
   "start_url": "./",
   "scope": "./",

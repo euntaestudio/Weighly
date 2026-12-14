@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Everyweigh · © 2026 Euntae Studio. All rights reserved. -->
+<!-- Weighly · © 2026 Euntae Studio. All rights reserved. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -14,10 +14,10 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>:root{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}.goalextra{background:var(--bg);border-radius:14px;padding:12px 14px;line-height:1.5}
 </style>
-<title>Everyweigh</title>
+<title>Weighly</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Everyweigh">
+<meta name="apple-mobile-web-app-title" content="Weighly">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one phone-width column — scrolling view on top, fixed tab bar below; sheets slide up from the bottom. */
@@ -564,7 +564,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 </div>
 <div id="layer" hidden></div>
 <div id="lock" hidden></div>
-<div id="splash" aria-hidden="true"><b>Everyweigh</b><span id="splTag"></span><small>© 2026 Euntae Studio</small></div>
+<div id="splash" aria-hidden="true"><b>Weighly</b><span id="splTag"></span><small>© 2026 Euntae Studio</small></div>
 <div id="tut" hidden></div>
 
 <script>
@@ -574,7 +574,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.63';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.64';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -635,10 +635,10 @@ ko:{
   copy:'복사', copied:'복사했어요.', copyFail:'복사하지 못했어요. 내용을 길게 눌러 직접 복사해 주세요.',
   importTitle:'백업 불러오기', importText:'백업 파일을 고르거나, 복사해 둔 내용을 붙여넣으세요.', chooseFile:'파일 고르기',
   importDo:'불러오기', importQ:'앱에 저장된 기록을 모두 지우고\n백업 파일 내용을 덮어쓸까요?', importErr:'백업 내용을 읽을 수 없어요.', imported:'불러왔어요.',
-  clear:'지우기', pickTitle:'연도와 달', ver:'Everyweigh ver ' + APP_VER, flagDefault:'표시한 날',
+  clear:'지우기', pickTitle:'연도와 달', ver:'Weighly ver ' + APP_VER, flagDefault:'표시한 날',
   avg7:'7일 평균', csvB:'엑셀로 내보내기', csvTitle:'엑셀 파일', csvText:'파일이 저장되지 않으면 아래 내용을 엑셀에 붙여넣어 주세요.', starCol:'별',
   pinCur:'현재 비밀번호를 입력해 주세요.', prevMonth:m=>`${m} 기록도 보기`,
-  tut1T:'Everyweigh <span class="pron">(에브리웨이)</span>에<br>오신 걸 환영해요!', tut1B:'하루 한 번, 몸무게를 기록하고\n흐름을 보는 앱이에요.\n\n주요 기능을 빠르게 알려드릴게요.',
+  tut1T:'Weighly <span class="pron">(웨일리)</span>에 오신 걸 환영해요!', tut1B:'하루 한 번, 몸무게를 기록하고\n흐름을 보는 앱이에요.\n\n주요 기능을 빠르게 알려드릴게요.',
   tut2T:'단위 설정하기', tut2B:'먼저 무게 단위를 골라주세요.\n\n설정에서 언제든 바꿀 수 있어요.',
   tut3T:'오늘 기록하기', tut3B:'홈 화면의 ‘오늘 몸무게 기록하기’를 눌러\n오늘의 기록을 남겨요.\n\n매일 같은 시간, 같은 조건에서 재면\n변화를 더 정확히 볼 수 있어요.',
   tut4T:'목표 세우기', tut4B:'홈의 목표 카드를 눌러\n목표 몸무게와 시작 날짜를 정해요.\n\n홈과 보관함에서 목표의 진행 상황을\n한눈에 볼 수 있어요.',
@@ -709,10 +709,10 @@ en:{
   copy:'Copy', copied:'Copied.', copyFail:'Couldn’t copy. Press and hold the text to copy it manually.',
   importTitle:'Restore backup', importText:'Choose a backup file, or paste the backup text.', chooseFile:'Choose file',
   importDo:'Restore', importQ:'Restore this backup?', importErr:'Couldn’t read this backup.', imported:'Restored.',
-  clear:'Clear', pickTitle:'Year and month', ver:'Everyweigh ver ' + APP_VER, flagDefault:'Marked',
+  clear:'Clear', pickTitle:'Year and month', ver:'Weighly ver ' + APP_VER, flagDefault:'Marked',
   avg7:'7-day avg', csvB:'Export to Excel', csvTitle:'Excel file', csvText:'If the file doesn’t save, copy the text below into Excel.', starCol:'Star',
   pinCur:'Enter your current passcode.', prevMonth:m=>`Show ${m}`,
-  tut1T:'Welcome to Everyweigh!', tut1B:'Log your weight once a day\nand see the trend.\n\nHere’s a quick tour of the main features.',
+  tut1T:'Welcome to Weighly!', tut1B:'Log your weight once a day\nand see the trend.\n\nHere’s a quick tour of the main features.',
   tut2T:'Choose your unit', tut2B:'First, pick a weight unit.\n\nYou can change it anytime in Settings.',
   tut3T:'Log today', tut3B:'Tap ‘Log today’s weight’ on Home\nto add today’s entry.\n\nWeigh in at the same time and\nunder the same conditions each day.',
   tut4T:'Set a goal', tut4B:'Tap the goal card on Home\nto set a target weight and start date.\n\nHome and the Archive show\nyour progress at a glance.',
@@ -1395,7 +1395,7 @@ function isDarkNow(){ const th = S.settings.theme || 'auto'; if (th !== 'auto') 
 function appIconSvg(){
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim(), dk = isDarkNow();
   const ds = S.settings.darkStyle, mood = dk && (ds === 'c' || ds === 'd');
-  // icon rule: only colours that exist in the app (Everyweigh_status.md 5. 앱 아이콘 table)
+  // icon rule: only colours that exist in the app (Weighly_status.md 5. 앱 아이콘 table)
   const bg = mood ? v('--line') : dk ? v('--faint') : v('--bg'), edge = dk ? 'none' : v('--line'), body = dk ? v('--bg') : v('--accent');
   const win = mood ? v('--fg') : bg, st = mood ? v('--bg') : v('--accent'), pad = mood ? v('--fg') : dk ? bg : v('--accentSoft'), op = mood ? .75 : .35;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="0.5" y="0.5" width="99" height="99" rx="22" fill="${bg}" stroke="${edge}"/><rect x="13" y="13" width="74" height="74" rx="20" fill="${body}"/><rect x="31" y="27" width="38" height="18" rx="4.5" fill="${win}"/><path d="M50 28.5c.7 4.8 2.5 6.8 7.5 7.5-5 .7-6.8 2.5-7.5 7.5-.7-5-2.5-6.8-7.5-7.5 5-.7 6.8-2.6 7.5-7.5z" fill="${st}"/><rect x="30" y="53" width="16" height="21" rx="7" fill="${pad}" opacity="${op}"/><rect x="54" y="53" width="16" height="21" rx="7" fill="${pad}" opacity="${op}"/></svg>`;
@@ -1758,7 +1758,7 @@ function exportCSV(){
   const rows = sortedKeys().map(k => { const r = S.records[k]; return [ymd(k), r.w != null ? toU(r.w).toFixed(1) : '', r.f != null ? r.f.toFixed(1) : '', r.m != null ? toU(r.m).toFixed(1) : '', r.memo || '', r.flag ? '★' : ''].map(q).join(','); });
   const csv = [head.map(q).join(',')].concat(rows).join('\r\n');
   try { const blob = new Blob(['\ufeff' + csv], { type:'text/csv;charset=utf-8' }); const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'Everyweigh_' + fileDate() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+    a.href = URL.createObjectURL(blob); a.download = 'Weighly_' + fileDate() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch(e) {}
   openSheet(`${sheetHead(t('csvTitle'))}<p class="small" style="margin:0">${t('csvText')}</p>
     <textarea id="exTxt" readonly aria-label="${t('csvTitle')}">${esc(csv)}</textarea>
@@ -1841,7 +1841,7 @@ function dpClose(){ document.querySelectorAll('.dpinline').forEach(x => x.remove
 function openPrivacy(){ const u = 'https://euntaestudio.github.io/Weighly/privacy.html#' + L(); try { const w = window.open(u, '_blank', 'noopener'); if (!w) location.href = u; } catch(e) { location.href = u; } }
 function openContact(){ openSheet(`${sheetHead(t('contact'))}<p class="sub" style="margin:0">${t('contactBody')}</p>
   <div class="card" style="background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px"><span id="ctAddr" style="user-select:all;-webkit-user-select:all;word-break:break-all;min-width:0">${esc(t('contactAddr'))}</span><button class="pill" data-act="copyAddr">${t('copy')}</button></div>
-  <a class="primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="mailto:${t('contactAddr')}?subject=${encodeURIComponent('[Everyweigh] ' + t('contact'))}&body=${encodeURIComponent('\n\n—\nEveryweigh ver ' + APP_VER + ' · ' + (navigator.userAgent.match(/(iPhone|iPad|Android)[^;)]*/) || [''])[0])}">${t('sendMail')}</a>`); }
+  <a class="primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="mailto:${t('contactAddr')}?subject=${encodeURIComponent('[Weighly] ' + t('contact'))}&body=${encodeURIComponent('\n\n—\nWeighly ver ' + APP_VER + ' · ' + (navigator.userAgent.match(/(iPhone|iPad|Android)[^;)]*/) || [''])[0])}">${t('sendMail')}</a>`); }
 
 /* ---------- month picker ---------- */
 function openPicker(ctx){
@@ -1870,7 +1870,7 @@ function exportBackup(){
   S.settings.lastBackup = todayK(); S.settings.bkSnooze = null; S.settings.bkYearSnooze = null; persist();
   const data = JSON.stringify({ app:'weightlog', v:1, exported:new Date().toISOString(), records:S.records, goal:S.goal, archive:S.archive, settings:Object.assign({}, S.settings, { pin:null, lock:false }) });
   try { const blob = new Blob([data], { type:'application/json' }); const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'Everyweigh_backup_' + fileDate() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+    a.href = URL.createObjectURL(blob); a.download = 'Weighly_backup_' + fileDate() + '.json'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch(e) {}
   openSheet(`${sheetHead(t('exportTitle'))}<p class="small" style="margin:0">${t('exportText')}</p>
     <textarea id="exTxt" readonly aria-label="${t('exportTitle')}">${esc(data)}</textarea>

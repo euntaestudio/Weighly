@@ -65,7 +65,7 @@ struct WidgetView: View {
                 Spark(values: d.points).stroke(Color(red: 0.18, green: 0.37, blue: 0.31), lineWidth: 2).frame(maxHeight: .infinity)
             } else {
                 Spacer()
-                Text("Everyweigh").font(.headline)
+                Text("Weighly").font(.headline)
                 Spacer()
             }
         }
@@ -81,7 +81,7 @@ struct WeighlyWidget: Widget {
             if #available(iOS 17.0, *) { WidgetView(entry: entry).containerBackground(.background, for: .widget) }
             else { WidgetView(entry: entry).padding() }
         }
-        .configurationDisplayName("Everyweigh")
+        .configurationDisplayName("Weighly")
         .description("Latest weight at a glance.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
