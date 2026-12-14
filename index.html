@@ -573,7 +573,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.67';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.68';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -1354,7 +1354,7 @@ function vSet(){
     <div class="srow${tRow}"><span>${t('theme')}</span><div class="seg eq" style="width:200px">${segBtn('theme','auto',st.theme || 'auto',t('thAuto'))}${segBtn('theme','light',st.theme,t('thLight'))}${segBtn('theme','dark',st.theme,t('thDark'))}</div></div>
     <div class="srow${lRow}"><span class="sublbl">${t('lightStyle')}</span><div class="seg eq" style="width:200px">${segBtn('lstyle','a',st.lightStyle || 'a',t('lsA'))}${segBtn('lstyle','b',st.lightStyle,t('lsB'))}</div></div>
     <div class="srow${dRow}"><span class="sublbl">${t('darkStyle')}</span><div class="seg eq" style="width:200px">${segBtn('dstyle','b',st.darkStyle || 'b',t('dsB'))}${segBtn('dstyle','a',st.darkStyle,t('dsA'))}</div></div>
-    <div class="srow${mRow}"><span>${t('moodStyle')}</span><div class="seg eq" style="width:200px">${segBtn('mood','c',st.mood,t('dsC'))}${segBtn('mood','d',st.mood,t('dsD'))}</div></div>
+    <div class="srow${mRow}"><span class="sublbl">${t('moodStyle')}</span><div class="seg eq" style="width:200px">${segBtn('mood','c',st.mood,t('dsC'))}${segBtn('mood','d',st.mood,t('dsD'))}</div></div>
     <div class="srow"><span>${t('fontSize')}</span><div class="seg eq" style="width:200px">${segBtn('fs','m',st.fs || 'm',t('fsM'))}${segBtn('fs','l',st.fs,t('fsL'))}</div></div>
     <div class="srow"><span>${t('hideNums')}</span><button class="sw" data-act="toggleHide" aria-pressed="${!!st.hideNum}" aria-label="${t('hideNums')}"></button></div>
   </div>
@@ -1985,8 +1985,8 @@ document.addEventListener('click', e => {
     case 'items': S.settings.items = v; persist(); render(true); break;
     case 'theme': S.settings.theme = v; S.settings.mood = null; persist(); render(true); break;
     case 'mood': S.settings.mood = S.settings.mood === v ? null : v; persist(); render(true); break;  /* tap the chosen mood again to turn it off */
-    case 'dstyle': S.settings.darkStyle = v; S.settings.mood = null; if (!isDarkNow()) S.settings.theme = 'dark';  /* also from Auto on a light phone, so the choice shows at once */ persist(); render(true); break;
-    case 'lstyle': S.settings.lightStyle = v; S.settings.mood = null; if (isDarkNow()) S.settings.theme = 'light'; persist(); render(true); break;
+    case 'dstyle': S.settings.darkStyle = v; S.settings.mood = null; if (S.settings.theme === 'light') S.settings.theme = 'dark';  /* in Auto it only sets how dark mode will look */ persist(); render(true); break;
+    case 'lstyle': S.settings.lightStyle = v; S.settings.mood = null; if (S.settings.theme === 'dark') S.settings.theme = 'light'; persist(); render(true); break;
     case 'fs': S.settings.fs = v; persist(); render(true); break;
     case 'newRange': openRange(); break;
     case 'openArch': openArch(el.dataset.id); break;
