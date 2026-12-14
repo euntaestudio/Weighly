@@ -28,7 +28,17 @@ def token():
                       key, algorithm='ES256', headers={'kid': os.environ['ASC_KEY_ID'], 'typ': 'JWT'})
 
 
-def call(method, path, body=None):
+def call(method, path, body=None, tries=3):
+    for i in range(tries):
+        try:
+            return _call(method, path, body)
+        except SystemExit:
+            if i == tries - 1:
+                raise
+            time.sleep(10)  # Apple sometimes refuses a fresh token for a moment (seen as a 401 after a long upload)
+
+
+def _call(method, path, body=None):
     req = urllib.request.Request(API + path, method=method, data=json.dumps(body).encode() if body else None,
                                  headers={'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json'})
     try:
