@@ -29,14 +29,14 @@ jobs:
           DEV=$(xcrun simctl list devices available | grep -m1 -E "iPhone 1[5-9]|iPhone 2" | grep -oE "[0-9A-F-]{36}")
           echo "device $DEV"
           xcrun simctl boot "$DEV" || true
-          xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl bootstatus "$DEV" -b > /dev/null
           APP=$(find build/Build/Products -name "App.app" -maxdepth 3 | head -1)
           xcrun simctl install "$DEV" "$APP"
-          ( xcrun simctl launch --console-pty "$DEV" com.euntaestudio.weighly > launch.log 2>&1 & )
-          sleep 25
+          xcrun simctl launch --stdout="$PWD/launch.log" --stderr="$PWD/launch.log" "$DEV" com.euntaestudio.weighly
+          sleep 30
           xcrun simctl io "$DEV" screenshot shot.png || true
-          grep -E "⚡️|Native|WidgetBridge|Error|error" launch.log | head -120 || true
-          echo ----- full head; head -80 launch.log
+          wc -l launch.log
+          cut -c1-400 launch.log | head -150
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: sim, path: "ios-app/ios/App/launch.log\nios-app/ios/App/shot.png" }
