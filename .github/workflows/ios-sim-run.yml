@@ -1,0 +1,42 @@
+name: iOS simulator run (diagnostics)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Copy web files into the app
+        run: |
+          mkdir -p ios-app/www
+          cp index.html privacy.html manifest.webmanifest *.png ios-app/www/
+      - name: Create the iOS project
+        working-directory: ios-app
+        run: |
+          npm install
+          npx cap add ios
+          gem list -i xcodeproj || sudo gem install xcodeproj
+          ruby setup.rb
+      - name: Build (Debug, simulator)
+        working-directory: ios-app/ios/App
+        run: xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build -quiet
+      - name: Run and capture the native log
+        working-directory: ios-app/ios/App
+        run: |
+          DEV=$(xcrun simctl list devices available | grep -m1 -E "iPhone 1[5-9]|iPhone 2" | grep -oE "[0-9A-F-]{36}")
+          echo "device $DEV"
+          xcrun simctl boot "$DEV" || true
+          xcrun simctl bootstatus "$DEV" -b
+          APP=$(find build/Build/Products -name "App.app" -maxdepth 3 | head -1)
+          xcrun simctl install "$DEV" "$APP"
+          ( xcrun simctl launch --console-pty "$DEV" com.euntaestudio.weighly > launch.log 2>&1 & )
+          sleep 25
+          xcrun simctl io "$DEV" screenshot shot.png || true
+          grep -E "⚡️|Native|WidgetBridge|Error|error" launch.log | head -120 || true
+          echo ----- full head; head -80 launch.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sim, path: "ios-app/ios/App/launch.log\nios-app/ios/App/shot.png" }
