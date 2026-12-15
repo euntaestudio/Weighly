@@ -573,7 +573,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.71';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.72';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도가 이어지면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -622,6 +622,9 @@ ko:{
   cardHint:'카드를 누르면 그 기간의 그래프를 볼 수 있어요.', targetWas:v=>`목표 ${v}`,
   account:'계정', nameEmpty:'이름을 정해주세요.', nameHint:'홈 화면에서 불러드릴 이름이에요.', nameTitle:'이름', avatarTitle:'프로필 아이콘', avatarNone:'아이콘 없음', nearGoal:r=>`거의 다 왔어요! 목표까지 ${r} 남았어요.`, nearGoalH:'거의 다 왔어요! 목표가 코앞이에요.', namePh:'이름', signIn:'계정 연동', 
   settings:'설정', security:'보안', appLock:'앱 잠금', changePin:'비밀번호 변경', faceId:'Face ID / 지문으로 열기',
+  bioRow:n=>`${n}로 열기`, bioNone:'이 기기에서는 쓸 수 없어요.', bioNeedLock:'앱 잠금을 켜면 쓸 수 있어요.', bioReason:'Weighly 잠금을 열어요.',
+  remindSub:'정한 시간에 기록할 때를 알려 줘요.', remindEdit:'알림 시간과 요일', remindHelp:'고른 요일, 고른 시간에 알림이 와요.', remindTime:'시간', remindDays:'요일', remindNoDay:'요일을 하나 이상 골라 주세요.',
+  remindBody:'오늘 몸무게를 기록할 시간이에요.', remindDenied:'알림이 꺼져 있어요.', remindDeniedB:'설정 앱 > Weighly > 알림에서 알림을 허용해 주세요.', wdShort:'일,월,화,수,목,금,토', everyDay:'매일', weekdays:'평일', weekends:'주말',
   later:'아이폰 앱 버전에서 지원할 예정이에요.', notif:'알림', notifRow:'측정 알림',
   display:'화면', secEntries:'기록', secRegion:'언어 및 지역', language:'언어', unit:'단위', weekStart:'한 주 시작', dateFmt:'날짜 형식', df_ymd:'연.월.일', df_mdy:'월/일/연', df_dmy:'일/월/연', sun:'일요일', mon:'월요일',
   data:'데이터', exportB:'백업 파일 만들기', bkNagT:'백업할 때가 됐어요.', bkNagB:'마지막 백업 후 30일이 지났어요.\n백업 파일은 ‘다운로드’ 폴더에 두고, 새로 백업하면 예전 파일은 지워 주세요.', bkLater:'30일 뒤 다시 알림', bkNow:'지금 백업', bkNagNote:'설정 > 알림에서 백업 알림을 끄고 켤 수 있어요.', bkYearT:'1년 동안 백업하지 않았어요.', bkYearB:'마지막 백업 후 1년이 지났어요.\n기록을 잃지 않도록 백업 파일을 만들어 두세요.', bkRow:'백업 알림', bkRowSub:'마지막 백업 후 30일이 지나면 알려줘요.', importB:'백업 불러오기', clearAll:'모든 기록 지우기',
@@ -696,6 +699,9 @@ en:{
   cardHint:'Tap a card to see its chart.', targetWas:v=>`Goal ${v}`,
   account:'Account', nameEmpty:'Add your name.', nameHint:'What the Home screen will call you.', nameTitle:'Name', avatarTitle:'Profile icon', avatarNone:'No icon', nearGoal:r=>`Almost there! Just ${r} to go.`, nearGoalH:'Almost there! Your goal is within reach.', namePh:'Name', signIn:'Sign in & sync',
   settings:'Settings', security:'Security', appLock:'App lock', changePin:'Change passcode', faceId:'Unlock with Face\u00a0ID\u00a0/ Touch\u00a0ID',
+  bioRow:n=>`Unlock with ${n}`, bioNone:'Not available on this device.', bioNeedLock:'Turn on App Lock first.', bioReason:'Unlock Weighly.',
+  remindSub:'A nudge to log at the time you choose.', remindEdit:'Time and days', remindHelp:'You’ll get a reminder on the days and at the time you pick.', remindTime:'Time', remindDays:'Days', remindNoDay:'Pick at least one day.',
+  remindBody:'Time to log today’s weight.', remindDenied:'Notifications are off.', remindDeniedB:'Allow them in Settings > Weighly > Notifications.', wdShort:'Sun,Mon,Tue,Wed,Thu,Fri,Sat', everyDay:'Every day', weekdays:'Weekdays', weekends:'Weekends',
   later:'Coming in the iPhone app version.', notif:'Reminders', notifRow:'Weigh-in reminder',
   display:'Display', secEntries:'Logging', secRegion:'Language & Region', language:'Language', unit:'Units', weekStart:'Week starts\u00a0on', dateFmt:'Date format', df_ymd:'Y.M.D', df_mdy:'M/D/Y', df_dmy:'D/M/Y', sun:'Sunday', mon:'Monday',
   data:'Data', exportB:'Create backup file', bkNagT:'Time to back up.', bkNagB:'It’s been 30 days since your last backup.\nSave the new file to Downloads and delete the old one.', bkLater:'Remind Me in 30 Days', bkNow:'Back Up Now', bkNagNote:'You can turn backup reminders on or off in Settings > Reminders.', bkYearT:'You haven’t backed up in a year.', bkYearB:'It’s been a year since your last backup.\nMake a backup file so you don’t lose your entries.', bkRow:'Backup reminder', bkRowSub:'Reminds you 30 days after a backup.', importB:'Restore backup', clearAll:'Erase all data',
@@ -774,7 +780,13 @@ function normalize(d){
   }
   return s;
 }
-function persist(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e) {} widgetSync(); }
+function persist(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e) {} widgetSync(); nativeSave(); }
+
+/* iOS app: iOS may clear a web view's localStorage when the phone runs low on space, so the app keeps a second copy
+   in its own storage (UserDefaults, same key). Until we know whether that copy must be restored, nothing overwrites it. */
+const hadLocal = (() => { try { return !!localStorage.getItem(LS); } catch(e) { return false; } })();
+let nativeReady = hadLocal, nsT = null;
+function nativeSave(){ if (!nativeReady) return; clearTimeout(nsT); nsT = setTimeout(() => { const n = nativePlugin('Native'); if (n) { let j = null; try { j = localStorage.getItem(LS); } catch(e) {} if (j) n.save({ json:j }).catch(() => {}); } }, 300); }
 
 let S = load();
 const UI = { tab:'home', calY:0, calM:0, listY:0, listM:0, metric:'w', period:7, chartSub:'change', chartMode:'graph', unlocked:false };
@@ -1337,7 +1349,7 @@ function vSet(){
   <span class="stitle">${t('account')}</span>
   <div class="group">
     <button class="srow" data-act="editName"><span style="display:flex;align-items:center;gap:12px;min-width:0"><span class="avatar${st.avatar ? ' emo' : ''}">${avatarInner()}</span><span class="lbl"><span>${st.name ? esc(st.name) : t('nameEmpty')}</span><span class="small">${t('nameHint')}</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>
-    <div class="srow"><span class="lbl"><span>${t('signIn')}</span><span class="small">${t('later')}</span></span></div>
+    ${NATIVE ? '' : `<div class="srow"><span class="lbl"><span>${t('signIn')}</span><span class="small">${t('later')}</span></span></div>`}
   </div>
   <span class="stitle">${t('secEntries')}</span>
   <div class="group">
@@ -1346,7 +1358,9 @@ function vSet(){
   </div>
   <span class="stitle">${t('notif')}</span>
   <div class="group">
-    <div class="srow"><span class="lbl"><span>${t('notifRow')}</span><span class="small">${t('later')}</span></span><button class="sw" disabled aria-pressed="false" aria-label="${t('notifRow')}"></button></div>
+    ${NATIVE ? `<div class="srow"><span class="lbl"><span>${t('notifRow')}</span><span class="small">${rem().on ? remSummary(rem()) : t('remindSub')}</span></span><button class="sw" data-act="toggleRemind" aria-pressed="${rem().on}" aria-label="${t('notifRow')}"></button></div>
+    ${rem().on ? `<button class="srow" data-act="editRemind"><span>${t('remindEdit')}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>` : ''}`
+    : `<div class="srow"><span class="lbl"><span>${t('notifRow')}</span><span class="small">${t('later')}</span></span><button class="sw" disabled aria-pressed="false" aria-label="${t('notifRow')}"></button></div>`}
     <div class="srow"><span class="lbl"><span>${t('bkRow')}</span><span class="small">${t('bkRowSub')}</span></span><button class="sw" data-act="toggleBkNag" aria-pressed="${st.bkNag !== false}" aria-label="${t('bkRow')}"></button></div>
   </div>
   <span class="stitle">${t('display')}</span>
@@ -1368,7 +1382,9 @@ function vSet(){
   <div class="group">
     <div class="srow"><span>${t('appLock')}</span><button class="sw" data-act="toggleLock" aria-pressed="${!!st.lock}" aria-label="${t('appLock')}"></button></div>
     ${st.lock ? `<button class="srow" data-act="changePin"><span>${t('changePin')}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>` : ''}
-    <div class="srow"><span class="lbl"><span>${t('faceId')}</span><span class="small">${t('later')}</span></span><button class="sw" disabled aria-pressed="false" aria-label="${t('faceId')}"></button></div>
+    ${NATIVE ? (() => { const ok = !!(UI.bio && UI.bio.available), lk = !!(st.lock && st.pin), lbl = t('bioRow', bioName());
+      return `<div class="srow"><span class="lbl"><span>${lbl}</span>${!ok ? `<span class="small">${t('bioNone')}</span>` : !lk ? `<span class="small">${t('bioNeedLock')}</span>` : ''}</span><button class="sw" data-act="toggleBio" ${ok && lk ? '' : 'disabled'} aria-pressed="${ok && lk && !!st.bio}" aria-label="${lbl}"></button></div>`; })()
+    : `<div class="srow"><span class="lbl"><span>${t('faceId')}</span><span class="small">${t('later')}</span></span><button class="sw" disabled aria-pressed="false" aria-label="${t('faceId')}"></button></div>`}
   </div>
   <span class="stitle">${t('data')}</span>
   <div class="group">
@@ -1761,6 +1777,7 @@ function exportCSV(){
   const head = [t('date'), `${t('weight')} (${U()})`, `${t('fat')} (%)`, `${t('muscle')} (${U()})`, t('memo'), t('starCol')];
   const rows = sortedKeys().map(k => { const r = S.records[k]; return [ymd(k), r.w != null ? toU(r.w).toFixed(1) : '', r.f != null ? r.f.toFixed(1) : '', r.m != null ? toU(r.m).toFixed(1) : '', r.memo || '', r.flag ? '★' : ''].map(q).join(','); });
   const csv = [head.map(q).join(',')].concat(rows).join('\r\n');
+  if (nativeShare('Weighly_' + fileDate() + '.csv', '\ufeff' + csv)) return;  // iOS app: share sheet
   try { const blob = new Blob(['\ufeff' + csv], { type:'text/csv;charset=utf-8' }); const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'Weighly_' + fileDate() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch(e) {}
@@ -1846,9 +1863,11 @@ function dpClose(){ document.querySelectorAll('.dpinline').forEach(x => x.remove
 /* ---------- privacy / contact ---------- */
 /* Settings opens the full policy page directly, in the app's language. No in-app summary: it would need a second, separately maintained text that can drift from the real policy. */
 function openPrivacy(){ const u = 'https://euntaestudio.github.io/Weighly/privacy.html#' + L(); try { const w = window.open(u, '_blank', 'noopener'); if (!w) location.href = u; } catch(e) { location.href = u; } }
+function mailURL(){ return `mailto:${t('contactAddr')}?subject=${encodeURIComponent('[Weighly] ' + t('contact'))}&body=${encodeURIComponent(mailBody())}`; }
+function mailBody(){ return '\n\n—\nWeighly ver ' + APP_VER + ' · ' + (navigator.userAgent.match(/(iPhone|iPad|Android)[^;)]*/) || [''])[0]; }
 function openContact(){ openSheet(`${sheetHead(t('contact'))}<p class="sub" style="margin:0">${t('contactBody')}</p>
   <div class="card" style="background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px"><span id="ctAddr" style="user-select:all;-webkit-user-select:all;word-break:break-all;min-width:0">${esc(t('contactAddr'))}</span><button class="pill" data-act="copyAddr">${t('copy')}</button></div>
-  <a class="primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="mailto:${t('contactAddr')}?subject=${encodeURIComponent('[Weighly] ' + t('contact'))}&body=${encodeURIComponent('\n\n—\nWeighly ver ' + APP_VER + ' · ' + (navigator.userAgent.match(/(iPhone|iPad|Android)[^;)]*/) || [''])[0])}">${t('sendMail')}</a>`); }
+  ${NATIVE ? `<button class="primary" data-act="mailNative">${t('sendMail')}</button>` : `<a class="primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${mailURL()}">${t('sendMail')}</a>`}`); }
 
 /* ---------- month picker ---------- */
 function openPicker(ctx){
@@ -1874,8 +1893,11 @@ function openPicker(ctx){
 
 /* ---------- backup ---------- */
 function exportBackup(){
-  S.settings.lastBackup = todayK(); S.settings.bkSnooze = null; S.settings.bkYearSnooze = null; persist();
-  const data = JSON.stringify({ app:'weightlog', v:1, exported:new Date().toISOString(), records:S.records, goal:S.goal, archive:S.archive, settings:Object.assign({}, S.settings, { pin:null, lock:false }) });
+  const data = JSON.stringify({ app:'weightlog', v:1, exported:new Date().toISOString(), records:S.records, goal:S.goal, archive:S.archive, settings:Object.assign({}, S.settings, { pin:null, lock:false, bio:false }) });
+  const done = () => { S.settings.lastBackup = todayK(); S.settings.bkSnooze = null; S.settings.bkYearSnooze = null; persist(); };
+  /* iOS app: the share sheet (Save to Files, Mail …), no text box. Counts as a backup only when the file was actually saved or sent. */
+  const sh = nativeShare('Weighly_backup_' + fileDate() + '.json', data); if (sh) { sh.then(ok => { if (ok) done(); }); return; }
+  done();
   try { const blob = new Blob([data], { type:'application/json' }); const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'Weighly_backup_' + fileDate() + '.json'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch(e) {}
@@ -1913,10 +1935,10 @@ function padHtml(msg, sub){
   return `<div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><b style="font-size:18px">${esc(msg)}</b>${sub ? `<span class="small" style="max-width:280px;white-space:pre-line">${esc(sub)}</span>` : ''}</div>
   <div class="dots" id="pinDots" aria-hidden="true">${[0,1,2,3].map(i => `<i class="${i < pinBuf.length ? 'on' : ''}"></i>`).join('')}</div>
   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n => `<button data-act="pinKey" data-v="${n}" class="num">${n}</button>`).join('')}
-    ${pinMode !== 'unlock' ? `<button class="padtxt" data-act="pinCancel">${t('cancel')}</button>` : '<button class="blank" tabindex="-1" aria-hidden="true"></button>'}<button data-act="pinKey" data-v="0" class="num">0</button><button data-act="pinKey" data-v="del" aria-label="del">⌫</button></div>
+    ${pinMode !== 'unlock' ? `<button class="padtxt" data-act="pinCancel">${t('cancel')}</button>` : S.settings.bio && UI.bio && UI.bio.available ? `<button class="padtxt" data-act="bioUnlock">${bioName()}</button>` : '<button class="blank" tabindex="-1" aria-hidden="true"></button>'}<button data-act="pinKey" data-v="0" class="num">0</button><button data-act="pinKey" data-v="del" aria-label="del">⌫</button></div>
 `;
 }
-function showPin(mode, msg, sub){ pinMode = mode; pinBuf = ''; lockEl.innerHTML = padHtml(msg, sub); lockEl.hidden = false; lockEl.dataset.msg = msg; lockEl.dataset.sub = sub || ''; }
+function showPin(mode, msg, sub){ pinMode = mode; pinBuf = ''; lockEl.innerHTML = padHtml(msg, sub); lockEl.hidden = false; lockEl.dataset.msg = msg; lockEl.dataset.sub = sub || ''; if (mode === 'unlock') setTimeout(tryBio, 350); }
 function pinKey(v){
   if (v === 'del') pinBuf = pinBuf.slice(0, -1); else if (pinBuf.length < 4) pinBuf += v;
   lockEl.innerHTML = padHtml(lockEl.dataset.msg, lockEl.dataset.sub);
@@ -1992,7 +2014,7 @@ document.addEventListener('click', e => {
     case 'openArch': openArch(el.dataset.id); break;
     case 'openLive': openLive(); break;
     case 'delArch': { const id = el.dataset.id; dialog(t('deleteArchiveQ'), t('keepEntriesB'), [{label:t('cancel')}, {label:t('del'), kind:'bad', fn:() => { S.archive = S.archive.filter(x => x.id !== id); persist(); closeSheet(); render(true); }}]); break; }
-    case 'lang': S.settings.lang = v; persist(); render(true); break;
+    case 'lang': S.settings.lang = v; persist(); render(true); if (rem().on) remindSync(); break;
     case 'unit': S.settings.unit = v; persist(); render(true); if (!document.getElementById('tut').hidden) showTut(tutI); break;
     case 'week': S.settings.weekStart = +v; persist(); render(true); break;
     case 'gLoadW': { const k = (document.getElementById('gS') || {}).value, ks = weightKeys(), gW = document.getElementById('gW'); const note = m => { let n = document.getElementById('gLoadNote'); if (!n) { n = document.createElement('p'); n.id = 'gLoadNote'; n.className = 'small'; n.style.cssText = 'margin:-6px 0 6px;text-align:right'; gW.closest('.frow').after(n); } n.textContent = m; };
@@ -2011,6 +2033,20 @@ document.addEventListener('click', e => {
     case 'moreMonth': UI.listN = (UI.listN || 1) + 1; render(true); break;
     case 'pinKey': pinKey(v); break;
     case 'pinCancel': lockEl.hidden = true; pinMode = null; break;
+    case 'bioUnlock': tryBio(); break;
+    case 'toggleBio': { const n = nativePlugin('Native'); if (!n) break;
+      if (S.settings.bio) { S.settings.bio = false; persist(); render(true); break; }
+      n.bioAuth({ reason:t('bioReason') }).then(d => { if (d && d.ok) { S.settings.bio = true; persist(); render(true); } }).catch(() => {}); break; }
+    case 'toggleRemind': if (rem().on) { S.settings.remind = Object.assign(rem(), { on:false }); persist(); remindSync(); render(true); } else openRemind(); break;
+    case 'editRemind': openRemind(); break;
+    case 'remDay': { const d = UI.remDraft, i = +v, k = d.days.indexOf(i); if (k >= 0) d.days.splice(k, 1); else d.days.push(i); el.setAttribute('aria-pressed', k < 0); break; }
+    case 'remSave': { const d = UI.remDraft, tv = (document.getElementById('remTime').value || '08:00').split(':'), err = document.getElementById('remErr');
+      if (!d.days.length) { err.textContent = t('remindNoDay'); err.hidden = false; break; }
+      const prev = S.settings.remind; S.settings.remind = { on:true, h:+tv[0] || 0, m:+tv[1] || 0, days:[...d.days].sort((a, b) => a - b) };
+      remindSync().then(ok => { if (!ok) { S.settings.remind = Object.assign({}, prev || REM0, { on:false }); persist(); render(true); dialog(t('remindDenied'), t('remindDeniedB'), [{label:t('ok')}]); } });
+      persist(); closeSheet(); render(true); break; }
+    case 'mailNative': { const n = nativePlugin('Native'); const go = () => { location.href = mailURL(); };
+      if (!n) { go(); break; } n.mail({ to:t('contactAddr'), subject:'[Weighly] ' + t('contact'), body:mailBody() }).then(d => { if (!d || !d.ok) go(); }).catch(go); break; }
     case 'exportB': exportBackup(); break;
     case 'exportCSV': exportCSV(); break;
     case 'avgTog': S.settings.avgLine = S.settings.avgLine === false; persist(); render(true); break;
@@ -2030,22 +2066,86 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (document.querySelector('.dpinline')) dpClose(); else if (document.querySelector('.dlgwrap')) closeDialog(); else if (!layer.hidden) closeSheet(); } });
 
 /* ---------- iOS app only (does nothing in the web app) ---------- */
-const nativeCache = {};
-/* Capacitor.Plugins only lists plugins that some JS registered; with no bundler nothing does, so register by name (the native side already has it) */
-function nativePlugin(n){ const c = window.Capacitor; if (!(c && c.isNativePlatform && c.isNativePlatform())) return null;
-  if (!nativeCache[n]) { try { nativeCache[n] = (c.Plugins && c.Plugins[n]) || (c.registerPlugin ? c.registerPlugin(n) : null); } catch(_) { nativeCache[n] = null; } }
-  return nativeCache[n]; }
-/* The widget sits on the Home Screen, so hide-numbers and app lock both mask it. */
-function widgetSync(){
-  const w = nativePlugin('WidgetBridge'); if (!w) return;
-  const lw = latestW(), g = S.goal, hide = S.settings.hideNum || (S.settings.lock && !!S.settings.pin);
-  const data = lw ? { date:lw.k, weight:hide ? mask : toU(lw.w).toFixed(1), unit:U(), lang:L(),
-    remain:g ? (hide ? mask : toU(Math.abs(lw.w - g.target)).toFixed(1)) + U() : null,
-    points:hide ? [] : weightKeys().slice(-14).map(k => S.records[k].w) } : null;
-  w.update({ json:JSON.stringify(data) }).catch(() => {});
+/* There is no bundler, so @capacitor/core (registerPlugin, Capacitor.Plugins proxies) is not on the page.
+   The iOS bridge itself (native-bridge.js) is, so plugins are called through it by name. ver 0.69 looked for
+   registerPlugin, found nothing and the widget never got data. */
+function nativePlugin(n){ const c = window.Capacitor;
+  if (!(c && c.isNativePlatform && c.isNativePlatform() && c.nativePromise)) return null;
+  return { addListener:(ev, cb) => c.addListener(n, ev, cb), call:(m, o) => c.nativePromise(n, m, o || {}),
+    update:o => c.nativePromise(n, 'update', o), getHide:() => c.nativePromise(n, 'getHide', {}), getLaunchUrl:() => c.nativePromise(n, 'getLaunchUrl', {}),
+    save:o => c.nativePromise(n, 'save', o), load:() => c.nativePromise(n, 'load', {}), share:o => c.nativePromise(n, 'share', o),
+    bioInfo:() => c.nativePromise(n, 'bioInfo', {}), bioAuth:o => c.nativePromise(n, 'bioAuth', o), remind:o => c.nativePromise(n, 'remind', o), mail:o => c.nativePromise(n, 'mail', o) }; }
+const NATIVE = !!nativePlugin('Native');
+/* Theme colours for the widget: both the light and the dark set when the theme follows the phone. */
+function themeSet(mode){
+  const r = document.documentElement, old = r.getAttribute('data-theme');
+  if (mode) r.setAttribute('data-theme', mode);
+  const cs = getComputedStyle(r), v = n => cs.getPropertyValue(n).trim();
+  const p = { bg:v('--bg'), fg:v('--fg'), sub:v('--sub'), faint:v('--faint'), accent:v('--accent'), onAccent:v('--onAccent'), track:v('--track') };
+  if (mode) { if (old == null) r.removeAttribute('data-theme'); else r.setAttribute('data-theme', old); }
+  return p;
 }
+/* The widget sits on the Home Screen: hide-numbers (its eye button) and app lock both mask the numbers. Lock sends no weight at all. */
+var wsT = null;
+function widgetSync(){ clearTimeout(wsT); wsT = setTimeout(widgetSyncNow, 60); }
+function widgetSyncNow(){
+  const w = nativePlugin('WidgetBridge'); if (!w) return;
+  const st = S.settings, lw = latestW(), g = S.goal, locked = !!(st.lock && st.pin), tk = todayK(), from = addDays(tk, -27);
+  let last = null; const before = weightKeys().filter(k => k < from); if (before.length) last = S.records[before[before.length - 1]].w;
+  const pts = []; for (let i = 27; i >= 0; i--) { const r = S.records[addDays(tk, -i)]; if (r && r.w != null) last = r.w; if (last != null) pts.push(+toU(last).toFixed(1)); }
+  let remain = null, progress = null;
+  if (g && lw) { const tot = g.startW - g.target; progress = tot === 0 ? 0 : Math.max(0, Math.min(1, (g.startW - lw.w) / tot));
+    remain = toU(Math.max(0, g.startW > g.target ? lw.w - g.target : g.target - lw.w)).toFixed(1); }
+  const auto = !st.mood && (!st.theme || st.theme === 'auto');
+  const light = auto ? themeSet('light') : themeSet(null), dark = auto ? themeSet('dark') : light;
+  const data = { date:lw ? lw.k : null, dateLabel:lw ? md(lw.k) : '', weight:lw && !locked ? toU(lw.w).toFixed(1) : null, unit:U(), lang:L(),
+    remain:locked ? null : remain, progress, points:pts, start:md(from), end:md(tk), light, dark };
+  w.update({ json:JSON.stringify(data), hide:!!st.hideNum }).catch(() => {});
+}
+/* The widget's eye button changes hide-numbers while the app is closed: take it over when the app comes back. */
+function widgetHidePull(){ const w = nativePlugin('WidgetBridge'); if (!w) return;
+  w.getHide().then(d => { if (d && d.pending && !!d.hide !== !!S.settings.hideNum) { S.settings.hideNum = !!d.hide; persist(); render(true); } }).catch(() => {}); }
 function openFromWidget(url){ if (url && url.startsWith('weighly://record') && lockEl.hidden) { closeDialog(); openRecord(todayK(), 'new'); } }
-{ const a = nativePlugin('App'); if (a) { a.addListener('appUrlOpen', d => openFromWidget(d.url)); setTimeout(() => a.getLaunchUrl().then(d => openFromWidget(d && d.url)), 300); } widgetSync(); }
+
+/* Share sheet for backup / Excel files (Save to Files, Mail …). Resolves to whether the user finished sharing. */
+function nativeShare(name, text){ const n = nativePlugin('Native'); return n ? n.share({ name, text }).then(d => !!(d && d.completed)).catch(() => false) : null; }
+
+/* Face ID / Touch ID: opens App Lock; the passcode pad stays as the fallback. */
+function bioName(){ return UI.bio && UI.bio.type === 'touch' ? 'Touch ID' : 'Face ID'; }
+function tryBio(){ const n = nativePlugin('Native'); if (!n || !S.settings.bio || !UI.bio || !UI.bio.available || pinMode !== 'unlock') return;
+  n.bioAuth({ reason:t('bioReason') }).then(d => { if (d && d.ok && pinMode === 'unlock') { lockEl.hidden = true; pinMode = null; UI.unlocked = true; maybeTip(); } }).catch(() => {}); }
+
+/* Weigh-in reminder: local notifications on this phone only (time + weekdays). */
+var REM0 = { on:false, h:8, m:0, days:[0,1,2,3,4,5,6] };
+const rem = () => Object.assign({}, REM0, S.settings.remind || {});
+function remindSync(){ const n = nativePlugin('Native'); if (!n) return Promise.resolve(true); const r = rem();
+  return n.remind({ on:r.on, hour:r.h, minute:r.m, days:r.days, title:'Weighly', body:t('remindBody') }).then(d => !!(d && d.granted)).catch(() => false); }
+function remTime(r){ const h = r.h % 12 || 12, mm = String(r.m).padStart(2, '0');
+  return L() === 'en' ? `${h}:${mm} ${r.h < 12 ? 'AM' : 'PM'}` : `${r.h < 12 ? '오전' : '오후'} ${h}:${mm}`; }
+function remSummary(r){ const d = [...r.days].sort((a, b) => a - b), names = t('wdShort').split(',');
+  const days = d.length === 7 ? t('everyDay') : d.join() === '1,2,3,4,5' ? t('weekdays') : d.join() === '0,6' ? t('weekends') : d.map(i => names[i]).join(L() === 'en' ? ', ' : '·');
+  return `${days} ${remTime(r)}`; }
+function openRemind(){ const r = rem(); UI.remDraft = { h:r.h, m:r.m, days:[...r.days] };
+  const order = S.settings.weekStart === 1 ? [1,2,3,4,5,6,0] : [0,1,2,3,4,5,6], names = t('wdShort').split(',');
+  openSheet(`${sheetHead(t('notifRow'))}<p class="small" style="margin:0">${t('remindHelp')}</p>
+    <div class="frow"><label for="remTime">${t('remindTime')}</label><input id="remTime" class="din" type="time" value="${String(r.h).padStart(2,'0')}:${String(r.m).padStart(2,'0')}"></div>
+    <span class="flabel">${t('remindDays')}</span>
+    <div class="seg eq" id="remDays" style="width:100%">${order.map(i => `<button type="button" data-act="remDay" data-v="${i}" aria-pressed="${r.days.includes(i)}">${names[i]}</button>`).join('')}</div>
+    <p class="err" id="remErr" hidden></p>
+    <button class="primary" data-act="remSave">${t('save')}</button>`); }
+
+{ const a = nativePlugin('App'); if (a) { a.addListener('appUrlOpen', d => openFromWidget(d && d.url)); setTimeout(() => a.getLaunchUrl().then(d => openFromWidget(d && d.url)).catch(() => {}), 300); } }
+if (NATIVE) {
+  const n = nativePlugin('Native');
+  /* restore the app's own copy if localStorage came back empty */
+  if (!hadLocal) n.load().then(d => { let j = null; try { j = localStorage.getItem(LS); } catch(e) {}
+    if (d && d.json) { try { localStorage.setItem(LS, d.json); } catch(e) {} location.reload(); } else { nativeReady = true; if (j) nativeSave(); } }).catch(() => { nativeReady = true; });
+  else nativeSave();
+  n.bioInfo().then(d => { UI.bio = d || null; if (UI.tab === 'set') render(true); if (lockEl && !lockEl.hidden) tryBio(); }).catch(() => {});
+  widgetHidePull();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { widgetHidePull(); widgetSync(); } });
+}
+widgetSync();
 
 /* ---------- boot ---------- */
 msInit();

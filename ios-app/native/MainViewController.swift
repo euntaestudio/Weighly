@@ -2,23 +2,154 @@
 import UIKit
 import Capacitor
 import WidgetKit
+import LocalAuthentication
+import MessageUI
+import UserNotifications
+
+let appGroup = "group.com.euntaestudio.weighly"
 
 class MainViewController: CAPBridgeViewController {
-    override func capacitorDidLoad() { bridge?.registerPluginInstance(WidgetBridgePlugin()) }
+    override func capacitorDidLoad() {
+        bridge?.registerPluginInstance(WidgetBridgePlugin())
+        bridge?.registerPluginInstance(NativePlugin())
+    }
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // Same colours as the launch screen (stone #F1F2F4 / graphite #0F1012), so there is no white flash before the page paints.
+        let bg = UIColor { $0.userInterfaceStyle == .dark
+            ? UIColor(red: 15/255, green: 16/255, blue: 18/255, alpha: 1)
+            : UIColor(red: 241/255, green: 242/255, blue: 244/255, alpha: 1) }
+        view.backgroundColor = bg
+        webView?.isOpaque = false
+        webView?.backgroundColor = bg
+        webView?.scrollView.backgroundColor = bg
+    }
 }
 
-/// Hands the numbers the widget shows to the shared App Group.
+/// Hands the numbers the widget shows to the shared App Group, and passes the widget's eye button back to the app.
 @objc(WidgetBridgePlugin)
 class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
     let identifier = "WidgetBridgePlugin"
     let jsName = "WidgetBridge"
-    let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "update", returnType: CAPPluginReturnPromise)]
+    let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "update", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getHide", returnType: CAPPluginReturnPromise),
+    ]
 
     @objc func update(_ call: CAPPluginCall) {
-        guard let json = call.getString("json"),
-              let store = UserDefaults(suiteName: "group.com.euntaestudio.weighly") else { return call.reject("no data") }
+        guard let json = call.getString("json"), let store = UserDefaults(suiteName: appGroup) else { return call.reject("no data") }
         store.set(json, forKey: "widget")
+        // The widget's eye button wins until the app has read it (getHide).
+        if !store.bool(forKey: "hidePending") { store.set(call.getBool("hide") ?? false, forKey: "hideNum") }
         WidgetCenter.shared.reloadAllTimelines()
         call.resolve()
+    }
+
+    @objc func getHide(_ call: CAPPluginCall) {
+        guard let store = UserDefaults(suiteName: appGroup) else { return call.resolve(["pending": false]) }
+        let pending = store.bool(forKey: "hidePending")
+        store.set(false, forKey: "hidePending")
+        call.resolve(["pending": pending, "hide": store.bool(forKey: "hideNum")])
+    }
+}
+
+/// App-only features: a copy of the records in the app's own storage, share sheet, Face ID, reminders and the mail composer.
+@objc(NativePlugin)
+class NativePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewControllerDelegate {
+    let identifier = "NativePlugin"
+    let jsName = "Native"
+    let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "save", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "load", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "share", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "bioInfo", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "bioAuth", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "remind", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "mail", returnType: CAPPluginReturnPromise),
+    ]
+    let storeKey = "weightlog.v1"   // same key as localStorage
+    var mailCall: CAPPluginCall?
+
+    // MARK: records copy (iOS can clear a web view's localStorage when space runs low; UserDefaults stays)
+    @objc func save(_ call: CAPPluginCall) {
+        guard let json = call.getString("json") else { return call.reject("no data") }
+        UserDefaults.standard.set(json, forKey: storeKey)
+        call.resolve()
+    }
+    @objc func load(_ call: CAPPluginCall) {
+        if let s = UserDefaults.standard.string(forKey: storeKey) { call.resolve(["json": s]) } else { call.resolve([:]) }
+    }
+
+    // MARK: share sheet (backup .json, Excel .csv)
+    @objc func share(_ call: CAPPluginCall) {
+        guard let name = call.getString("name"), let text = call.getString("text") else { return call.reject("no data") }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        do { try text.write(to: url, atomically: true, encoding: .utf8) } catch { return call.reject("write failed") }
+        DispatchQueue.main.async {
+            guard let vc = self.bridge?.viewController else { return call.reject("no view") }
+            let sheet = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+            sheet.popoverPresentationController?.sourceView = vc.view
+            sheet.popoverPresentationController?.sourceRect = CGRect(x: vc.view.bounds.midX, y: vc.view.bounds.maxY, width: 0, height: 0)
+            sheet.completionWithItemsHandler = { _, done, _, _ in call.resolve(["completed": done]) }
+            vc.present(sheet, animated: true)
+        }
+    }
+
+    // MARK: Face ID / Touch ID
+    @objc func bioInfo(_ call: CAPPluginCall) {
+        let ctx = LAContext()
+        var err: NSError?
+        let ok = ctx.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &err)
+        let type = ctx.biometryType == .faceID ? "face" : ctx.biometryType == .touchID ? "touch" : "none"
+        call.resolve(["available": ok, "type": type])
+    }
+    @objc func bioAuth(_ call: CAPPluginCall) {
+        let ctx = LAContext()
+        ctx.localizedFallbackTitle = ""   // the app's own passcode pad is the fallback
+        ctx.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: call.getString("reason") ?? "Weighly") { ok, _ in
+            call.resolve(["ok": ok])
+        }
+    }
+
+    // MARK: weigh-in reminder (local notifications on this phone, repeats weekly on the chosen days)
+    @objc func remind(_ call: CAPPluginCall) {
+        let center = UNUserNotificationCenter.current()
+        let ids = (1...7).map { "weighly.remind.\($0)" }
+        center.removePendingNotificationRequests(withIdentifiers: ids)
+        guard call.getBool("on") ?? false else { return call.resolve(["granted": true]) }
+        let hour = call.getInt("hour") ?? 8, minute = call.getInt("minute") ?? 0
+        let days = (call.getArray("days", Int.self) ?? []).filter { (0...6).contains($0) }
+        center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+            guard granted else { return call.resolve(["granted": false]) }
+            for d in days {
+                let c = UNMutableNotificationContent()
+                c.title = call.getString("title") ?? "Weighly"
+                c.body = call.getString("body") ?? ""
+                c.sound = .default
+                var dc = DateComponents(); dc.weekday = d + 1; dc.hour = hour; dc.minute = minute   // iOS: 1 = Sunday
+                center.add(UNNotificationRequest(identifier: "weighly.remind.\(d + 1)", content: c,
+                                                 trigger: UNCalendarNotificationTrigger(dateMatching: dc, repeats: true)))
+            }
+            call.resolve(["granted": true])
+        }
+    }
+
+    // MARK: mail composer inside the app (falls back to mailto: when Mail has no account)
+    @objc func mail(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard MFMailComposeViewController.canSendMail(), let vc = self.bridge?.viewController else { return call.resolve(["ok": false]) }
+            let m = MFMailComposeViewController()
+            m.mailComposeDelegate = self
+            m.setToRecipients([call.getString("to") ?? "euntaestudio@gmail.com"])
+            m.setSubject(call.getString("subject") ?? "")
+            m.setMessageBody(call.getString("body") ?? "", isHTML: false)
+            self.mailCall = call
+            vc.present(m, animated: true)
+        }
+    }
+    func mailComposeController(_ controller: MFMailComposeViewController, didFinishWith result: MFMailComposeResult, error: Error?) {
+        controller.dismiss(animated: true)
+        mailCall?.resolve(["ok": true, "sent": result == .sent])
+        mailCall = nil
     }
 }

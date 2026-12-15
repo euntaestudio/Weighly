@@ -21,7 +21,13 @@ info = Xcodeproj::Plist.read_from_path(plist)
 info['CFBundleURLTypes'] = [{ 'CFBundleURLSchemes' => ['weighly'] }]
 info['UISupportedInterfaceOrientations'] = ['UIInterfaceOrientationPortrait']
 info['ITSAppUsesNonExemptEncryption'] = false # no encryption beyond HTTPS: skips the export question in TestFlight
+info['NSFaceIDUsageDescription'] = 'Weighly uses Face ID to open the app when App Lock is on.'
 Xcodeproj::Plist.write_to_path(info, plist)
+
+# Launch screen: background colour only, stone on a light phone and graphite on a dark one (Weighly_status.md 4. 시작 화면)
+FileUtils.cp('native/LaunchScreen.storyboard', 'ios/App/App/Base.lproj/LaunchScreen.storyboard')
+FileUtils.mkdir_p('ios/App/App/Assets.xcassets/LaunchBg.colorset')
+FileUtils.cp('native/LaunchBg.json', 'ios/App/App/Assets.xcassets/LaunchBg.colorset/Contents.json')
 
 # App icon (sage, 1024×1024, no transparency) replaces Capacitor's placeholder
 icons = Dir['ios/App/App/Assets.xcassets/AppIcon.appiconset/*.png']
@@ -39,7 +45,8 @@ app.build_configurations.each do |c|
   c.build_settings['TARGETED_DEVICE_FAMILY'] = '1' # iPhone only
 end
 
-widget = project.new_target(:app_extension, 'Widget', :ios, '15.0')
+# iOS 17+: the eye button needs App Intents in widgets, and full-bleed layout needs contentMarginsDisabled
+widget = project.new_target(:app_extension, 'Widget', :ios, '17.0')
 group = project.main_group.new_group('Widget', 'Widget')
 widget.add_file_references([group.new_file('WeighlyWidget.swift')])
 widget.add_resources([group.new_file('PrivacyInfo.xcprivacy')])
