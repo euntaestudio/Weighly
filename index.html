@@ -547,6 +547,17 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
 .pad button{height:72px;border-radius:36px;border:0;background:var(--card);font-size:25px;font-weight:500}
 .pad button.blank{visibility:hidden}
+.pad button,.daypick button,.whl button{touch-action:manipulation}
+/* weigh-in reminder: weekday circles (chosen = filled) and a time wheel inside the sheet, no iOS popover */
+.daypick{display:flex;justify-content:space-between}
+.daypick button{width:40px;height:40px;border-radius:20px;border:0;padding:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--sub);font-size:15px}
+.daypick button[aria-pressed="true"]{background:var(--accent);box-shadow:none;color:var(--onAccent);font-weight:600}
+.whl{position:relative;display:flex;justify-content:center;gap:10px;height:135px;isolation:isolate}
+.whl .whband{position:absolute;left:0;right:0;top:45px;height:45px;border-radius:10px;background:var(--track);z-index:-1}
+.whcol{width:70px;height:135px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent)}
+.whcol::-webkit-scrollbar{display:none}
+.whcol::before,.whcol::after{content:'';display:block;height:45px}
+.whcol button{display:block;width:100%;height:45px;border:0;padding:0;background:none;scroll-snap-align:center;font-size:20px;color:var(--fg)}
 .pad button.padtxt{background:none;font-size:18px;font-weight:600;color:var(--accent)}
 .shake{animation:shake .35s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -573,7 +584,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.73';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.74';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도가 이어지면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -915,7 +926,7 @@ let shDrag = null, shNoClick = false;
 document.addEventListener('pointerdown', e => {
   const sh = e.target.closest && e.target.closest('.sheet'); if (!sh) return;
   const grip = e.target.closest('.sheet > .zw > .handle, .sheet > .zw > .shead');
-  if (!grip && (!sh.classList.contains('nopan') || e.target.closest('input, textarea, select, svg.chart'))) return;
+  if (!grip && (!sh.classList.contains('nopan') || e.target.closest('input, textarea, select, svg.chart, .whl'))) return;
   if (grip && e.target.closest('button')) return;
   shDrag = { sh, y:e.clientY, t:Date.now(), dy:0, on:false };
 });
@@ -2039,10 +2050,11 @@ document.addEventListener('click', e => {
       n.bioAuth({ reason:t('bioReason') }).then(d => { if (d && d.ok) { S.settings.bio = true; persist(); render(true); } }).catch(() => {}); break; }
     case 'toggleRemind': if (rem().on) { S.settings.remind = Object.assign(rem(), { on:false }); persist(); remindSync(); render(true); } else openRemind(); break;
     case 'editRemind': openRemind(); break;
+    case 'whPick': { const c = el.closest('.whcol'); c.scrollTo({ top:+el.dataset.i * 45, behavior:'smooth' }); break; }
     case 'remDay': { const d = UI.remDraft, i = +v, k = d.days.indexOf(i); if (k >= 0) d.days.splice(k, 1); else d.days.push(i); el.setAttribute('aria-pressed', k < 0); break; }
-    case 'remSave': { const d = UI.remDraft, tv = (document.getElementById('remTime').value || '08:00').split(':'), err = document.getElementById('remErr');
+    case 'remSave': { document.querySelectorAll('#remWheel .whcol').forEach(whRead); const d = UI.remDraft, err = document.getElementById('remErr');
       if (!d.days.length) { err.textContent = t('remindNoDay'); err.hidden = false; break; }
-      const prev = S.settings.remind; S.settings.remind = { on:true, h:+tv[0] || 0, m:+tv[1] || 0, days:[...d.days].sort((a, b) => a - b) };
+      const prev = S.settings.remind; S.settings.remind = { on:true, h:d.h, m:d.m, days:[...d.days].sort((a, b) => a - b) };
       remindSync().then(ok => { if (!ok) { S.settings.remind = Object.assign({}, prev || REM0, { on:false }); persist(); render(true); dialog(t('remindDenied'), t('remindDeniedB'), [{label:t('ok')}]); } });
       persist(); closeSheet(); render(true); break; }
     case 'mailNative': { const n = nativePlugin('Native'); const go = () => { location.href = mailURL(); };
@@ -2131,14 +2143,26 @@ function remTime(r){ const h = r.h % 12 || 12, mm = String(r.m).padStart(2, '0')
 function remSummary(r){ const d = [...r.days].sort((a, b) => a - b), names = t('wdShort').split(',');
   const days = d.length === 7 ? t('everyDay') : d.join() === '1,2,3,4,5' ? t('weekdays') : d.join() === '0,6' ? t('weekends') : d.map(i => names[i]).join(L() === 'en' ? ', ' : '·');
   return `${days} ${remTime(r)}`; }
-function openRemind(){ const r = rem(); UI.remDraft = { h:r.h, m:r.m, days:[...r.days] };
-  const order = S.settings.weekStart === 1 ? [1,2,3,4,5,6,0] : [0,1,2,3,4,5,6], names = t('wdShort').split(',');
+function openRemind(){ const r = rem(); UI.remDraft = { h:r.h, m:Math.round(r.m / 5) * 5 % 60, days:[...r.days] };
+  const order = S.settings.weekStart === 1 ? [1,2,3,4,5,6,0] : [0,1,2,3,4,5,6], names = t('wdShort').split(','), en = L() === 'en';
+  const col = (k, items) => `<div class="whcol" data-k="${k}">${items.map((x, i) => `<button type="button" data-act="whPick" data-i="${i}" class="num">${x}</button>`).join('')}</div>`;
+  const ap = col('ap', en ? ['AM','PM'] : ['오전','오후']), hh = col('h', [1,2,3,4,5,6,7,8,9,10,11,12]), mm = col('m', Array.from({length:12}, (_, i) => String(i * 5).padStart(2, '0')));
   openSheet(`${sheetHead(t('notifRow'))}<p class="small" style="margin:0">${t('remindHelp')}</p>
-    <div class="frow"><label for="remTime">${t('remindTime')}</label><input id="remTime" class="din" type="time" value="${String(r.h).padStart(2,'0')}:${String(r.m).padStart(2,'0')}"></div>
+    <span class="flabel">${t('remindTime')}</span>
+    <div class="whl" id="remWheel"><i class="whband"></i>${en ? hh + mm + ap : ap + hh + mm}</div>
     <span class="flabel">${t('remindDays')}</span>
-    <div class="seg eq" id="remDays" style="width:100%">${order.map(i => `<button type="button" data-act="remDay" data-v="${i}" aria-pressed="${r.days.includes(i)}">${names[i]}</button>`).join('')}</div>
+    <div class="daypick" id="remDays">${order.map(i => `<button type="button" data-act="remDay" data-v="${i}" aria-pressed="${r.days.includes(i)}">${names[i]}</button>`).join('')}</div>
     <p class="err" id="remErr" hidden></p>
-    <button class="primary" data-act="remSave">${t('save')}</button>`); }
+    <button class="primary" data-act="remSave">${t('save')}</button>`, sh => {
+      const d = UI.remDraft, idx = { ap:d.h < 12 ? 0 : 1, h:(d.h % 12 || 12) - 1, m:d.m / 5 };
+      sh.querySelectorAll('.whcol').forEach(c => { c.scrollTop = idx[c.dataset.k] * 45; let tm = null;
+        c.addEventListener('scroll', () => { clearTimeout(tm); tm = setTimeout(() => whRead(c), 120); }); });
+    }); }
+/* wheel value: the row in the middle band */
+function whRead(c){ const d = UI.remDraft, i = Math.max(0, Math.round(c.scrollTop / 45)), k = c.dataset.k;
+  let ap = d.h >= 12 ? 1 : 0, h12 = d.h % 12 || 12, m = d.m;
+  if (k === 'ap') ap = Math.min(i, 1); else if (k === 'h') h12 = Math.min(i, 11) + 1; else m = Math.min(i, 11) * 5;
+  d.h = (h12 % 12) + ap * 12; d.m = m; }
 
 { const a = nativePlugin('App'); if (a) { a.addListener('appUrlOpen', d => openFromWidget(d && d.url)); setTimeout(() => a.getLaunchUrl().then(d => openFromWidget(d && d.url)).catch(() => {}), 300); } }
 if (NATIVE) {
@@ -2206,7 +2230,7 @@ document.addEventListener('touchend', e => { if (!swp) return; const s = swp; sw
 /* Keep the app at a fixed scale: block pinch and double-tap zoom. */
 ['gesturestart','gesturechange','gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive:false }));
 document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive:false });
-let lastTouchEnd = 0; document.addEventListener('touchend', e => { const n = Date.now(); if (n - lastTouchEnd < 320 && !e.target.closest('input,textarea,.nclr')) e.preventDefault(); lastTouchEnd = n; }, { passive:false });
+let lastTouchEnd = 0; document.addEventListener('touchend', e => { const n = Date.now(); if (n - lastTouchEnd < 320 && !e.target.closest('input,textarea,.nclr,.pad,.daypick,.whl')) e.preventDefault(); lastTouchEnd = n; }, { passive:false });
 document.addEventListener('dblclick', e => e.preventDefault(), { passive:false });
 render();
 /* letter-spacing 0.2em only for action buttons labelled with exactly two Hangul letters (저장, 삭제, 다음 …) */

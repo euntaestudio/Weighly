@@ -15,6 +15,15 @@ sb = 'ios/App/App/Base.lproj/Main.storyboard'
 s = File.read(sb)
 abort 'storyboard changed' unless s.sub!('customClass="CAPBridgeViewController" customModule="Capacitor"', 'customClass="MainViewController" customModule="App" customModuleProvider="target"')
 File.write(sb, s)
+# Capacitor 8 builds the window in SceneDelegate and ignores the storyboard's class, so the app's own
+# view controller (which registers the Native and WidgetBridge plugins) must be set there too.
+# Without this every plugin call failed with "Error loading plugin" (found 2026.12.15 in the simulator log).
+sd = 'ios/App/App/SceneDelegate.swift'
+if File.exist?(sd)
+  d = File.read(sd)
+  abort 'SceneDelegate changed' unless d.sub!('CAPBridgeViewController()', 'MainViewController()')
+  File.write(sd, d)
+end
 
 plist = 'ios/App/App/Info.plist'
 info = Xcodeproj::Plist.read_from_path(plist)
