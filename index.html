@@ -60,10 +60,10 @@
 }
 /* mood (Plus): dark C = forest, dark D = mocha */
 :root:not([data-theme="light"])[data-dark="c"]{
-  --bg:#161D1A; --card:#212C27; --fg:#F3EFE3; --sub:#A8B5AD; --faint:#7A8B80;
-  --line:#27352E; --line2:#1E2723; --track:#27352E;
-  --accent:#D6B98E; --accentSoft:#212C27; --accentInk:#F3EFE3; --onAccent:#161D1A;
-  --weekend:#E08F8F; --danger:#EF7A70; --dangerFg:#0B0B0B; --btn:#F3EFE3; --btnFg:#161D1A;
+  --bg:#1A231F; --card:#25322C; --fg:#F3EFE3; --sub:#A8B5AD; --faint:#7C8D82;
+  --line:#2B3B33; --line2:#222D28; --track:#2B3B33;
+  --accent:#D6B98E; --accentSoft:#25322C; --accentInk:#F3EFE3; --onAccent:#1A231F;
+  --weekend:#E08F8F; --danger:#EF7A70; --dangerFg:#0B0B0B; --btn:#F3EFE3; --btnFg:#1A231F;
   --scrim:rgba(0,0,0,.65); --disabled:#3A4640; --splash:var(--bg); --splashFg:var(--fg);
 }
 :root:not([data-theme="light"])[data-dark="d"]{
@@ -88,10 +88,10 @@
   --scrim:rgba(0,0,0,.65); --disabled:#48443F; --splash:var(--bg); --splashFg:var(--accent);
 }
 :root[data-theme="dark"][data-dark="c"]{
-  --bg:#161D1A; --card:#212C27; --fg:#F3EFE3; --sub:#A8B5AD; --faint:#7A8B80;
-  --line:#27352E; --line2:#1E2723; --track:#27352E;
-  --accent:#D6B98E; --accentSoft:#212C27; --accentInk:#F3EFE3; --onAccent:#161D1A;
-  --weekend:#E08F8F; --danger:#EF7A70; --dangerFg:#0B0B0B; --btn:#F3EFE3; --btnFg:#161D1A;
+  --bg:#1A231F; --card:#25322C; --fg:#F3EFE3; --sub:#A8B5AD; --faint:#7C8D82;
+  --line:#2B3B33; --line2:#222D28; --track:#2B3B33;
+  --accent:#D6B98E; --accentSoft:#25322C; --accentInk:#F3EFE3; --onAccent:#1A231F;
+  --weekend:#E08F8F; --danger:#EF7A70; --dangerFg:#0B0B0B; --btn:#F3EFE3; --btnFg:#1A231F;
   --scrim:rgba(0,0,0,.65); --disabled:#3A4640; --splash:var(--bg); --splashFg:var(--fg);
 }
 :root[data-theme="dark"][data-dark="d"]{
@@ -573,7 +573,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.69';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.70';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
