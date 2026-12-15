@@ -66,6 +66,7 @@ class NativePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewControllerDele
         CAPPluginMethod(name: "bioAuth", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "remind", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "mail", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "info", returnType: CAPPluginReturnPromise),
     ]
     let storeKey = "weightlog.v1"   // same key as localStorage
     var mailCall: CAPPluginCall?
@@ -136,6 +137,13 @@ class NativePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewControllerDele
             }
             call.resolve(["granted": true])
         }
+    }
+
+    // MARK: phone model and iOS version, for the contact mail
+    @objc func info(_ call: CAPPluginCall) {
+        var sys = utsname(); uname(&sys)
+        let id = withUnsafeBytes(of: &sys.machine) { raw in String(decoding: raw.prefix { $0 != 0 }, as: UTF8.self) }
+        call.resolve(["model": id, "os": UIDevice.current.systemVersion])
     }
 
     // MARK: mail composer inside the app (falls back to mailto: when Mail has no account)

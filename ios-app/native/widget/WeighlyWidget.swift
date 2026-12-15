@@ -176,15 +176,14 @@ struct WeightLine: View {
 struct SmallView: View {
     let e: Entry; let c: Colors
     var body: some View {
-        let t = Texts(e), locked = e.data?.date != nil && e.data?.weight == nil
+        let t = Texts(e)
         GeometryReader { g in
             let w = g.size.width
             ZStack {
                 StarShape().fill(c.accent).frame(width: 20, height: 20).position(x: 27, y: 27)
-                Group {
-                    if locked { EyeIcon(closed: true, color: c.sub) }
-                    else { Button(intent: ToggleHideIntent()) { EyeIcon(closed: e.hide, color: c.sub) }.buttonStyle(.plain) }
-                }.frame(width: 22, height: 22).position(x: w - 27, y: 27)
+                // works with App Lock on too (2026.12.15 Tae): the eye alone decides whether the numbers show
+                Button(intent: ToggleHideIntent()) { EyeIcon(closed: e.hide, color: c.sub).frame(width: 22, height: 22) }
+                    .buttonStyle(.plain).frame(width: 44, height: 44).contentShape(Rectangle()).position(x: w - 27, y: 27)
                 Text(t.label).font(.system(size: 13)).foregroundColor(c.sub).lineLimit(1).position(x: w / 2, y: 54.5)
                 WeightLine(t: t, c: c).position(x: w / 2, y: 93.75)
                 HStack(spacing: 8) {
