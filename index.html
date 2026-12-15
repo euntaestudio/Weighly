@@ -573,10 +573,10 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.70';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.71';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
-  fcAt:d=>`지금 속도면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 예상이에요.<br>실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
+  fcAt:d=>`지금 속도가 이어지면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
   msNext:(v, r)=>`다음 중간 목표: ${v} (${r} 남음)`, splashTag:'하루 한 번, 몸무게만', msTitle:'중간 목표 달성!', msBody:(v, l)=>`${v}까지 왔어요.<br>목표까지 ${l} 남았어요.`, msBodyHide:'잘하고 있어요.',
   tabHome:'홈', tabCal:'캘린더', tabList:'목록', tabChart:'그래프', tabSet:'설정',
   today:'오늘', latest:'최근 기록', relToday:'오늘', relYest:'어제',
@@ -650,7 +650,7 @@ ko:{
   contactBody:'문의, 오류 제보, 기능 제안을 보내주세요.', contactAddr:'euntaestudio@gmail.com'
 },
 en:{
-  fcAt:d=>`At this pace, you could reach your goal around ${d}.`, fcNote:n=>`Based on ${n} entries from the last 4 weeks.<br>Actual results may differ.`, msPct:(p,kg,up)=>`You’ve reached ${p}% of your ${kg} ${up ? 'gain' : 'loss'} goal.`, fcNone:'Your current trend isn’t enough to estimate a date.',
+  fcAt:d=>`If this pace continues, you could reach your goal around ${d}.`, fcNote:n=>`An estimate only, based on ${n} entries from the last 4 weeks.<br>Weight doesn’t drop evenly, so actual results may differ.`, msPct:(p,kg,up)=>`You’ve reached ${p}% of your ${kg} ${up ? 'gain' : 'loss'} goal.`, fcNone:'Your current trend isn’t enough to estimate a date.',
   msNext:(v, r)=>`Next milestone: ${v} (${r} to go)`, splashTag:'Once a day, just your weight', msTitle:'Milestone reached!', msBody:(v, l)=>`You’re down to ${v}.<br>${l} to go.`, msBodyHide:'Nice work!',
   tabHome:'Home', tabCal:'Calendar', tabList:'List', tabChart:'Charts', tabSet:'Settings',
   today:'Today', latest:'Latest', relToday:'today', relYest:'yesterday',
