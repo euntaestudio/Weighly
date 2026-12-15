@@ -573,7 +573,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.72';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.73';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도가 이어지면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -780,7 +780,7 @@ function normalize(d){
   }
   return s;
 }
-function persist(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e) {} widgetSync(); nativeSave(); }
+function persist(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e) {} widgetSync(); nativeSave(); remindRefresh(); }
 
 /* iOS app: iOS may clear a web view's localStorage when the phone runs low on space, so the app keeps a second copy
    in its own storage (UserDefaults, same key). Until we know whether that copy must be restored, nothing overwrites it. */
@@ -2075,7 +2075,7 @@ function nativePlugin(n){ const c = window.Capacitor;
     update:o => c.nativePromise(n, 'update', o), getHide:() => c.nativePromise(n, 'getHide', {}), getLaunchUrl:() => c.nativePromise(n, 'getLaunchUrl', {}),
     save:o => c.nativePromise(n, 'save', o), load:() => c.nativePromise(n, 'load', {}), share:o => c.nativePromise(n, 'share', o),
     bioInfo:() => c.nativePromise(n, 'bioInfo', {}), bioAuth:o => c.nativePromise(n, 'bioAuth', o), remind:o => c.nativePromise(n, 'remind', o), mail:o => c.nativePromise(n, 'mail', o) }; }
-const NATIVE = !!nativePlugin('Native');
+var NATIVE = !!nativePlugin('Native');
 /* Theme colours for the widget: both the light and the dark set when the theme follows the phone. */
 function themeSet(mode){
   const r = document.documentElement, old = r.getAttribute('data-theme');
@@ -2119,7 +2119,13 @@ function tryBio(){ const n = nativePlugin('Native'); if (!n || !S.settings.bio |
 var REM0 = { on:false, h:8, m:0, days:[0,1,2,3,4,5,6] };
 const rem = () => Object.assign({}, REM0, S.settings.remind || {});
 function remindSync(){ const n = nativePlugin('Native'); if (!n) return Promise.resolve(true); const r = rem();
-  return n.remind({ on:r.on, hour:r.h, minute:r.m, days:r.days, title:'Weighly', body:t('remindBody') }).then(d => !!(d && d.granted)).catch(() => false); }
+  /* one notification per date for the next 60 days on the chosen weekdays, leaving out today once today is logged,
+     so a day that already has an entry gets no reminder. Sent again on every save and every time the app opens. */
+  const tk = todayK(), tr = S.records[tk], dates = [];
+  for (let i = 0; i < 60; i++) { const k = addDays(tk, i); if (!r.days.includes(new Date(k + 'T12:00:00').getDay())) continue; if (i === 0 && tr && (tr.w != null || tr.memo)) continue; dates.push(k); }
+  return n.remind({ on:r.on, hour:r.h, minute:r.m, dates, title:'Weighly', body:t('remindBody') }).then(d => !!(d && d.granted)).catch(() => false); }
+var rsT = null;
+function remindRefresh(){ if (!NATIVE || !rem().on) return; clearTimeout(rsT); rsT = setTimeout(remindSync, 400); }
 function remTime(r){ const h = r.h % 12 || 12, mm = String(r.m).padStart(2, '0');
   return L() === 'en' ? `${h}:${mm} ${r.h < 12 ? 'AM' : 'PM'}` : `${r.h < 12 ? '오전' : '오후'} ${h}:${mm}`; }
 function remSummary(r){ const d = [...r.days].sort((a, b) => a - b), names = t('wdShort').split(',');
@@ -2143,7 +2149,8 @@ if (NATIVE) {
   else nativeSave();
   n.bioInfo().then(d => { UI.bio = d || null; if (UI.tab === 'set') render(true); if (lockEl && !lockEl.hidden) tryBio(); }).catch(() => {});
   widgetHidePull();
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { widgetHidePull(); widgetSync(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { widgetHidePull(); widgetSync(); remindRefresh(); } });
+  remindRefresh();
 }
 widgetSync();
 

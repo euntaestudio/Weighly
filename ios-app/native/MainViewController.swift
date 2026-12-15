@@ -111,24 +111,28 @@ class NativePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewControllerDele
         }
     }
 
-    // MARK: weigh-in reminder (local notifications on this phone, repeats weekly on the chosen days)
+    // MARK: weigh-in reminder (local notifications on this phone)
+    // One-off notifications for the dates the app sends (next ~60 days on the chosen weekdays).
+    // The app leaves out today once today is logged, and sends a fresh list every time it saves or opens,
+    // so no reminder arrives on a day that already has an entry. iOS keeps at most 64 pending.
     @objc func remind(_ call: CAPPluginCall) {
         let center = UNUserNotificationCenter.current()
-        let ids = (1...7).map { "weighly.remind.\($0)" }
-        center.removePendingNotificationRequests(withIdentifiers: ids)
+        center.removeAllPendingNotificationRequests()
         guard call.getBool("on") ?? false else { return call.resolve(["granted": true]) }
         let hour = call.getInt("hour") ?? 8, minute = call.getInt("minute") ?? 0
-        let days = (call.getArray("days", Int.self) ?? []).filter { (0...6).contains($0) }
+        let dates = Array((call.getArray("dates", String.self) ?? []).prefix(60))
         center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
             guard granted else { return call.resolve(["granted": false]) }
-            for d in days {
+            for d in dates {
+                let p = d.split(separator: "-").compactMap { Int($0) }
+                guard p.count == 3 else { continue }
                 let c = UNMutableNotificationContent()
                 c.title = call.getString("title") ?? "Weighly"
                 c.body = call.getString("body") ?? ""
                 c.sound = .default
-                var dc = DateComponents(); dc.weekday = d + 1; dc.hour = hour; dc.minute = minute   // iOS: 1 = Sunday
-                center.add(UNNotificationRequest(identifier: "weighly.remind.\(d + 1)", content: c,
-                                                 trigger: UNCalendarNotificationTrigger(dateMatching: dc, repeats: true)))
+                var dc = DateComponents(); dc.year = p[0]; dc.month = p[1]; dc.day = p[2]; dc.hour = hour; dc.minute = minute
+                center.add(UNNotificationRequest(identifier: "weighly.remind.\(d)", content: c,
+                                                 trigger: UNCalendarNotificationTrigger(dateMatching: dc, repeats: false)))
             }
             call.resolve(["granted": true])
         }
