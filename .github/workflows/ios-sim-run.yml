@@ -32,7 +32,7 @@ jobs:
           xcrun simctl bootstatus "$DEV" -b > /dev/null
           APP=$(find build/Build/Products -name "App.app" -maxdepth 3 | head -1)
           xcrun simctl install "$DEV" "$APP"
-          xcrun simctl launch --stdout="$PWD/launch.log" --stderr="$PWD/launch.log" "$DEV" com.euntaestudio.weighly
+          SIMCTL_CHILD_NSUnbufferedIO=YES xcrun simctl launch --stdout="$PWD/launch.log" --stderr="$PWD/launch.log" "$DEV" com.euntaestudio.weighly
           sleep 30
           xcrun simctl io "$DEV" screenshot shot.png || true
           wc -l launch.log
