@@ -311,7 +311,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 :root[data-mood] .tutic{background:var(--line)}
 /* mood: a group followed by its footnote draws its divider under the footnote instead */
 :root[data-mood] .group:has(+ .gnote){box-shadow:none}
-:root[data-mood] .gnote{padding-bottom:20px;box-shadow:0 1px 0 var(--line)}  /* mood: card and soft accent are the same colour, so the circle needs the line colour to show */
+:root[data-mood] .gnote{padding-bottom:0;box-shadow:0 1px 0 var(--line)}  /* mood: card and soft accent are the same colour, so the circle needs the line colour to show */
 .tutic.logo{background:none;border-radius:14px}
 .tutic.logo img{display:block;width:56px;height:56px}
 .tutbox > *{flex-shrink:0}
@@ -587,7 +587,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.75';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.76';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도가 이어지면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -643,7 +643,7 @@ ko:{
   display:'화면', secEntries:'기록', secRegion:'언어 및 지역', language:'언어', unit:'단위', weekStart:'한 주 시작', dateFmt:'날짜 형식', df_ymd:'연.월.일', df_mdy:'월/일/연', df_dmy:'일/월/연', sun:'일요일', mon:'월요일',
   data:'데이터', exportB:'백업 파일 만들기', bkNagT:'백업할 때가 됐어요.', bkNagB:'마지막 백업 후 30일이 지났어요.\n백업 파일은 ‘다운로드’ 폴더에 두고, 새로 백업하면 예전 파일은 지워 주세요.', bkLater:'30일 뒤 다시 알림', bkNow:'지금 백업', bkNagNote:'설정 > 알림에서 백업 알림을 끄고 켤 수 있어요.', bkYearT:'1년 동안 백업하지 않았어요.', bkYearB:'마지막 백업 후 1년이 지났어요.\n기록을 잃지 않도록 백업 파일을 만들어 두세요.', bkRow:'백업 알림', bkRowSub:'마지막 백업 후 30일이 지나면 알려줘요.', importB:'백업 불러오기', clearAll:'모든 기록 지우기',
   clearAllQ:'모든 기록과 목표, 보관함을 지울까요?\n되돌릴 수 없어요.', clearSampleQ:'예시 데이터를 지우고 새로 시작할까요?', erase:'지우기',
-  backupNote:'기록은 이 폰에만 있어요. 폰을 바꾸기 전에 꼭 백업해 두세요.',
+  backupNote:'기록은 이 기기에만 있어요. 기기를 바꾸기 전에 꼭 백업해 두세요.',
   pinNew:'새 비밀번호 4자리', pinAgain:'한 번 더 입력해 주세요.', pinMismatch:'비밀번호가 달라요.\n처음부터 다시 입력해 주세요.',
   pinEnter:'비밀번호를 입력해 주세요.', pinWrong:'비밀번호가 맞지 않아요.',
   pinWarn:'비밀번호를 잊으면 앱을 열 수 없어요.\n백업 파일을 미리 만들어 두세요.', lockOffQ:'앱 잠금을 끌까요?', turnOff:'끄기', lockOn:'앱 잠금을 켰어요.',
@@ -720,7 +720,7 @@ en:{
   display:'Display', secEntries:'Logging', secRegion:'Language & Region', language:'Language', unit:'Units', weekStart:'Week starts\u00a0on', dateFmt:'Date format', df_ymd:'Y.M.D', df_mdy:'M/D/Y', df_dmy:'D/M/Y', sun:'Sunday', mon:'Monday',
   data:'Data', exportB:'Create backup file', bkNagT:'Time to back up.', bkNagB:'It’s been 30 days since your last backup.\nSave the new file to Downloads and delete the old one.', bkLater:'Remind Me in 30 Days', bkNow:'Back Up Now', bkNagNote:'You can turn backup reminders on or off in Settings > Reminders.', bkYearT:'You haven’t backed up in a year.', bkYearB:'It’s been a year since your last backup.\nMake a backup file so you don’t lose your entries.', bkRow:'Backup reminder', bkRowSub:'Reminds you 30 days after a backup.', importB:'Restore backup', clearAll:'Erase all data',
   clearAllQ:'Erase all data?', clearSampleQ:'Clear sample data?', erase:'Erase',
-  backupNote:'Entries stay on this phone. Back up before switching.',
+  backupNote:'Entries stay on this device. Back up before switching.',
   pinNew:'New 4-digit passcode', pinAgain:'Enter it again.', pinMismatch:'Passcodes don’t match.\nTry again.',
   pinEnter:'Enter your passcode.', pinWrong:'Wrong passcode.',
   pinWarn:'If you forget your passcode, you won’t be able to open the app.\nPlease make a backup first.', lockOffQ:'Turn off app lock?', turnOff:'Turn Off', lockOn:'App lock is on.',
@@ -914,7 +914,7 @@ function dialog(title, text, acts, note, plain){
       const dg = box.querySelector('.dialog'), ref = document.createElement('div'); ref.style.cssText = 'visibility:hidden;position:absolute;left:20px;right:20px;top:0;display:flex;flex-direction:column;gap:10px';
       ref.innerHTML = `<h3>${esc(t('clearAllQ'))}</h3>${t('clearAllB') ? `<p>${esc(t('clearAllB'))}</p>` : ''}`; dg.appendChild(ref);
       lo = 1e9; hi = -1e9; ref.querySelectorAll('h3, p').forEach(e => { const r = document.createRange(); r.selectNodeContents(e); [...r.getClientRects()].forEach(q => { lo = Math.min(lo, q.left); hi = Math.max(hi, q.right); }); }); ref.remove(); }
-    if (hi - lo >= need) { bs.forEach(x => { x.style.flex = '1 1 0'; }); da.style.cssText = `display:flex;gap:15px;width:${hi - lo}px;margin-left:${lo - box.querySelector('.dialog').getBoundingClientRect().left - 20}px;margin-right:0`; } }
+    if (hi - lo >= need) { bs.forEach(x => { x.style.flex = '1 1 0'; }); da.style.cssText = `display:flex;gap:16px;width:${hi - lo}px;margin-left:${lo - box.querySelector('.dialog').getBoundingClientRect().left - 20}px;margin-right:0`; } }
   const b = box.querySelector('.dacts button:last-child'); if (b) b.focus();
 }
 function closeDialog(){ document.querySelectorAll('.dlgwrap').forEach(x => x.remove()); closeSwipes(); }
@@ -1467,7 +1467,7 @@ function render(keepScroll){
   tabbar.setAttribute('aria-label', L() === 'en' ? 'Menu' : '메뉴');
   if (keepScroll) view.scrollTop = y; else view.scrollTop = 0;
   fitSubLabels();
-  fitScreen();
+  fitScreen(); secGaps(); try { document.fonts.ready.then(secGaps); } catch(_) {}
   lockIfFits(view);
   maybeTip();
 }
@@ -2221,6 +2221,30 @@ function lastLineShort(el){ const r = document.createRange(); r.selectNodeConten
   if (!rs.length) return false; const tops = [...new Set(rs.map(x => Math.round(x.top)))]; if (tops.length < 2) return false;
   const lt = Math.max(...tops), last = rs.filter(x => Math.abs(Math.round(x.top) - lt) <= 2), w = Math.max(...last.map(x => x.right)) - Math.min(...last.map(x => x.left));
   return w < el.getBoundingClientRect().width * 0.22; }
+/* Settings in a mood theme: groups end in a divider line. Space from the last text to the line (a) and from the line
+   to the next section title (b) is the same 25 everywhere, measured on the letters themselves (2026.12.16 Tae). */
+const gapCv = document.createElement('canvas').getContext('2d');
+function glyphBox(el){ const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t = 1e9, b = -1e9, n;
+  while ((n = w.nextNode())) { const tx = n.data.trim(); if (!tx || !n.parentElement || n.parentElement.offsetParent === null) continue;
+    const cs = getComputedStyle(n.parentElement); gapCv.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const m = gapCv.measureText(tx);
+    const r = document.createRange(); r.selectNodeContents(n);
+    [...r.getClientRects()].forEach(q => { const z = q.height / (parseFloat(cs.lineHeight) || q.height) || 1, fa = m.fontBoundingBoxAscent * z, fd = m.fontBoundingBoxDescent * z, base = q.top + (q.height - (fa + fd)) / 2 + fa;
+      t = Math.min(t, base - m.actualBoundingBoxAscent * z); b = Math.max(b, base + m.actualBoundingBoxDescent * z); }); }
+  return { t, b }; }
+function secGaps(){
+  const v = document.getElementById('view'); if (!v) return;
+  v.querySelectorAll('.stitle').forEach(s => { s.style.marginTop = ''; const p = s.previousElementSibling; if (p) p.style.paddingBottom = ''; });
+  if (UI.tab !== 'set' || !document.documentElement.hasAttribute('data-mood')) return;
+  const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
+  const pairs = [...v.querySelectorAll('.stitle')].map(s => { const p = s.previousElementSibling; if (!p || !(p.classList.contains('group') || p.classList.contains('gnote'))) return null;
+    const src = p.classList.contains('gnote') ? p : [...p.children].filter(x => x.offsetParent).pop(); return src ? { s, p, src } : null; }).filter(Boolean);
+  /* 25, or more when big text leaves a larger natural gap somewhere: every section then uses that same value */
+  const X = Math.max(25, ...pairs.map(({ p, src }) => Math.round(p.getBoundingClientRect().bottom - glyphBox(src).b)));
+  pairs.forEach(({ s, p, src }) => {
+    let line = p.getBoundingClientRect().bottom; const a = line - glyphBox(src).b;
+    if (Math.abs(X - a) > 0.5) { p.style.paddingBottom = (parseFloat(getComputedStyle(p).paddingBottom) + (X - a) / z) + 'px'; line = p.getBoundingClientRect().bottom; }
+    const bb = glyphBox(s).t - line; if (Math.abs(X - bb) > 0.5) s.style.marginTop = (parseFloat(getComputedStyle(s).marginTop) + (X - bb) / z) + 'px'; });
+}
 function fixShortLines(root){ const els = root.matches && root.matches(ORPH) ? [root] : []; if (root.querySelectorAll) els.push(...root.querySelectorAll(ORPH));
   els.forEach(el => { if (!el.offsetParent || el.closest('.cheer') || el.style.letterSpacing) return; if (!lastLineShort(el)) return;
     for (const ls of ['-0.01em', '-0.02em', '-0.03em']) { el.style.letterSpacing = ls; if (!lastLineShort(el)) return; } el.style.letterSpacing = ''; }); }
