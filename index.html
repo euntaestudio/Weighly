@@ -560,13 +560,13 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .pbadge.big{height:25px;padding:0 9px;border-radius:12.5px;font-size:13px}
 .lblrow{display:inline-flex;align-items:center}
 .sheet.plussheet{height:100%;max-height:100%;border-radius:0;padding:0 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
-.plussheet > .zw{flex:1;display:flex;flex-direction:column;min-height:0}
+.plussheet > .zw{flex:1 0 auto;display:flex;flex-direction:column}
 .plustop{display:flex;justify-content:flex-end;padding-top:calc(env(safe-area-inset-top,0px) + 10px);height:45px}
 .plustop .xbtn{width:45px;height:45px;border-radius:22.5px;background:var(--bg)}
 .plush{display:flex;align-items:center;margin:15px 0 0;font-size:25px;font-weight:700}
 .plussub{margin:20px 0 0;font-size:15px;color:var(--sub)}
-.pfeat{flex:1;display:flex;flex-direction:column;margin-top:30px;background:var(--bg);border-radius:16px;min-height:0}
-.pfeat > div{flex:1;display:flex;align-items:center;gap:15px;padding:10px 20px;border-top:1px solid var(--line2);min-height:60px}
+.pfeat{flex:1 0 auto;display:flex;flex-direction:column;margin-top:30px;background:var(--bg);border-radius:16px}
+.pfeat > div{flex:1 0 auto;display:flex;align-items:center;gap:15px;padding:10px 20px;border-top:1px solid var(--line2);min-height:60px}
 .pfeat > div:first-child{border-top:0}
 .pfeat i{flex:none;width:40px;height:40px;border-radius:20px;background:var(--accentSoft);color:var(--accent);display:flex;align-items:center;justify-content:center}
 .pfeat i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -627,7 +627,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.79';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.80';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도가 이어지면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
