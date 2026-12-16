@@ -184,15 +184,15 @@ struct SmallView: View {
         GeometryReader { g in
             let w = g.size.width
             ZStack {
-                StarShape().fill(c.accent).frame(width: 20, height: 20).position(x: 27, y: 27)
+                StarShape().fill(c.accent).frame(width: 20, height: 20).position(x: 27, y: 22)
                 // works with App Lock on too (2026.12.15 Tae): the eye alone decides whether the numbers show
                 Button(intent: ToggleHideIntent()) { EyeIcon(closed: e.hide, color: c.sub).frame(width: 22, height: 22) }
-                    .buttonStyle(.plain).frame(width: 44, height: 44).contentShape(Rectangle()).position(x: w - 27, y: 27)
-                Text(t.label).font(plex(13)).foregroundColor(c.sub).lineLimit(1).position(x: w / 2, y: 54.5)
-                WeightLine(t: t, c: c).position(x: w / 2, y: 93.75)
+                    .buttonStyle(.plain).frame(width: 44, height: 44).contentShape(Rectangle()).position(x: w - 27, y: 22)
+                Text(t.label).font(plex(13)).foregroundColor(c.sub).lineLimit(1).position(x: w / 2, y: 49.5)
+                WeightLine(t: t, c: c).position(x: w / 2, y: 88.75)
                 HStack(spacing: 8) {
                     Text(t.done ? (t.en ? "Logged today" : "오늘 기록 완료") : (t.en ? "Log today" : "오늘 기록하기"))
-                        .font(plex(15, bold: true)).foregroundColor(c.fg).lineLimit(1).minimumScaleFactor(0.8)
+                        .font(plex(13, bold: true)).foregroundColor(c.fg).lineLimit(1).minimumScaleFactor(0.8)
                     ZStack {
                         Circle().fill(c.accent)
                         Image(systemName: t.done ? "checkmark" : "plus").font(.system(size: 12, weight: .heavy)).foregroundColor(c.onAccent)
@@ -211,12 +211,12 @@ struct MediumView: View {
         GeometryReader { g in
             let w = g.size.width, gr = CGRect(x: w - 20 - 200, y: 45, width: 200, height: 70)
             ZStack(alignment: .topLeading) {
-                StarShape().fill(c.accent).frame(width: 20, height: 20).position(x: 27, y: 27)
+                StarShape().fill(c.accent).frame(width: 20, height: 20).position(x: 27, y: 22)
                 Text(t.en ? "Last 4 weeks" : "최근 4주").font(plex(13)).foregroundColor(c.sub)
-                    .frame(width: 200, alignment: .trailing).position(x: gr.midX, y: 27)
+                    .frame(width: 200, alignment: .trailing).position(x: gr.midX, y: 22)
                 Text(t.label).font(plex(13)).foregroundColor(c.sub).lineLimit(1).fixedSize()
-                    .frame(width: 110, alignment: .leading).position(x: 20 + 55, y: 54.5)
-                WeightLine(t: t, c: c).fixedSize().frame(width: 110, alignment: .leading).position(x: 20 + 55, y: 93.75)
+                    .frame(width: 110, alignment: .leading).position(x: 20 + 55, y: 49.5)
+                WeightLine(t: t, c: c).fixedSize().frame(width: 110, alignment: .leading).position(x: 20 + 55, y: 88.75)
                 if let r = d?.remain {
                     let shown = (e.hide || d?.weight == nil) ? "–.–" : r
                     (Text(t.en ? "" : "목표까지 ").foregroundColor(c.sub)
@@ -255,7 +255,7 @@ struct LockedView: View {
     var body: some View {
         let en = e.data?.lang == "en"
         ZStack(alignment: .topLeading) {
-            StarShape().fill(c.accent).frame(width: 20, height: 20).position(x: 27, y: 27)
+            StarShape().fill(c.accent).frame(width: 20, height: 20).position(x: 27, y: 22)
             VStack(alignment: .leading, spacing: 6) {
                 Text(en ? "Available with Weighly Plus." : "Weighly Plus에서 쓸 수 있어요.").font(plex(15, bold: true)).foregroundColor(c.fg)
                 Text(en ? "Tap to see more" : "눌러서 자세히 보기").font(plex(13)).foregroundColor(c.sub)
