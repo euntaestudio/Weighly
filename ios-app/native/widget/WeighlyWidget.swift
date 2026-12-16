@@ -198,8 +198,8 @@ struct SmallView: View {
                 // works with App Lock on too (2026.12.15 Tae): the eye alone decides whether the numbers show
                 Button(intent: ToggleHideIntent()) { EyeIcon(closed: e.hide, color: c.sub).frame(width: 22, height: 22) }
                     .buttonStyle(.plain).frame(width: 44, height: 44).contentShape(Rectangle()).position(x: w - 27, y: 22)
-                Text(t.label).font(plex(13)).foregroundColor(c.sub).lineLimit(1).position(x: w / 2, y: 49.5)
-                WeightLine(t: t, c: c).position(x: w / 2, y: 88.75)
+                Text(t.label).font(plex(13)).foregroundColor(c.sub).lineLimit(1).position(x: w / 2, y: 45.8)
+                WeightLine(t: t, c: c).position(x: w / 2, y: 85.35)
                 HStack(spacing: 8) {
                     Text(t.done ? (t.en ? "Logged today" : "오늘 기록 완료") : (t.en ? "Log today" : "오늘 기록하기"))
                         .font(plex(13, bold: true)).foregroundColor(c.fg).lineLimit(1).minimumScaleFactor(0.8)
@@ -207,7 +207,7 @@ struct SmallView: View {
                         Circle().fill(c.accent)
                         Image(systemName: t.done ? "checkmark" : "plus").font(.system(size: 12, weight: .heavy)).foregroundColor(c.onAccent)
                     }.frame(width: 25, height: 25)
-                }.position(x: w / 2, y: 132.5)
+                }.position(x: w / 2, y: 123.8)
             }
         }
     }
@@ -219,14 +219,14 @@ struct MediumView: View {
     var body: some View {
         let t = Texts(e), d = e.data, pts = d?.points ?? []
         GeometryReader { g in
-            let w = g.size.width, gr = CGRect(x: w - 20 - 200, y: 45, width: 200, height: 70)
+            let w = g.size.width, gr = CGRect(x: w - 20 - 200, y: 40, width: 200, height: 70)
             ZStack(alignment: .topLeading) {
                 StarShape().fill(c.accent).frame(width: 20, height: 20).position(x: 27, y: 22)
                 Text(t.en ? "Last 4 weeks" : "최근 4주").font(plex(13)).foregroundColor(c.sub)
                     .frame(width: 200, alignment: .trailing).position(x: gr.midX, y: 22)
                 Text(t.label).font(plex(13)).foregroundColor(c.sub).lineLimit(1).fixedSize()
-                    .frame(width: 110, alignment: .leading).position(x: 20 + 55, y: 49.5)
-                WeightLine(t: t, c: c).fixedSize().frame(width: 110, alignment: .leading).position(x: 20 + 55, y: 88.75)
+                    .frame(width: 110, alignment: .leading).position(x: 20 + 55, y: 45.8)
+                WeightLine(t: t, c: c).fixedSize().frame(width: 110, alignment: .leading).position(x: 20 + 55, y: 85.35)
                 if let r = d?.remain {
                     let shown = (e.hide || d?.weight == nil) ? "–.–" : r
                     (Text(t.en ? "" : "목표까지 ").foregroundColor(c.sub)
@@ -241,7 +241,7 @@ struct MediumView: View {
                                 }
                             }.frame(height: 4).offset(y: 10)
                         }
-                        .frame(width: 110, alignment: .leading).position(x: 20 + 55, y: 132.5)
+                        .frame(width: 110, alignment: .leading).position(x: 20 + 55, y: 123.8)
                 }
                 if pts.count > 1 {
                     // the line starts at the same x as the first digit of the start date below (ink, not text box; 2026.12.16 Tae)
@@ -253,9 +253,9 @@ struct MediumView: View {
                     Circle().fill(c.accent).frame(width: 6, height: 6).position(x: inner.minX + last.x, y: inner.minY + last.y)
                 }
                 Text(d?.start ?? "").font(plex(13)).foregroundColor(c.sub).fixedSize()
-                    .frame(width: 100, alignment: .leading).position(x: gr.minX + 50, y: 132.5)
+                    .frame(width: 100, alignment: .leading).position(x: gr.minX + 50, y: 123.8)
                 Text(d?.end ?? "").font(plex(13)).foregroundColor(c.sub).fixedSize()
-                    .frame(width: 100, alignment: .trailing).position(x: gr.maxX - 50, y: 132.5)
+                    .frame(width: 100, alignment: .trailing).position(x: gr.maxX - 50, y: 123.8)
             }
         }
     }

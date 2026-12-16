@@ -515,7 +515,12 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .avpick button[aria-pressed="true"] .avnone{color:var(--accent)}
 .avpick button[aria-pressed="true"]{background:var(--accentSoft);box-shadow:inset 0 0 0 2px var(--accent)}
 .flabel{font-size:15px;color:var(--sub);margin:4px 0 -4px}
-.frow .tin.short{flex:0 1 210px;margin-left:16px}
+.frow .tin.short{flex:none;width:165px;margin-left:16px}
+#goalForm .frow{border-bottom:0;min-height:45px}
+#goalForm .fields{gap:15px}
+#goalForm .qchips{margin-top:10px;padding-bottom:25px}
+#goalForm #gN{border:0;background:var(--bg);text-align:right;font-size:18px;font-weight:600}
+#goalForm #gN::placeholder{font-weight:400;color:var(--faint)}
 .tin{flex:1;min-width:0;height:45px;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:15px;background:var(--card)}
 input::placeholder,textarea::placeholder{color:var(--faint)}
 .flagbtn{width:45px;height:45px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--sub);display:flex;align-items:center;justify-content:center;padding:0}
@@ -561,19 +566,19 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .lblrow{display:inline-flex;align-items:center}
 .sheet.plussheet{height:100%;max-height:100%;border-radius:0;padding:0 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
 .plussheet > .zw{flex:1 0 auto;display:flex;flex-direction:column}
-.plustop{display:flex;justify-content:flex-end;padding-top:calc(env(safe-area-inset-top,0px) + 5px);height:45px}
+.plustop{display:flex;justify-content:space-between;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 5px);height:45px}
 .plustop .xbtn{width:45px;height:45px;border-radius:22.5px;background:var(--bg)}
-.plush{display:flex;align-items:center;margin:0;font-size:25px;font-weight:700}
-.plussub{margin:15px 0 0;font-size:15px;color:var(--sub)}
-.pfeat{flex:1 0 auto;display:flex;flex-direction:column;margin-top:20px;background:var(--bg);border-radius:16px}
-.pfeat > div{flex:1 0 auto;display:flex;align-items:center;gap:15px;padding:8px 20px;border-top:1px solid var(--line2);min-height:55px;box-sizing:border-box}
+.plush{display:flex;align-items:center;margin:5px 0 0;font-size:25px;font-weight:700}
+.plussub{margin:10px 0 0;font-size:15px;color:var(--sub)}
+.pfeat{flex:1 0 auto;display:flex;flex-direction:column;margin-top:15px;background:var(--bg);border-radius:16px}
+.pfeat > div{flex:1 0 auto;display:flex;align-items:center;gap:15px;padding:10px 20px;border-top:1px solid var(--line2);min-height:72px;box-sizing:border-box}
 .pfeat > div:first-child{border-top:0}
 .pfeat i{flex:none;width:40px;height:40px;border-radius:20px;background:var(--accentSoft);color:var(--accent);display:flex;align-items:center;justify-content:center}
 .pfeat i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pfeat b{display:block;font-size:15px;font-weight:700;line-height:20px}
-.pfeat span{display:block;font-size:13px;line-height:18px;color:var(--sub);margin-top:2px}
+.pfeat span{display:block;font-size:13px;line-height:18px;color:var(--sub);margin-top:5px}
 .pfeat > div > span{flex:1;min-width:0;margin:0;color:var(--fg)}
-.pfeat span span{display:inline;margin:0;font-size:inherit;color:inherit}
+.pfeat span span span{display:inline;margin:0;font-size:inherit;color:inherit}
 .plusbtn{margin-top:20px}
 .primary.pbuy{background:var(--accent);color:var(--onAccent)}
 .plusown{margin-top:20px;height:50px;border-radius:25px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-weight:600}
@@ -584,11 +589,11 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .pvpic{margin-top:10px}
 .pvh{display:flex;align-items:center}
 .icgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px 10px;justify-items:center}
-.icgrid button,.icgrid div{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
+.icgrid button,.icgrid div{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:15px;color:var(--sub)}
 .icgrid img{width:60px;height:60px;border-radius:14px;box-sizing:border-box;padding:3px}
 .icgrid [aria-pressed="true"] img{box-shadow:0 0 0 2px var(--accent)}
-.wprev{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.wprev .cap{font-size:12px;color:var(--sub)}
+.wprev{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.wprev .cap{padding-left:5px;font-size:15px;color:var(--sub)}
 .wbox{border-radius:20px;box-shadow:0 1px 3px rgba(0,0,0,.12);position:relative;overflow:hidden}
 .licpre{font-family:inherit;white-space:pre-wrap;font-size:12px;color:var(--sub);background:var(--bg);border-radius:12px;padding:15px;margin:0}
 /* weigh-in reminder: weekday circles (chosen = filled) and a time wheel inside the sheet, no iOS popover */
@@ -627,7 +632,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.81';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.82';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도가 이어지면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -683,6 +688,8 @@ ko:{
   fWidgetT:'홈 화면 위젯', fWidgetD:'몸무게와 4주 흐름을 한눈에', fFcT:'목표 달성 예상일', fFcD:'지금 흐름으로 계산한 참고용 날짜',
   fMsT:'중간 목표', fMsD:'큰 목표를 작은 단계로 나눠 가기', fIconT:'앱 아이콘 바꾸기', fIconD:'테마에 맞춘 아이콘 6가지', fMoodT:'무드 테마', fMoodD:'포레스트·모카, 그리고 앞으로 나올 테마까지',
   pvWidget:'홈 화면에서 최근 몸무게와 4주 흐름을 봐요.\n누르면 바로 기록 창이 열려요.', pvFc:'지금 흐름으로 계산한 참고용 날짜예요.\n정체기에는 날짜가 저절로 뒤로 밀려요.',
+  fRepT:'목표 리포트', fRepD:'진행 그래프, 달성 예상일, 중간 목표', repRow:'목표 리포트 보기',
+  pvRep:'목표까지의 흐름을 그래프로 보고,\n달성 예상일과 중간 목표를 확인해요.',
   pvMs:'큰 목표를 작은 단계로 나눠요.\n목표 팝업 그래프에서 단계마다 확인해요.', pvIcon:'홈 화면 아이콘을 테마에 맞춰 바꿔요.\n6가지 중에 골라요.',
   pvMood:'색감을 더한 차분한 테마예요. 앞으로 나올 추가 테마도 사용할 수 있어요.', pvSmall:'작은 위젯', pvMedium:'중간 위젯', pvFcTop:'목표 팝업에서 보여요',
   pvMsNext:'다음 중간 목표', pvMsLeft:'0.2kg 남음', wLatest:'최근 기록', wToday:'오늘', wDone:'오늘 기록 완료', w4w:'최근 4주', wToGoal:'목표까지',
@@ -772,6 +779,8 @@ en:{
   fWidgetT:'Home Screen Widgets', fWidgetD:'Your weight and 4-week trend at a glance', fFcT:'Goal Date Estimate', fFcD:'A rough date based on your current pace',
   fMsT:'Milestones', fMsD:'Break a big goal into smaller steps', fIconT:'App Icons', fIconD:'Six icons to match your theme', fMoodT:'Mood Themes', fMoodD:'Forest, Mocha and themes to come',
   pvWidget:'See your latest weight and 4-week trend on the Home Screen.\nTap to log right away.', pvFc:'A rough date based on your current pace.\nIt moves back on its own during plateaus.',
+  fRepT:'Goal Report', fRepD:'Progress chart, goal date and milestones', repRow:'View Goal Report',
+  pvRep:'See your progress on a chart,\nwith an estimated goal date and milestones.',
   pvMs:'Break a big goal into smaller steps.\nTrack each one on the goal chart.', pvIcon:'Match your Home Screen icon to your theme.\nChoose from six.',
   pvMood:'Calm themes with a touch of color, plus any new themes we add.', pvSmall:'Small', pvMedium:'Medium', pvFcTop:'Shown in the goal popup',
   pvMsNext:'Next milestone', pvMsLeft:'0.2kg to go', wLatest:'Latest', wToday:'today', wDone:'Logged today', w4w:'Last 4 weeks', wToGoal:'to go',
@@ -1114,7 +1123,7 @@ function goalExtras(){
   const fc = !f ? '' : f.none ? `<p style="margin:0">${t('fcNone')}</p>` : `<p style="margin:0">${t('fcAt', ymd(f.date))}</p><p class="small" style="margin:4px 0 0">${t('fcNote', f.n)}</p>`;
   const ms = m ? `<p class="num" style="margin:${fc ? '10px' : '0'} 0 0">${t('msNext', m.v.toFixed(1) + U(), m.left.toFixed(1) + U())}</p>` : '';
   const pc = `<p class="num" style="margin:${fc ? '10px' : '0'} 0 0">${t('msPct', pct, Math.abs(r1(toU(g.startW)) - r1(toU(g.target))).toFixed(1) + U(), g.target > g.startW)}</p>`;
-  const lock = pl ? '' : `<div class="group" style="background:var(--bg);margin-top:10px">${['fc','ms'].map(k => `<button class="srow" data-act="preview" data-v="${k}"><span class="lblrow">${t(k === 'fc' ? 'fFcT' : 'fMsT')}${badge()}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>`).join('')}</div>`;
+  const lock = '' && `<div class="group" style="background:var(--bg);margin-top:10px">${['fc','ms'].map(k => `<button class="srow" data-act="preview" data-v="${k}"><span class="lblrow">${t(k === 'fc' ? 'fFcT' : 'fMsT')}${badge()}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>`).join('')}</div>`;
   return `<div class="goalextra">${fc}${pc}${ms.replace(/margin:[^"]*/, 'margin:4px 0 0')}${lock}</div>`;
 }
 
@@ -1736,7 +1745,7 @@ function openGoal(){
   const s0 = g ? g.start : lw.k, w0 = g ? g.startW : lw.w;
   const quick = [1, 3, 6, 12].map(n => `<button type="button" class="qchip" data-act="gQuick" data-v="${n}">${t('q' + n)}</button>`).join('') + `<button type="button" class="qchip" data-act="gQuick" data-v="0">${t('qNone')}</button>`;
   openSheet(`${sheetHead(t('goalTitle'))}
-  <form id="goalForm" novalidate style="display:flex;flex-direction:column;gap:14px">
+  <form id="goalForm" novalidate style="display:flex;flex-direction:column;gap:25px">
     <div class="fields">
       <div class="frow"><label for="gN" style="flex:none">${t('rangeName')} <span class="opt">${t('optional')}</span></label><input class="tin short" id="gN" maxlength="30" placeholder="${g ? esc(t('goalName', fWU(g.target))) : t('goalNamePh')}" value="${g && g.title ? esc(g.title) : ''}"></div>
       <div class="frow"><label for="gT">${t('targetW')}</label><div class="unitin"><input class="nin num" id="gT" maxlength="5" inputmode="decimal" autocomplete="off" placeholder="${toU(w0 - 3).toFixed(1)}" value="${g ? toU(g.target).toFixed(1) : ''}"><span>${U()}</span></div></div>
@@ -1749,6 +1758,7 @@ function openGoal(){
     <p class="small" style="margin:0">${t('paceNote')}<br>${t('paceSrc')}</p>
     <p class="err" id="gErr" hidden></p>
     <button class="primary" type="submit">${t('save')}</button>
+    ${g && !isPlus() ? `<button type="button" class="srow" data-act="preview" data-v="report" style="background:var(--bg);border-radius:12px;padding:0 15px"><span class="lblrow">${t('repRow')}${badge()}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>` : ''}
     ${g ? `<button type="button" class="textbtn danger" style="font-size:18px" data-act="removeGoal">${t('removeGoal')}</button>` : ''}
   </form>`, sh => {
     const gW = sh.querySelector('#gW');
@@ -2108,7 +2118,7 @@ document.addEventListener('click', e => {
     case 'fs': S.settings.fs = v; persist(); render(true); break;
     case 'newRange': openRange(); break;
     case 'openArch': openArch(el.dataset.id); break;
-    case 'openLive': openLive(); break;
+    case 'openLive': if (isPlus()) openLive(); else openGoal(); break;
     case 'delArch': { const id = el.dataset.id; dialog(t('deleteArchiveQ'), t('keepEntriesB'), [{label:t('cancel')}, {label:t('del'), kind:'bad', fn:() => { S.archive = S.archive.filter(x => x.id !== id); persist(); closeSheet(); render(true); }}]); break; }
     case 'lang': S.settings.lang = v; persist(); render(true); if (rem().on) remindSync(); break;
     case 'unit': S.settings.unit = v; persist(); render(true); if (!document.getElementById('tut').hidden) showTut(tutI); break;
@@ -2234,55 +2244,56 @@ const FICON = {
   fc:'<rect x="4" y="6" width="16" height="14" rx="3"/><path d="M4 10.5h16M9 4v4M15 4v4"/>',
   ms:'<path d="M7 20V5M7 5h10l-2.5 3.5L17 12H7"/>',
   icon:'<rect x="2.5" y="2.5" width="19" height="19" rx="5"/><rect x="7" y="6" width="10" height="4.5" rx="1.2"/><rect x="7" y="13" width="3.6" height="5" rx="1.6"/><rect x="13.4" y="13" width="3.6" height="5" rx="1.6"/>',
+  report:'<path d="M4 19h16"/><path d="M5 15l4-4 3 2 6-7"/><path d="M15 6h3v3"/>',
   mood:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/>' };
-const FEATS = [['widget','fWidgetT','fWidgetD'], ['fc','fFcT','fFcD'], ['ms','fMsT','fMsD'], ['icon','fIconT','fIconD'], ['mood','fMoodT','fMoodD']];
+const FEATS = [['widget','fWidgetT','fWidgetD'], ['report','fRepT','fRepD'], ['icon','fIconT','fIconD'], ['mood','fMoodT','fMoodD']];
 const priceTxt = p => L() === 'ko' && /^₩\s?[\d,]+$/.test(p) ? p.replace(/^₩\s?/, '') + '원' : p;
 const buyLabel = () => UI.plusPrice ? t('plusBuy', priceTxt(UI.plusPrice)) : t('plusBuyNP');
 function setPlus(v){ PLUS = !!v; try { localStorage.setItem(PLUS_KEY, PLUS ? '1' : '0'); } catch(e) {} render(true); widgetSync(); }
 function openPlus(){
   const own = PLUS;
-  openSheet(`<div class="plustop"><button class="xbtn" data-act="closeSheet" aria-label="${t('close')}">${svg('x')}</button></div>
+  openSheet(`<div class="plustop">${UI.plusTest ? `<div style="display:flex;align-items:center;gap:8px"><span class="small">${t('plusTestLbl')}</span><div class="seg eq" style="width:${L() === 'en' ? 200 : 150}px;white-space:nowrap"><button data-act="plusTest" data-v="0" aria-pressed="${!own}">${t('plusTestOff')}</button><button data-act="plusTest" data-v="1" aria-pressed="${own}">${t('plusTestOn')}</button></div></div>` : '<span></span>'}<button class="xbtn" data-act="closeSheet" aria-label="${t('close')}">${svg('x')}</button></div>
     <h2 class="plush">Weighly<span class="pbadge big">PLUS</span></h2>
     <p class="plussub">${own ? t('plusOwnedSub') : t('plusSub')}</p>
     <div class="pfeat">${FEATS.map(([ic, a, b]) => `<div><i><svg viewBox="0 0 24 24">${FICON[ic]}</svg></i><span style="margin:0"><b>${t(a)}</b><span>${t(b)}</span></span></div>`).join('')}</div>
     ${own ? `<div class="plusown"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${t('plusInUse')}</div><button class="textlink" style="visibility:hidden" tabindex="-1">${t('plusRestore')}</button>`
       : `<button class="primary pbuy plusbtn" data-act="plusBuy">${buyLabel()}</button><button class="textlink" data-act="plusRestore">${t('plusRestore')}</button>`}
     <p class="plusfoot">${t('plusFoot')}</p>
-    ${UI.plusTest ? `<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:15px"><span class="small">${t('plusTestLbl')}</span><div class="seg eq" style="width:180px"><button data-act="plusTest" data-v="0" aria-pressed="${!own}">${t('plusTestOff')}</button><button data-act="plusTest" data-v="1" aria-pressed="${own}">${t('plusTestOn')}</button></div></div>` : ''}`,
+    `,
     sh => { sh.classList.add('plussheet'); sh.classList.remove('nopan'); });
 }
 /* Small copies of the widgets for previews and the how-to sheet (sample numbers, the app's colours). */
 function wMini(){
-  const pts = [62.9,63.1,62.8,62.9,62.7,62.6,62.8,62.6,62.5,62.6,62.4,62.5,62.3,62.4,62.6,62.4,62.3,62.4,62.2,62.3,62.1,62.2,62.4,62.2,62.1,62.2,62.0,62.4];
+  const pts = PREVW;
   const lo = Math.min(...pts), hi = Math.max(...pts), P = pts.map((v, i) => `${(i * 197 / (pts.length - 1) + 0.8).toFixed(1)},${(3 + (hi - v) / (hi - lo) * 64).toFixed(1)}`).join(' ');
   const star = c => `<svg viewBox="0 0 24 24" width="20" height="20" style="position:absolute;left:17px;top:12px"><path d="M12 5c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z" fill="${c}"/></svg>`;
   const lbl = `${t('wLatest')} · ${t('wToday')}`, wt = `<span style="font-size:25px;font-weight:700;color:var(--fg)">62.4</span><span style="font-size:13px;color:var(--fg);margin-left:3px">${U()}</span>`;
   const small = `<div class="wbox" style="width:170px;height:170px;background:var(--bg)">${star('var(--accent)')}
-    <span style="position:absolute;left:0;right:0;top:42px;text-align:center;font-size:13px;color:var(--sub)">${lbl}</span>
-    <span style="position:absolute;left:0;right:0;top:73px;text-align:center;white-space:nowrap">${wt}</span>
-    <span style="position:absolute;left:0;right:0;top:120px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg)">${t('wDone')}<i style="width:25px;height:25px;border-radius:13px;background:var(--accent);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--onAccent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></div>`;
-  const medium = `<div class="wbox" style="width:340px;height:170px;background:var(--bg)">${star('var(--accent)')}
+    <span style="position:absolute;left:0;right:0;top:38.3px;text-align:center;font-size:13px;color:var(--sub)">${lbl}</span>
+    <span style="position:absolute;left:0;right:0;top:69.4px;text-align:center;white-space:nowrap">${wt}</span>
+    <span style="position:absolute;left:0;right:0;top:111.3px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg)">${t('wDone')}<i style="width:25px;height:25px;border-radius:13px;background:var(--accent);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--onAccent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></div>`;
+  const medium = `<div class="wbox" style="width:364px;height:170px;background:var(--bg)">${star('var(--accent)')}
     <span style="position:absolute;right:20px;top:14px;font-size:13px;color:var(--sub)">${t('w4w')}</span>
-    <span style="position:absolute;left:20px;top:42px;font-size:13px;color:var(--sub)">${lbl}</span>
-    <span style="position:absolute;left:20px;top:73px;white-space:nowrap">${wt}</span>
-    <span style="position:absolute;left:20px;top:124px;font-size:13px;color:var(--sub);white-space:nowrap">${L() === 'en' ? `<b style="color:var(--accent)">2.4${U()}</b> ${t('wToGoal')}` : `${t('wToGoal')} <b style="color:var(--accent)">2.4${U()}</b>`}<i style="display:block;height:4px;border-radius:2px;margin-top:5px;background:var(--track)"><i style="display:block;height:4px;width:60%;border-radius:2px;background:var(--accent)"></i></i></span>
-    <svg viewBox="0 0 200 70" width="200" height="70" style="position:absolute;right:20px;top:45px;overflow:visible"><polyline points="${P}" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="197" cy="${(3 + (hi - pts[pts.length - 1]) / (hi - lo) * 64).toFixed(1)}" r="3" fill="var(--accent)"/></svg>
-    <span style="position:absolute;left:120px;top:124px;font-size:13px;color:var(--sub)">${md(addDays(todayK(), -27))}</span><span style="position:absolute;right:20px;top:124px;font-size:13px;color:var(--sub)">${md(todayK())}</span></div>`;
+    <span style="position:absolute;left:20px;top:38.3px;font-size:13px;color:var(--sub)">${lbl}</span>
+    <span style="position:absolute;left:20px;top:69.4px;white-space:nowrap">${wt}</span>
+    <span style="position:absolute;left:20px;top:115.3px;font-size:13px;color:var(--sub);white-space:nowrap">${L() === 'en' ? `<b style="color:var(--accent)">2.4${U()}</b> ${t('wToGoal')}` : `${t('wToGoal')} <b style="color:var(--accent)">2.4${U()}</b>`}<i style="display:block;height:4px;border-radius:2px;margin-top:5px;background:var(--track)"><i style="display:block;height:4px;width:60%;border-radius:2px;background:var(--accent)"></i></i></span>
+    <svg viewBox="0 0 200 70" width="200" height="70" style="position:absolute;right:20px;top:40px;overflow:visible"><polyline points="${P}" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="197" cy="${(3 + (hi - pts[pts.length - 1]) / (hi - lo) * 64).toFixed(1)}" r="3" fill="var(--accent)"/></svg>
+    <span style="position:absolute;left:144px;top:115.3px;font-size:13px;color:var(--sub)">${md(addDays(todayK(), -27))}</span><span style="position:absolute;right:20px;top:115.3px;font-size:13px;color:var(--sub)">${md(todayK())}</span></div>`;
   const sc = x => `transform:scale(${x});transform-origin:top left`;
-  return `<div class="wprev"><div style="width:144px;height:144px"><div style="${sc(.85)}">${small}</div></div><span class="cap">${t('pvSmall')}</span>
-    <div style="width:289px;height:144px;margin-top:6px"><div style="${sc(.85)}">${medium}</div></div><span class="cap">${t('pvMedium')}</span></div>`;
+  return `<div class="wprev"><div style="width:144.5px;height:144.5px"><div style="${sc(.85)}">${small}</div></div><span class="cap">${t('pvSmall')}</span>
+    <div style="width:309.4px;height:144.5px;margin-top:10px"><div style="${sc(.85)}">${medium}</div></div><span class="cap">${t('pvMedium')}</span></div>`;
 }
-const MOODW = [63.4,63.6,63.3,63.4,63.1,63.0,63.3,63.1,62.9,63.0,62.7,62.8,63.0,62.7,62.6,62.7,62.4,62.5,62.3,62.5,62.4,62.2,62.3,62.1];
-const MOODY = v => 46 + (63.7 - v) / (63.7 - 62.0) * 54;
+const PREVW = [63.3,63.1,62.9,63.1,63.2,62.9,62.6,62.6,62.6,62.6,62.3,62.4], MOODW = PREVW;
+const MOODY = v => 46 + (63.3 - v) / (63.3 - 62.3) * 54;
 const MOODPTS = MOODW.map((v, i) => `${(12 + i * 136 / (MOODW.length - 1)).toFixed(1)},${MOODY(v).toFixed(1)}`).join(' '), MOODLAST = MOODY(MOODW[MOODW.length - 1]).toFixed(1);
 function moodMini(c, name){
-  return `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1"><svg viewBox="0 0 160 195" style="width:100%;border-radius:14px;display:block"><rect width="160" height="195" fill="${c.bg}"/>
+  return `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;flex:1"><svg viewBox="0 0 160 195" style="width:100%;border-radius:14px;display:block"><rect width="160" height="195" fill="${c.bg}"/>
     <rect x="12" y="14" width="30" height="4" rx="2" fill="${c.sub}" opacity=".6"/><rect x="12" y="26" width="54" height="8" rx="4" fill="${c.fg}"/>
     <polyline points="${MOODPTS}" fill="none" stroke="${c.ac}" stroke-width="2" stroke-linejoin="round"/><circle cx="148" cy="${MOODLAST}" r="3.5" fill="${c.ac}"/>
     <path d="M0 115H160M0 150H160" stroke="${c.line}"/><rect x="12" y="130" width="40" height="4" rx="2" fill="${c.sub}" opacity=".6"/><rect x="124" y="130" width="24" height="4" rx="2" fill="${c.ac}"/>
-    <rect x="12" y="166" width="40" height="4" rx="2" fill="${c.sub}" opacity=".6"/><rect x="124" y="166" width="24" height="4" rx="2" fill="${c.ac}"/></svg><span class="small">${name}</span></div>`;
+    <rect x="12" y="166" width="40" height="4" rx="2" fill="${c.sub}" opacity=".6"/><rect x="124" y="166" width="24" height="4" rx="2" fill="${c.ac}"/></svg><span style="font-size:15px;color:var(--sub)">${name}</span></div>`;
 }
-function msMini(){
+function msMini(rep){
   const ys = [56.7, 55.5, 54.0, 52.5], Y = v => 15 + (56.9 - v) / (56.9 - 52.3) * 120;
   const path = [56.7,56.6,56.5,56.6,56.3,56.2,56.0,55.9,56.0,55.7,55.5,55.4,55.6,55.2,55.0,54.9,55.0,54.7,54.6,54.5,54.6,54.4,54.3,54.2].map((v, i) => `${(45 + i * 200 / 23).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
   return `<div class="card" style="background:var(--bg);padding:15px 20px"><svg viewBox="0 0 290 150" style="width:100%;display:block;overflow:visible">
@@ -2291,14 +2302,15 @@ function msMini(){
     <polyline points="${path}" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="245" cy="${Y(54.2)}" r="3.5" fill="var(--accent)"/>
     <text x="245" y="${Y(54.2) - 10}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fg)">54.2</text>
     <path d="M132 ${Y(55.5) - 2}V${Y(55.5) - 16}l8 3-8 3" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/></svg>
-    <div class="row small" style="margin-top:10px"><span>${t('pvMsNext')}</span><span><b style="color:var(--fg)">54.0kg</b> · ${t('pvMsLeft')}</span></div></div>`;
+    <div class="row small" style="margin-top:10px"><span>${t('pvMsNext')}</span><span><b style="color:var(--fg)">54.0kg</b> · ${t('pvMsLeft')}</span></div>${rep ? `<p class="small" style="margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line2)">${t('fcAt', `<b style="color:var(--accent)">${ymd('2027-02-14')}</b>`)}</p>` : ''}</div>`;
 }
 function openPreview(k){
-  const T = { widget:['fWidgetT','pvWidget'], fc:['fFcT','pvFc'], ms:['fMsT','pvMs'], icon:['fIconT','pvIcon'], mood:['fMoodT','pvMood'] }[k]; if (!T) return;
+  const T = { widget:['fWidgetT','pvWidget'], report:['fRepT','pvRep'], fc:['fFcT','pvFc'], ms:['fMsT','pvMs'], icon:['fIconT','pvIcon'], mood:['fMoodT','pvMood'] }[k]; if (!T) return;
   let pic = '';
   if (k === 'widget') pic = wMini();
   else if (k === 'fc') pic = `<div class="card" style="background:var(--bg);padding:20px"><p class="small" style="margin:0 0 10px">${t('pvFcTop')}</p><p style="margin:0">${t('fcAt', `<b style="color:var(--accent)">${ymd('2027-02-14')}</b>`)}</p><p class="small" style="margin:10px 0 0">${t('fcNote', 18)}</p></div>`;
   else if (k === 'ms') pic = msMini();
+  else if (k === 'report') pic = msMini(true);
   else if (k === 'icon') pic = `<div class="icgrid">${Object.keys(ICONS).map(i => `<div>${iconImg(i)}<span>${t(ICONS[i].lbl)}</span></div>`).join('')}</div>`;
   else pic = `<div style="display:flex;gap:15px">${moodMini({ bg:'#1A231F', fg:'#F3EFE3', sub:'#A8B5AD', ac:'#D6B98E', line:'#2B3B33' }, t('dsC'))}${moodMini({ bg:'#251F18', fg:'#CFE2F0', sub:'#9FB8CC', ac:'#CFE2F0', line:'#3D3429' }, t('dsD'))}</div>`;
   openSheet(`<div class="handle"></div><h2 class="pvh" style="margin:10px 0 0">${t(T[0])}<span class="pbadge">PLUS</span></h2>
