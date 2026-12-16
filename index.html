@@ -163,6 +163,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .homebody .cheer{margin-top:0}
 .sub{color:var(--sub);font-size:15px}
 .small{font-size:12px;line-height:1.5;color:var(--sub)}
+.big15{font-size:15px;line-height:1.5}  /* sentences people should read are 15; only sources, notes and fine print stay 12 (2026.12.17 Tae) */
 .stat .small{font-size:13px}
 .todaybtn{font-size:12px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .iconbtn{width:45px;height:45px;border-radius:22.5px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;color:var(--fg)}
@@ -191,8 +192,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .aval .delta{margin-left:8px}
 .primary{width:100%;height:56px;border-radius:16px;border:0;background:var(--btn);color:var(--btnFg);font-size:18px;font-weight:600}
 .secondary{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600}
+.secondary.danger{border-color:currentColor}
 .secondary.solid{background:var(--btn);color:var(--btnFg);border-color:var(--btn)}
-.textbtn{border:0;background:none;color:var(--accent);text-decoration:none;font-weight:600;font-size:15px;padding:10px 4px;min-height:45px}
+.textbtn{border:1px solid var(--line);border-radius:999px;background:none;color:var(--accent);text-decoration:none;font-weight:600;font-size:15px;padding:10px 20px;min-height:45px;align-self:center}
+.textbtn.danger{border-color:currentColor}
 .danger{color:var(--danger)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .gline{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:15px}
@@ -343,7 +346,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .dpov-m{top:88px;left:50%;transform:translateX(-50%);width:252px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .ph{color:var(--faint);font-weight:500}
 .seg button:disabled{opacity:.7;cursor:default}
-.sublbl{padding-left:16px;font-size:15px;color:var(--sub)}
+.sublbl{padding-left:16px;font-size:15px;color:var(--sub);min-width:0;flex:0 1 auto;overflow:hidden}
 :root[data-fs="l"] .sublbl{padding-left:8px}
 /* Choice boxes keep one real size whatever the text size (zoom is undone here). */
 .srow .seg{height:calc(34px / var(--z,1))!important}
@@ -490,7 +493,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .xbtn{width:45px;height:45px;border:0;background:none;color:var(--sub);display:flex;align-items:center;justify-content:center;margin-right:-10px}
 .xbtn svg{width:22px;height:22px}
 .fields{display:flex;flex-direction:column}
-.frow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;border-bottom:1px solid var(--line2)}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:45px;padding:10px 0;border-bottom:1px solid var(--line2)}
 .frow label,.flabel{font-size:15px;color:var(--sub)}
 .frow .opt{font-size:12px}
 .unitin{display:flex;align-items:center;justify-content:flex-end;width:165px;height:45px;box-sizing:border-box;padding:0 12px;border-radius:10px;background:var(--bg);flex:none}
@@ -516,9 +519,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .avpick button[aria-pressed="true"]{background:var(--accentSoft);box-shadow:inset 0 0 0 2px var(--accent)}
 .flabel{font-size:15px;color:var(--sub);margin:4px 0 -4px}
 .frow .tin.short{flex:none;width:165px;margin-left:16px}
-#goalForm .frow{border-bottom:0;min-height:45px}
-#goalForm .fields{gap:15px}
-#goalForm .qchips{margin-top:10px;padding-bottom:25px}
+#goalForm .qchips{padding:25px 0}
 #goalForm #gN{border:0;background:var(--bg);text-align:right;font-size:18px;font-weight:600}
 #goalForm #gN::placeholder{font-weight:400;color:var(--faint)}
 .tin{flex:1;min-width:0;height:45px;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:15px;background:var(--card)}
@@ -564,7 +565,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .pbadge{display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 7px;margin-left:8px;border:1.5px solid var(--accent);border-radius:10px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.02em;vertical-align:middle;box-sizing:border-box;line-height:1}
 .pbadge.big{height:25px;padding:0 9px;border-radius:12.5px;font-size:13px}
 .lblrow{display:inline-flex;align-items:center}
-.sheet.plussheet{height:100%;max-height:100%;border-radius:0;padding:0 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+.sheet.plussheet{height:100%;max-height:100%;border-radius:0;padding:0 20px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
 .plussheet > .zw{flex:1 0 auto;display:flex;flex-direction:column}
 .plustop{display:flex;justify-content:space-between;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 5px);height:45px}
 .plustop .xbtn{width:45px;height:45px;border-radius:22.5px;background:var(--bg)}
@@ -575,16 +576,17 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .pfeat > div:first-child{border-top:0}
 .pfeat i{flex:none;width:40px;height:40px;border-radius:20px;background:var(--accentSoft);color:var(--accent);display:flex;align-items:center;justify-content:center}
 .pfeat i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pfeat b{display:block;font-size:15px;font-weight:700;line-height:20px}
-.pfeat span{display:block;font-size:13px;line-height:18px;color:var(--sub);margin-top:5px}
+.pfeat b{display:block;font-size:15px;font-weight:700;line-height:1.2}
+.pfeat span{display:block;font-size:13px;line-height:1.2;color:var(--sub);margin-top:5px}
 .pfeat > div > span{flex:1;min-width:0;margin:0;color:var(--fg)}
 .pfeat span span span{display:inline;margin:0;font-size:inherit;color:inherit}
-.plusbtn{margin-top:20px}
+.plusbtn{margin-top:5px}
 .primary.pbuy{background:var(--accent);color:var(--onAccent)}
-.plusown{margin-top:20px;height:56px;box-sizing:border-box;border-radius:25px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-weight:600}
+.plusown{margin-top:5px;height:56px;box-sizing:border-box;border-radius:25px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-weight:600}
 .plusown svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.plusfoot{margin:10px 0 0;text-align:center;font-size:12px;color:var(--sub)}
-.textlink{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:13px;padding:10px;align-self:center}
+.plusfoot{margin:auto 0 0;padding-top:15px;text-align:center;font-size:15px;color:var(--sub)}
+.plusfoot.mid{margin:auto 0;padding:15px 0}  /* bought: the note sits in the middle of the empty space (2026.12.17 Tae) */
+.textlink{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:15px;padding:10px;align-self:center}
 .pvdesc{margin:0;font-size:15px;color:var(--sub);white-space:pre-line}
 .pvpic{margin-top:10px}
 .pvh{display:flex;align-items:center}
@@ -632,7 +634,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.83';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.84';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도가 이어지면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -642,7 +644,7 @@ ko:{
   vsPrev:d=>`지난 기록보다 ${d}`, noRecord:'아직 기록이 없어요.', recordToday:'오늘 몸무게 기록하기',
   hideNums:'몸무게 숫자 숨기기', showNums:'몸무게 숫자 보이기',
   goal:'목표', start:'시작', remain:'남음', lost:'감량', gained:'증량', goalLost:(d, w) => d + ' 동안 ' + w + ' 감량', goalGained:(d, w) => d + ' 동안 ' + w + ' 증량', goalSoFar:d => d + '째 진행 중', since:d => d + '부터', setGoal:'목표 설정하기', noGoalText:'목표를 정하면 남은 기간과 무게를 알려드려요.',
-  paceNote:()=>`다이어트 시 일반적으로 권장되는 감량 속도는 주당 ${PACE()}이에요.`, paceSrc:'출처: 영국 국민보건서비스 (NHS), 미국 CDC',
+  paceNote:()=>`다이어트 시 일반적으로 권장되는 감량 속도는 주당 ${PACE()}이에요.`, paceShort:()=>`권장 감량 속도는 주당 ${PACE()}이에요.`, paceSrc:'출처: 영국 국민보건서비스 (NHS), 미국 CDC',
   cheerDown:'꾸준함이 제일 어려운 건데, 잘 해내고 있어요!', cheerSame:'정체기도 과정이에요. 흐름을 믿고 가봐요.',
   cheerUp:'하루 변동은 자연스러워요. 며칠 흐름을 봐요.', cheerNone:'오늘의 몸무게를 기록해볼까요?',
   sampleBanner:'예시 데이터로 보여주는 중이에요.', clearSample:'예시 지우고 시작',
@@ -686,8 +688,9 @@ ko:{
   plusAll:'Plus 기능 모두 보기', plusErrT:'구매하지 못했어요', plusErr:'잠시 뒤 다시 시도해 주세요.', plusPending:'구매 승인을 기다리고 있어요.',
   plusRestored:'구매를 복원했어요.', plusNone:'복원할 구매가 없어요.', plusTestLbl:'시험용 빌드', plusTestOff:'안 산 상태', plusTestOn:'산 상태',
   fWidgetT:'홈 화면 위젯', fWidgetD:'몸무게와 4주 흐름을 한눈에', fFcT:'목표 달성 예상일', fFcD:'지금 흐름으로 계산한 참고용 날짜',
-  fMsT:'중간 목표', fMsD:'큰 목표를 작은 단계로 나눠 가기', fIconT:'앱 아이콘 바꾸기', fIconD:'테마에 맞춘 아이콘 6가지', fMoodT:'무드 테마', fMoodD:'포레스트·모카, 그리고 앞으로 나올 테마까지',
+  fMsT:'중간 목표', fMsD:'큰 목표를 작은 단계로 나눠 가기', fIconT:'앱 아이콘 바꾸기', fIconD:'테마에 맞춘 아이콘 6가지', fMoodT:'무드 테마', fMoodD:'포레스트·모카, 그리고 더 많은 테마',
   pvWidget:'홈 화면에서 최근 몸무게와 4주 흐름을 봐요.\n누르면 바로 기록 창이 열려요.', pvFc:'지금 흐름으로 계산한 참고용 날짜예요.\n정체기에는 날짜가 저절로 뒤로 밀려요.',
+  iconThemeQ:n=>{ const c = n.charCodeAt(n.length - 1) - 0xAC00, j = c >= 0 && c < 11172 ? c % 28 : 0; return `앱 테마도 ${n}${j && j !== 8 ? '으로' : '로'} 바꿀까요?`; }, iconThemeSub:'아이콘만 바꿀 수도 있어요.', iconOnly:'아이콘만', iconAndTheme:'테마도 바꾸기',
   fRepT:'목표 리포트', fRepD:'진행 그래프, 달성 예상일, 중간 목표', repRow:'목표 리포트 보기',
   pvRep:'목표까지의 흐름을 그래프로 보고,\n달성 예상일과 중간 목표를 확인해요.',
   pvMs:'큰 목표를 작은 단계로 나눠요.\n목표 팝업 그래프에서 단계마다 확인해요.', pvIcon:'홈 화면 아이콘을 테마에 맞춰 바꿔요.\n6가지 중에 골라요.',
@@ -777,8 +780,9 @@ en:{
   plusAll:'See All Plus Features', plusErrT:'Purchase Not Completed', plusErr:'Please try again later.', plusPending:'Waiting for purchase approval.',
   plusRestored:'Purchase restored.', plusNone:'No purchase to restore.', plusTestLbl:'Test build', plusTestOff:'Not bought', plusTestOn:'Bought',
   fWidgetT:'Home Screen Widgets', fWidgetD:'Your weight and 4-week trend at a glance', fFcT:'Goal Date Estimate', fFcD:'A rough date based on your current pace',
-  fMsT:'Milestones', fMsD:'Break a big goal into smaller steps', fIconT:'App Icons', fIconD:'Six icons to match your theme', fMoodT:'Mood Themes', fMoodD:'Forest, Mocha and themes to come',
+  fMsT:'Milestones', fMsD:'Break a big goal into smaller steps', fIconT:'App Icons', fIconD:'Six icons to match your theme', fMoodT:'Mood Themes', fMoodD:'Forest, Mocha, and more to come',
   pvWidget:'See your latest weight and 4-week trend on the Home Screen.\nTap to log right away.', pvFc:'A rough date based on your current pace.\nIt moves back on its own during plateaus.',
+  iconThemeQ:n=>`Switch the app theme to ${n} too?`, iconThemeSub:'You can change just the icon.', iconOnly:'Icon Only', iconAndTheme:'Change Theme',
   fRepT:'Goal Report', fRepD:'Progress chart, goal date and milestones', repRow:'View Goal Report',
   pvRep:'See your progress on a chart,\nwith an estimated goal date and milestones.',
   pvMs:'Break a big goal into smaller steps.\nTrack each one on the goal chart.', pvIcon:'Match your Home Screen icon to your theme.\nChoose from six.',
@@ -787,7 +791,7 @@ en:{
   widgetRow:'Home Screen widget', widgetHelp:'1. Touch and hold an empty area of the Home Screen.\n2. Tap Edit > Add Widget in the top-left corner.\n3. Find Weighly and choose the small or medium widget.',
   iconRow:'App icon', licRow:'Open Source Licenses', licIntro:'Weighly uses the IBM Plex Sans KR typeface, licensed under the SIL Open Font License 1.1.',
   bioRow:n=>`Unlock with ${n}`, bioNone:'Not available on this device.', bioNeedLock:'Turn on App Lock first.', bioReason:'Unlock Weighly.',
-  remindSub:'A nudge to log at the time you choose.', remindEdit:'Time and days', remindHelp:'You’ll get a reminder on the days and at the time you pick.', remindTime:'Time', remindDays:'Days', remindNoDay:'Pick at least one day.',
+  remindSub:'A nudge to log at the time you choose.', remindEdit:'Time and days', remindHelp:'Get a reminder on the days and at the time you pick.', remindTime:'Time', remindDays:'Days', remindNoDay:'Pick at least one day.',
   remindBody:'Time to log today’s weight.', remindDenied:'Notifications are off.', remindDeniedB:'Allow them in Settings > Weighly > Notifications.', wdShort:'Sun,Mon,Tue,Wed,Thu,Fri,Sat', everyDay:'Every day', weekdays:'Weekdays', weekends:'Weekends',
   later:'Coming in the iPhone app version.', notif:'Reminders', notifRow:'Weigh-in reminder',
   display:'Display', secEntries:'Logging', secRegion:'Language & Region', language:'Language', unit:'Units', weekStart:'Week starts\u00a0on', dateFmt:'Date format', df_ymd:'Y.M.D', df_mdy:'M/D/Y', df_dmy:'D/M/Y', sun:'Sunday', mon:'Monday',
@@ -796,7 +800,7 @@ en:{
   backupNote:'Entries stay on this device. Back up before switching.',
   pinNew:'New 4-digit passcode', pinAgain:'Enter it again.', pinMismatch:'Passcodes don’t match.\nTry again.',
   pinEnter:'Enter your passcode.', pinWrong:'Wrong passcode.',
-  pinWarn:'If you forget your passcode, you won’t be able to open the app.\nPlease make a backup first.', lockOffQ:'Turn off app lock?', turnOff:'Turn Off', lockOn:'App lock is on.',
+  pinWarn:'If you forget your passcode, you won’t be able to open the app.\nMake a backup first.', lockOffQ:'Turn off app lock?', turnOff:'Turn Off', lockOn:'App lock is on.',
   exportTitle:'Backup file created', exportText:'Check the Downloads folder in the Files app.', exMore:'Can’t find the file?', exHelp:'Copy the text below and keep it in Notes. Paste it into Restore Backup to bring your entries back.', csvHelp:'Copy the text below and paste it into Excel.',
   copy:'Copy', copied:'Copied.', copyFail:'Couldn’t copy. Press and hold the text to copy it manually.',
   importTitle:'Restore backup', importText:'Choose a backup file, or paste the backup text.', chooseFile:'Choose file',
@@ -1002,8 +1006,14 @@ function openSheet(html, onMount){
   layer.innerHTML = `<div class="scrim" data-act="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true"><div class="zw sz">${html}</div></div>`;
   layer.hidden = false;
   if (onMount) onMount(layer.querySelector('.sheet'));
+  squeezeGoal(layer.querySelector('.sheet'));
   lockIfFits(layer.querySelector('.sheet'));
 }
+/* Bottom sheets never scroll (Tae): if the goal form is taller than the screen, only its gaps get smaller, step by step,
+   never the text or boxes. On a tall phone it keeps the full 25 / 15 spacing. */
+function squeezeGoal(sh){ const f = sh && sh.querySelector('#goalForm'); if (!f) return;
+  const chips = f.querySelector('.qchips');
+  for (const g of [25, 20, 15]) { f.style.gap = g + 'px'; if (chips) chips.style.padding = g + 'px 0'; if (sh.scrollHeight <= sh.clientHeight) break; } }
 let shDrag = null, shNoClick = false;
 document.addEventListener('pointerdown', e => {
   const sh = e.target.closest && e.target.closest('.sheet'); if (!sh) return;
@@ -1427,10 +1437,10 @@ function vArchive(tabs){
   const sec = (title, html) => html ? `<span class="stitle">${title}</span>${html}` : '';
   return `
   <div class="top">${tabs}<button class="pill" data-act="newRange">${svg('plus')}${t('saveRange')}</button></div>
-  <div class="subhd"><p class="small" style="margin:0 4px">${t('archiveHint')}</p></div>
+  <div class="subhd"><p class="small big15" style="margin:0 4px">${t('archiveHint')}</p></div>
   ${sec(t('secLive'), live)}${sec(t('secGoals'), goals)}${sec(t('secPeriods'), periods)}
   ${!live && !goals && !periods ? `<p class="empty">${t('archiveEmpty')}</p>` : ''}
-  ${live || goals || periods ? `<span class="small" style="padding:0 4px;text-align:center">${t('cardHint')}</span>` : ''}`;
+  ${live || goals || periods ? `<span class="small big15" style="padding:0 4px;text-align:center">${t('cardHint')}</span>` : ''}`;
 }
 
 function vSet(){
@@ -1456,8 +1466,8 @@ function vSet(){
   <span class="stitle">${t('display')}</span>
   <div class="group">
     <div class="srow${tRow}"><span>${t('theme')}</span><div class="seg eq" style="width:180px">${segBtn('theme','auto',st.theme || 'auto',t('thAuto'))}${segBtn('theme','light',st.theme,t('thLight'))}${segBtn('theme','dark',st.theme,t('thDark'))}</div></div>
-    <div class="srow${lRow}"><span class="sublbl">${t('lightStyle')}</span><div class="seg eq" style="width:180px">${segBtn('lstyle','a',st.lightStyle || 'a',t('lsA'))}${segBtn('lstyle','b',st.lightStyle,t('lsB'))}</div></div>
-    <div class="srow${dRow}"><span class="sublbl">${t('darkStyle')}</span><div class="seg eq" style="width:180px">${segBtn('dstyle','b',st.darkStyle || 'b',t('dsB'))}${segBtn('dstyle','a',st.darkStyle,t('dsA'))}</div></div>
+    <div class="srow${lRow}"><span class="sublbl" data-short="${t('thLight')}">${t('lightStyle')}</span><div class="seg eq" style="width:180px">${segBtn('lstyle','a',st.lightStyle || 'a',t('lsA'))}${segBtn('lstyle','b',st.lightStyle,t('lsB'))}</div></div>
+    <div class="srow${dRow}"><span class="sublbl" data-short="${t('thDark')}">${t('darkStyle')}</span><div class="seg eq" style="width:180px">${segBtn('dstyle','b',st.darkStyle || 'b',t('dsB'))}${segBtn('dstyle','a',st.darkStyle,t('dsA'))}</div></div>
     <div class="srow${mRow}"><span class="sublbl lblrow">${t('moodStyle')}${badge()}</span><div class="seg eq" style="width:180px">${segBtn('mood','c',md ? st.mood : null,t('dsC'))}${segBtn('mood','d',md ? st.mood : null,t('dsD'))}</div></div>
     <div class="srow"><span>${t('fontSize')}</span><div class="seg eq" style="width:180px">${segBtn('fs','m',st.fs || 'm',t('fsM'))}${segBtn('fs','l',st.fs,t('fsL'))}</div></div>
   </div>
@@ -1557,13 +1567,18 @@ function render(keepScroll){
   const tabs = [['home','tabHome','home'],['cal','tabCal','cal'],['list','tabList','list'],['chart','tabChart','chart'],['set','tabSet','set']];
   tabbar.innerHTML = tabs.map(([id, lab, ic]) => `<button class="tab" data-act="tab" data-v="${id}" ${UI.tab === id ? 'aria-current="page"' : ''}>${svg(ic)}${t(lab)}</button>`).join('');
   tabbar.setAttribute('aria-label', L() === 'en' ? 'Menu' : '메뉴');
-  if (keepScroll) view.scrollTop = y; else view.scrollTop = 0;
+  if (keepScroll) view.scrollTop = y; else { view.scrollTop = 0; UI.anchor = null; }
   fitSubLabels();
-  fitScreen(); secGaps(); try { document.fonts.ready.then(secGaps); } catch(_) {}
+  fitScreen(); secGaps(); try { document.fonts.ready.then(() => { secGaps(); if (UI.tab === 'set') keepAnchor(); }); } catch(_) {}
   lockIfFits(view);
   if (keepScroll) view.scrollTop = y;
+  if (UI.tab === 'set') { keepAnchor(); try { document.fonts.ready.then(keepAnchor); } catch(_) {} }
   maybeTip();
 }
+/* A settings row is found again after a redraw by what it does: its first data-act (+ data-v) inside. */
+function anchorSel(r){ const b = r.matches('[data-act]') ? r : r.querySelector('[data-act]'); if (!b) return null; return `[data-act="${b.dataset.act}"]` + (b.dataset.v != null ? `[data-v="${b.dataset.v}"]` : ''); }
+function keepAnchor(){ const A = UI.anchor; if (!A || !A.sel) return; const b = view.querySelector(A.sel); if (!b) return; const r = b.closest('.srow') || b;
+  const d = r.getBoundingClientRect().top - A.top; if (Math.abs(d) > 0.5) view.scrollTop += d; }
 /* Change tab, graph: render once with no extra height (the baseline), then grow the card so the space under the stats
    row matches the space above it (A = B = C): up to 12 more above the period buttons, the rest to the plot.
    Always starting from the baseline gives the same result on first open and after switching periods. */
@@ -1645,7 +1660,9 @@ function fitSubLabels(){
     while (fs > 9 && bs.some(b => b.scrollWidth > b.clientWidth + 0.5)) { fs -= 0.5; bs.forEach(b => b.style.fontSize = fs + 'px'); } });
   /* Other setting labels that wrap break after the first word ("Week / starts on"), never leaving one word alone below. */
   view.querySelectorAll('.srow > span:first-child:not(.sublbl)').forEach(l => { if (l.children.length || lines(l) < 2) return; const w = l.textContent.trim().split(' '); if (w.length > 2) l.innerHTML = esc(w[0]) + '<br>' + esc(w.slice(1).join(' ')); });
-  if (ls.some(l => lines(l) > 1)) ls.forEach(l => { const w = l.textContent.split(' '); if (w.length > 1) l.innerHTML = w[0] + '<br>' + w.slice(1).join(' '); });
+  /* Sub-labels never wrap: if one would, all of them drop "style" (Light / Dark) and stay on one line (2026.12.17 Tae). */
+  ls.forEach(l => l.style.whiteSpace = 'nowrap');
+  if (ls.some(l => l.scrollWidth > l.clientWidth + 0.5)) ls.forEach(l => { if (l.dataset.short) l.textContent = l.dataset.short; });
 }
 addEventListener('resize', () => { if (UI.tab === 'set') render(true); });
 
@@ -1684,8 +1701,8 @@ function openRecord(k, mode){
     <div class="fields">
       <div class="frow"><label for="rDate">${t('date')}</label>
         ${ed ? `<span class="din num" style="display:flex;align-items:center">${fullDate(k)}</span>` : dateField('rDate', k, `data-max="${tk}"`)}</div>
-      <div style="display:flex;flex-direction:column;border-bottom:1px solid var(--line2);padding:6px 0 12px">
-        <div class="frow" style="border:0;min-height:52px"><label for="rW">${t('weight')}</label>
+      <div style="display:flex;flex-direction:column;border-bottom:1px solid var(--line2);padding:10px 0">
+        <div class="frow" style="border:0;padding:0"><label for="rW">${t('weight')}</label>
           <div class="unitin"><button type="button" class="nclr" tabindex="-1" aria-label="${t('clear')}">${svg('x')}</button><input class="nin main num" id="rW" maxlength="5" inputmode="decimal" autocomplete="off" placeholder="${ph}" value="${val(r.w)}"><span>${U()}</span></div></div>
         <p class="small" style="margin:10px 0 0">${t('sameTime')}</p>
       </div>
@@ -1693,11 +1710,11 @@ function openRecord(k, mode){
         <div class="unitin"><button type="button" class="nclr" tabindex="-1" aria-label="${t('clear')}">${svg('x')}</button><input class="nin num" id="rF" maxlength="4" inputmode="decimal" autocomplete="off" placeholder="–" value="${r.f == null ? '' : r.f.toFixed(1)}"><span>%</span></div></div>
       <div class="frow"><label for="rM" style="white-space:nowrap">${t('muscle')} <span class="opt">${t('optional')}</span></label>
         <div class="unitin"><button type="button" class="nclr" tabindex="-1" aria-label="${t('clear')}">${svg('x')}</button><input class="nin num" id="rM" maxlength="5" inputmode="decimal" autocomplete="off" placeholder="–" value="${val(r.m)}"><span>${U()}</span></div></div>`}
-      <div style="display:flex;flex-direction:column;gap:6px;padding-top:12px">
+      <div style="display:flex;flex-direction:column;gap:6px;padding-top:10px">
         <div style="display:flex;align-items:center;gap:10px"><label for="rMemo" style="flex:none;width:65px;font-size:15px;color:var(--sub);line-height:45px">${t('memo')}</label>
           <input class="tin" id="rMemo" maxlength="40" placeholder="${t('memoPh')}" value="${esc(r.memo || '')}">
           <button type="button" class="flagbtn" id="rFlag" data-act="flagTog" aria-pressed="${!!r.flag}" aria-label="${t('flagLabel')}">${svg('star')}</button></div>
-        <span class="small flaghint" style="margin-top:4px">${t('flagHint')}</span>
+        <span class="small flaghint" style="margin-top:9px">${t('flagHint')}</span>
       </div>
     </div>
     <p class="small rhint" style="margin:0;text-align:center">${t('ruleHint')}</p>
@@ -1755,15 +1772,14 @@ function openGoal(){
       <div class="frow"><label for="gT">${t('targetW')}</label><div class="unitin"><input class="nin num" id="gT" maxlength="5" inputmode="decimal" autocomplete="off" placeholder="${toU(w0 - 3).toFixed(1)}" value="${g ? toU(g.target).toFixed(1) : ''}"><span>${U()}</span></div></div>
       <div class="frow"><label for="gS">${t('startDate')}</label>${dateField('gS', s0, `data-max="${tk}"`)}</div>
       <div class="frow"><label for="gW" style="white-space:nowrap">${t('startW')}</label><div style="display:flex;align-items:center;gap:8px"><button type="button" class="qchip" style="padding:0 12px" data-act="gLoadW">${t('loadRec')}</button><div class="unitin"><input class="nin num" id="gW" maxlength="5" inputmode="decimal" autocomplete="off" value="${toU(w0).toFixed(1)}"><span>${U()}</span></div></div></div>
-      <div class="frow" style="border-bottom:0"><label for="gE">${t('endDate')} <span class="opt">${t('optional')}</span></label>${dateField('gE', g ? (g.end || '') : '', `data-min="${addDays(tk, 1)}"`)}</div>
+      <div class="frow" style="border-bottom:0;padding-bottom:0"><label for="gE">${t('endDate')} <span class="opt">${t('optional')}</span></label>${dateField('gE', g ? (g.end || '') : '', `data-min="${addDays(tk, 1)}"`)}</div>
       <div class="qchips">${quick}</div>
     </div>
     <p class="warn" id="gWarn" hidden></p>
-    <p class="small" style="margin:0">${t('paceNote')}<br>${t('paceSrc')}</p>
+    <p class="small" style="margin:0">${t(L() === 'en' ? 'paceNote' : 'paceShort')}<br>${t('paceSrc')}</p>
     <p class="err" id="gErr" hidden></p>
-    <button class="primary" type="submit">${t('save')}</button>
     ${g && !isPlus() ? `<button type="button" class="srow" data-act="preview" data-v="report" style="background:var(--bg);border-radius:12px;padding:0 15px"><span class="lblrow">${t('repRow')}${badge()}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>` : ''}
-    ${g ? `<button type="button" class="textbtn danger" style="font-size:18px" data-act="removeGoal">${t('removeGoal')}</button>` : ''}
+    <div style="display:flex;gap:10px"><button class="secondary solid" type="submit">${t('save')}</button>${g ? `<button type="button" class="secondary danger" data-act="removeGoal">${t('del')}</button>` : ''}</div>
   </form>`, sh => {
     const gW = sh.querySelector('#gW');
     const upd = () => {
@@ -1889,10 +1905,10 @@ function exportCSV(){
   try { const blob = new Blob(['\ufeff' + csv], { type:'text/csv;charset=utf-8' }); const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'Weighly_' + fileDate() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch(e) {}
-  openSheet(`${sheetHead(t('csvTitle'))}<p class="small" style="margin:0">${t('exportText')}</p>
+  openSheet(`${sheetHead(t('csvTitle'))}<p class="small big15" style="margin:0">${t('exportText')}</p>
     <button class="primary" data-act="closeSheet">${t('ok')}</button>
     <button class="textbtn" data-act="exMore" style="align-self:center">${t('exMore')}</button>
-    <div id="exBox" hidden style="display:flex;flex-direction:column;gap:10px"><p class="small" style="margin:0">${t('csvHelp')}</p>
+    <div id="exBox" hidden style="display:flex;flex-direction:column;gap:10px"><p class="small big15" style="margin:0">${t('csvHelp')}</p>
     <textarea id="exTxt" readonly aria-label="${t('csvTitle')}">${esc(csv)}</textarea>
     <button class="primary" data-act="copyEx">${t('copy')}</button></div>`);
 }
@@ -1974,9 +1990,19 @@ function openPrivacy(){ const u = 'https://euntaestudio.github.io/Weighly/privac
 function mailURL(){ return `mailto:${t('contactAddr')}?subject=${encodeURIComponent('[Weighly] ' + t('contact'))}&body=${encodeURIComponent(mailBody())}`; }
 function mailBody(){ const d = UI.dev, os = (navigator.userAgent.match(/OS (\d+)_(\d+)/) || []);
   const dev = d && d.model ? d.model : (navigator.userAgent.match(/(iPhone|iPad|Android)[^;)]*/) || [''])[0], osv = d && d.os ? d.os : (os[1] ? os[1] + '.' + os[2] : '');
-  return '\n\n—\nWeighly ver ' + APP_VER + ' · ' + dev + (osv ? ' · iOS ' + osv : '') + ' · ' + (L() === 'en' ? 'English' : '한국어'); }
-function openContact(){ openSheet(`${sheetHead(t('contact'))}<p class="sub" style="margin:0">${t('contactBody')}</p>
-  <div class="card" style="background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px"><span id="ctAddr" style="user-select:all;-webkit-user-select:all;word-break:break-all;min-width:0">${esc(t('contactAddr'))}</span><button class="pill" data-act="copyAddr">${t('copy')}</button></div>
+  const nm = IPHONES[dev] ? IPHONES[dev] + ' (' + dev + ')' : dev, en = L() === 'en';
+  /* A small form: the person writes under the first line; the app fills in one fact per line below the rule (2026.12.17 Tae). */
+  const rows = en ? [['App version', 'Weighly ver ' + APP_VER], ['Device', nm], ['iOS version', osv], ['App language', 'English']]
+                  : [['앱 버전', 'Weighly ver ' + APP_VER], ['휴대폰 기종', nm], ['iOS 버전', osv], ['앱 언어', '한국어']];
+  return (en ? 'Message:' : '문의 내용:') + '\n\n\n\n—\n' + rows.filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n'); }
+const IPHONES = { 'iPhone13,1':'iPhone 12 mini', 'iPhone13,2':'iPhone 12', 'iPhone13,3':'iPhone 12 Pro', 'iPhone13,4':'iPhone 12 Pro Max',
+  'iPhone14,4':'iPhone 13 mini', 'iPhone14,5':'iPhone 13', 'iPhone14,2':'iPhone 13 Pro', 'iPhone14,3':'iPhone 13 Pro Max', 'iPhone14,6':'iPhone SE (3rd generation)',
+  'iPhone14,7':'iPhone 14', 'iPhone14,8':'iPhone 14 Plus', 'iPhone15,2':'iPhone 14 Pro', 'iPhone15,3':'iPhone 14 Pro Max',
+  'iPhone15,4':'iPhone 15', 'iPhone15,5':'iPhone 15 Plus', 'iPhone16,1':'iPhone 15 Pro', 'iPhone16,2':'iPhone 15 Pro Max',
+  'iPhone17,1':'iPhone 16 Pro', 'iPhone17,2':'iPhone 16 Pro Max', 'iPhone17,3':'iPhone 16', 'iPhone17,4':'iPhone 16 Plus', 'iPhone17,5':'iPhone 16e',
+  'iPhone18,1':'iPhone 17 Pro', 'iPhone18,2':'iPhone 17 Pro Max', 'iPhone18,3':'iPhone 17', 'iPhone18,4':'iPhone Air', 'iPhone18,5':'iPhone 17e' };
+function openContact(){ openSheet(`${sheetHead(t('contact'))}<p class="sub" style="margin:0 0 10px">${t('contactBody')}</p>
+  <div class="card" style="margin-bottom:10px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px"><span id="ctAddr" style="user-select:all;-webkit-user-select:all;word-break:break-all;min-width:0">${esc(t('contactAddr'))}</span><button class="pill" data-act="copyAddr">${t('copy')}</button></div>
   ${NATIVE ? `<button class="primary" data-act="mailNative">${t('sendMail')}</button>` : `<a class="primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${mailURL()}">${t('sendMail')}</a>`}`); }
 
 /* ---------- month picker ---------- */
@@ -2011,15 +2037,15 @@ function exportBackup(){
   try { const blob = new Blob([data], { type:'application/json' }); const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'Weighly_backup_' + fileDate() + '.json'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch(e) {}
-  openSheet(`${sheetHead(t('exportTitle'))}<p class="small" style="margin:0">${t('exportText')}</p>
+  openSheet(`${sheetHead(t('exportTitle'))}<p class="small big15" style="margin:0">${t('exportText')}</p>
     <button class="primary" data-act="closeSheet">${t('ok')}</button>
     <button class="textbtn" data-act="exMore" style="align-self:center">${t('exMore')}</button>
-    <div id="exBox" hidden style="display:flex;flex-direction:column;gap:10px"><p class="small" style="margin:0">${t('exHelp')}</p>
+    <div id="exBox" hidden style="display:flex;flex-direction:column;gap:10px"><p class="small big15" style="margin:0">${t('exHelp')}</p>
     <textarea id="exTxt" readonly aria-label="${t('exportTitle')}">${esc(data)}</textarea>
     <button class="primary" data-act="copyEx">${t('copy')}</button></div>`);
 }
 function importBackup(){
-  openSheet(`${sheetHead(t('importTitle'))}<p class="small" style="margin:0">${t('importText')}</p>
+  openSheet(`${sheetHead(t('importTitle'))}<p class="sub" style="margin:0">${t('importText')}</p>
     <label class="secondary" style="display:flex;align-items:center;justify-content:center;cursor:pointer" for="imFile">${t('chooseFile')}</label>
     <input type="file" id="imFile" accept=".json,application/json,text/plain" hidden>
     <textarea id="imTxt" aria-label="${t('importTitle')}" placeholder="{ ... }"></textarea>
@@ -2079,6 +2105,8 @@ function closeSwipes(){}
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const a = el.dataset.act, v = el.dataset.v;
+  /* Remember where the tapped settings control sits on screen, so a redraw keeps it in the same place (2026.12.17 Tae). */
+  if (UI.tab === 'set' && view.contains(el)) { const r = el.closest('.srow') || el; UI.anchor = { sel: anchorSel(r), top: r.getBoundingClientRect().top }; }
   switch (a) {
     case 'tab': if (v !== UI.tab) { const d = new Date(); UI.calY = UI.listY = d.getFullYear(); UI.calM = UI.listM = d.getMonth(); UI.listN = 1; } UI.tab = v; closeSwipes(); render(); break;
     case 'toggleHide': S.settings.hideNum = !S.settings.hideNum; persist(); render(true); break;
@@ -2260,9 +2288,9 @@ function openPlus(){
     <h2 class="plush">Weighly<span class="pbadge big">PLUS</span></h2>
     <p class="plussub">${own ? t('plusOwnedSub') : t('plusSub')}</p>
     <div class="pfeat">${FEATS.map(([ic, a, b]) => `<div><i><svg viewBox="0 0 24 24">${FICON[ic]}</svg></i><span style="margin:0"><b>${t(a)}</b><span>${t(b)}</span></span></div>`).join('')}</div>
-    ${own ? `<div class="plusown"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${t('plusInUse')}</div><button class="textlink" style="visibility:hidden" tabindex="-1">${t('plusRestore')}</button>`
-      : `<button class="primary pbuy plusbtn" data-act="plusBuy">${buyLabel()}</button><button class="textlink" data-act="plusRestore">${t('plusRestore')}</button>`}
-    <p class="plusfoot">${t('plusFoot')}</p>
+    <p class="plusfoot${own ? ' mid' : ''}">${t('plusFoot')}</p>
+    ${own ? `<div class="plusown"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${t('plusInUse')}</div>`
+      : `<button class="textlink" data-act="plusRestore">${t('plusRestore')}</button><button class="primary pbuy plusbtn" data-act="plusBuy">${buyLabel()}</button>`}
     `,
     sh => { sh.classList.add('plussheet'); sh.classList.remove('nopan'); });
 }
@@ -2340,8 +2368,18 @@ function openIconPicker(){
   const cur = UI.icon || 'sage';
   openSheet(`${sheetHead(t('iconRow'))}<div class="icgrid" style="margin:10px 0 10px">${Object.keys(ICONS).map(i => `<button data-act="iconPick" data-v="${i}" aria-pressed="${i === cur}">${iconImg(i)}<span>${t(ICONS[i].lbl)}</span></button>`).join('')}</div>`);
 }
-function iconPick(k){ const n = nativePlugin('Native'); if (!n || !ICONS[k]) return;
-  n.iconSet({ name:ICONS[k].native }).then(d => { if (d && d.ok) { UI.icon = k; render(true); openIconPicker(); } }).catch(() => {}); }
+/* Each icon's matching app theme. Picking an icon asks once whether the app theme should follow (2026.12.17 Tae). */
+const ICON_THEME = { sage:{ theme:'light', lightStyle:'a' }, stone:{ theme:'light', lightStyle:'b' }, amber:{ theme:'dark', darkStyle:'b' },
+  graphite:{ theme:'dark', darkStyle:'a' }, forest:{ mood:'c' }, mocha:{ mood:'d' } };
+function themeIs(m){ const st = S.settings; if (m.mood) return st.mood === m.mood; if (st.mood) return false;
+  return st.theme === m.theme && (m.lightStyle ? (st.lightStyle || 'a') === m.lightStyle : (st.darkStyle || 'b') === m.darkStyle); }
+function iconPick(k){ const n = nativePlugin('Native'); if (!n || !ICONS[k] || k === UI.icon) return;
+  const go = withTheme => { if (withTheme) { const m = ICON_THEME[k], st = S.settings;
+      if (m.mood) st.mood = m.mood; else { st.mood = null; st.theme = m.theme; if (m.lightStyle) st.lightStyle = m.lightStyle; if (m.darkStyle) st.darkStyle = m.darkStyle; }
+      persist(); }
+    n.iconSet({ name:ICONS[k].native }).then(d => { if (d && d.ok) { UI.icon = k; render(true); openIconPicker(); } else if (withTheme) { render(true); openIconPicker(); } }).catch(() => {}); };
+  if (themeIs(ICON_THEME[k])) { go(false); return; }
+  dialog(t('iconThemeQ', t(ICONS[k].lbl)), t('iconThemeSub'), [{ label:t('iconOnly'), fn:() => go(false) }, { label:t('iconAndTheme'), kind:'go', fn:() => go(true) }]); }
 function openLicenses(){
   openSheet(`${sheetHead(t('licRow'))}<p class="pvdesc">${t('licIntro')}</p><pre class="licpre" id="licTxt">IBM Plex Sans KR · Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"</pre>`);
   fetch('OFL.txt').then(r => r.ok ? r.text() : '').then(tx => { const el = document.getElementById('licTxt'); if (el && tx) el.textContent = tx; lockIfFits(layer.querySelector('.sheet')); }).catch(() => {});
@@ -2375,11 +2413,11 @@ function openRemind(){ const r = rem(); UI.remDraft = { h:r.h, m:Math.round(r.m 
   const order = S.settings.weekStart === 1 ? [1,2,3,4,5,6,0] : [0,1,2,3,4,5,6], names = t('wdShort').split(','), en = L() === 'en';
   const col = (k, items) => `<div class="whcol" data-k="${k}">${items.map((x, i) => `<button type="button" data-act="whPick" data-i="${i}" class="num">${x}</button>`).join('')}</div>`;
   const ap = col('ap', en ? ['AM','PM'] : ['오전','오후']), hh = col('h', [1,2,3,4,5,6,7,8,9,10,11,12]), mm = col('m', Array.from({length:12}, (_, i) => String(i * 5).padStart(2, '0')));
-  openSheet(`${sheetHead(t('notifRow'))}<p class="small" style="margin:0">${t('remindHelp')}</p>
-    <span class="flabel">${t('remindTime')}</span>
+  openSheet(`${sheetHead(t('notifRow'))}<p class="sub" style="margin:0">${t('remindHelp')}</p>
+    <span class="flabel" style="margin-top:14px">${t('remindTime')}</span>
     <div class="whl" id="remWheel"><i class="whband"></i>${en ? hh + mm + ap : ap + hh + mm}</div>
-    <span class="flabel" style="margin-top:20px">${t('remindDays')}</span>
-    <div class="daypick" id="remDays">${order.map(i => `<button type="button" data-act="remDay" data-v="${i}" aria-pressed="${r.days.includes(i)}">${names[i]}</button>`).join('')}</div>
+    <span class="flabel" style="margin-top:14px">${t('remindDays')}</span>
+    <div class="daypick" id="remDays" style="margin-bottom:-6px">${order.map(i => `<button type="button" data-act="remDay" data-v="${i}" aria-pressed="${r.days.includes(i)}">${names[i]}</button>`).join('')}</div>
     <p class="err" id="remErr" hidden></p>
     <button class="primary" data-act="remSave" style="margin-top:20px">${t('save')}</button>`, sh => {
       const d = UI.remDraft, idx = { ap:d.h < 12 ? 0 : 1, h:(d.h % 12 || 12) - 1, m:d.m / 5 };
