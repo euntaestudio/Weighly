@@ -570,8 +570,8 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .plustop .xbtn{width:45px;height:45px;border-radius:22.5px;background:var(--bg)}
 .plush{display:flex;align-items:center;margin:5px 0 0;font-size:25px;font-weight:700}
 .plussub{margin:10px 0 0;font-size:15px;color:var(--sub)}
-.pfeat{flex:1 0 auto;display:flex;flex-direction:column;margin-top:15px;background:var(--bg);border-radius:16px}
-.pfeat > div{flex:1 0 auto;display:flex;align-items:center;gap:15px;padding:10px 20px;border-top:1px solid var(--line2);min-height:72px;box-sizing:border-box}
+.pfeat{flex:0 0 auto;display:flex;flex-direction:column;margin-top:15px;background:var(--bg);border-radius:16px}
+.pfeat > div{flex:0 0 auto;display:flex;align-items:center;gap:15px;padding:10px 20px;border-top:1px solid var(--line2);height:90px;box-sizing:border-box}
 .pfeat > div:first-child{border-top:0}
 .pfeat i{flex:none;width:40px;height:40px;border-radius:20px;background:var(--accentSoft);color:var(--accent);display:flex;align-items:center;justify-content:center}
 .pfeat i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -581,7 +581,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .pfeat span span span{display:inline;margin:0;font-size:inherit;color:inherit}
 .plusbtn{margin-top:20px}
 .primary.pbuy{background:var(--accent);color:var(--onAccent)}
-.plusown{margin-top:20px;height:50px;border-radius:25px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-weight:600}
+.plusown{margin-top:20px;height:56px;box-sizing:border-box;border-radius:25px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-weight:600}
 .plusown svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .plusfoot{margin:10px 0 0;text-align:center;font-size:12px;color:var(--sub)}
 .textlink{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:13px;padding:10px;align-self:center}
@@ -632,7 +632,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.82';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.83';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도가 이어지면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -1547,6 +1547,9 @@ function applyTheme(){
 }
 function render(keepScroll){
   const y = view.scrollTop;
+  /* Settings: changing an option (language, theme, …) redraws the screen; stay where the person was (2026.12.17 Tae). */
+  if (UI.tab === 'set' && UI.lastTab === 'set') keepScroll = true;
+  UI.lastTab = UI.tab;
   CHARTS = {};
   document.documentElement.lang = L();
   applyTheme();
@@ -1558,6 +1561,7 @@ function render(keepScroll){
   fitSubLabels();
   fitScreen(); secGaps(); try { document.fonts.ready.then(secGaps); } catch(_) {}
   lockIfFits(view);
+  if (keepScroll) view.scrollTop = y;
   maybeTip();
 }
 /* Change tab, graph: render once with no extra height (the baseline), then grow the card so the space under the stats
