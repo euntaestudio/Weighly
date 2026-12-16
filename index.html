@@ -573,6 +573,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .pfeat b{display:block;font-size:15px;font-weight:700}
 .pfeat span{display:block;font-size:13px;color:var(--sub);margin-top:2px}
 .pfeat > div > span{flex:1;min-width:0;margin:0;color:var(--fg)}
+.pfeat span span{display:inline;margin:0;font-size:inherit;color:inherit}
 .plusbtn{margin-top:30px}
 .primary.pbuy{background:var(--accent);color:var(--onAccent)}
 .plusown{margin-top:30px;height:50px;border-radius:25px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-weight:600}
@@ -626,7 +627,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.78';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.79';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도가 이어지면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -677,7 +678,7 @@ ko:{
   settings:'설정', security:'보안', appLock:'앱 잠금', changePin:'비밀번호 변경', faceId:'Face ID / 지문으로 열기',
   plusInUse:'사용 중', plusSub:'한 번 구매로 계속 사용해요. 구독이 아니에요.', plusOwnedSub:'Weighly Plus를 사용하고 있어요.',
   plusBuy:p=>`${p}에 Weighly Plus 구매하기`, plusBuyNP:'Weighly Plus 구매하기', plusRestore:'구매 복원', plusFoot:'앞으로 추가될 Plus 기능도 추가 요금 없이 사용할 수 있어요.',
-  plusAll:'Plus 기능 모두 보기', plusErr:'구매를 진행하지 못했어요. 잠시 뒤 다시 시도해 주세요.', plusPending:'구매 승인을 기다리고 있어요.',
+  plusAll:'Plus 기능 모두 보기', plusErrT:'구매하지 못했어요', plusErr:'잠시 뒤 다시 시도해 주세요.', plusPending:'구매 승인을 기다리고 있어요.',
   plusRestored:'구매를 복원했어요.', plusNone:'복원할 구매가 없어요.', plusTestLbl:'시험용 빌드', plusTestOff:'안 산 상태', plusTestOn:'산 상태',
   fWidgetT:'홈 화면 위젯', fWidgetD:'몸무게와 4주 흐름을 한눈에', fFcT:'목표 달성 예상일', fFcD:'지금 흐름으로 계산한 참고용 날짜',
   fMsT:'중간 목표', fMsD:'큰 목표를 작은 단계로 나눠 가기', fIconT:'앱 아이콘 바꾸기', fIconD:'테마에 맞춘 아이콘 6가지', fMoodT:'무드 테마', fMoodD:'포레스트·모카, 그리고 앞으로 나올 테마까지',
@@ -766,7 +767,7 @@ en:{
   settings:'Settings', security:'Security', appLock:'App lock', changePin:'Change passcode', faceId:'Unlock with Face\u00a0ID\u00a0/ Touch\u00a0ID',
   plusInUse:'In Use', plusSub:'One purchase, yours to keep. Not a subscription.', plusOwnedSub:'You’re using Weighly Plus.',
   plusBuy:p=>`Get Weighly Plus for ${p}`, plusBuyNP:'Get Weighly Plus', plusRestore:'Restore Purchase', plusFoot:'Future Plus features are included at no extra cost.',
-  plusAll:'See All Plus Features', plusErr:'Couldn’t complete the purchase. Please try again later.', plusPending:'Waiting for purchase approval.',
+  plusAll:'See All Plus Features', plusErrT:'Purchase Not Completed', plusErr:'Please try again later.', plusPending:'Waiting for purchase approval.',
   plusRestored:'Purchase restored.', plusNone:'No purchase to restore.', plusTestLbl:'Test build', plusTestOff:'Not bought', plusTestOn:'Bought',
   fWidgetT:'Home Screen Widgets', fWidgetD:'Your weight and 4-week trend at a glance', fFcT:'Goal Date Estimate', fFcD:'A rough date based on your current pace',
   fMsT:'Milestones', fMsD:'Break a big goal into smaller steps', fIconT:'App Icons', fIconD:'Six icons to match your theme', fMoodT:'Mood Themes', fMoodD:'Forest, Mocha and themes to come',
@@ -2229,7 +2230,7 @@ const FICON = {
   widget:'<rect x="4" y="4" width="16" height="16" rx="4"/><rect x="8" y="8" width="5" height="5" rx="1.2"/>',
   fc:'<rect x="4" y="6" width="16" height="14" rx="3"/><path d="M4 10.5h16M9 4v4M15 4v4"/>',
   ms:'<path d="M7 20V5M7 5h10l-2.5 3.5L17 12H7"/>',
-  icon:'<rect x="5" y="5" width="14" height="14" rx="4"/><rect x="8.5" y="7.5" width="7" height="3.5" rx="1"/><rect x="8.5" y="13" width="2.6" height="3.5" rx="1.2"/><rect x="12.9" y="13" width="2.6" height="3.5" rx="1.2"/>',
+  icon:'<rect x="2.5" y="2.5" width="19" height="19" rx="5"/><rect x="7" y="6" width="10" height="4.5" rx="1.2"/><rect x="7" y="13" width="3.6" height="5" rx="1.6"/><rect x="13.4" y="13" width="3.6" height="5" rx="1.6"/>',
   mood:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/>' };
 const FEATS = [['widget','fWidgetT','fWidgetD'], ['fc','fFcT','fFcD'], ['ms','fMsT','fMsD'], ['icon','fIconT','fIconD'], ['mood','fMoodT','fMoodD']];
 const priceTxt = p => L() === 'ko' && /^₩\s?[\d,]+$/.test(p) ? p.replace(/^₩\s?/, '') + '원' : p;
@@ -2268,10 +2269,13 @@ function wMini(){
   return `<div class="wprev"><div style="width:144px;height:144px"><div style="${sc(.85)}">${small}</div></div><span class="cap">${t('pvSmall')}</span>
     <div style="width:289px;height:144px;margin-top:6px"><div style="${sc(.85)}">${medium}</div></div><span class="cap">${t('pvMedium')}</span></div>`;
 }
+const MOODW = [63.4,63.6,63.3,63.4,63.1,63.0,63.3,63.1,62.9,63.0,62.7,62.8,63.0,62.7,62.6,62.7,62.4,62.5,62.3,62.5,62.4,62.2,62.3,62.1];
+const MOODY = v => 46 + (63.7 - v) / (63.7 - 62.0) * 54;
+const MOODPTS = MOODW.map((v, i) => `${(12 + i * 136 / (MOODW.length - 1)).toFixed(1)},${MOODY(v).toFixed(1)}`).join(' '), MOODLAST = MOODY(MOODW[MOODW.length - 1]).toFixed(1);
 function moodMini(c, name){
   return `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1"><svg viewBox="0 0 160 195" style="width:100%;border-radius:14px;display:block"><rect width="160" height="195" fill="${c.bg}"/>
     <rect x="12" y="14" width="30" height="4" rx="2" fill="${c.sub}" opacity=".6"/><rect x="12" y="26" width="54" height="8" rx="4" fill="${c.fg}"/>
-    <polyline points="12,46 20,58 28,54 36,62 44,60 52,66 60,64 68,72 76,70 84,78 92,76 100,84 108,82 116,90 124,88 132,96 140,90 148,100" fill="none" stroke="${c.ac}" stroke-width="2" stroke-linejoin="round"/><circle cx="148" cy="100" r="3.5" fill="${c.ac}"/>
+    <polyline points="${MOODPTS}" fill="none" stroke="${c.ac}" stroke-width="2" stroke-linejoin="round"/><circle cx="148" cy="${MOODLAST}" r="3.5" fill="${c.ac}"/>
     <path d="M0 115H160M0 150H160" stroke="${c.line}"/><rect x="12" y="130" width="40" height="4" rx="2" fill="${c.sub}" opacity=".6"/><rect x="124" y="130" width="24" height="4" rx="2" fill="${c.ac}"/>
     <rect x="12" y="166" width="40" height="4" rx="2" fill="${c.sub}" opacity=".6"/><rect x="124" y="166" width="24" height="4" rx="2" fill="${c.ac}"/></svg><span class="small">${name}</span></div>`;
 }
@@ -2299,9 +2303,10 @@ function openPreview(k){
     <button class="primary pbuy" data-act="plusBuy" style="margin-top:30px">${buyLabel()}</button><button class="textlink" data-act="openPlus" style="margin-top:5px">${t('plusAll')}</button></div>`);
 }
 function plusBuy(){ const n = nativePlugin('Native'); if (!n) return;
-  n.plusBuy().then(d => { if (d && d.owned) { setPlus(true); openPlus(); } else if (d && d.pending) toast(t('plusPending')); else if (!(d && d.cancelled)) toast(t('plusErr')); }).catch(() => toast(t('plusErr'))); }
+  n.plusBuy().then(d => { if (d && d.owned) { setPlus(true); openPlus(); } else if (d && d.pending) toast(t('plusPending')); else if (!(d && d.cancelled)) plusFail(); }).catch(plusFail); }
+function plusFail(){ dialog(t('plusErrT'), t('plusErr'), [{label:t('ok'), kind:'go'}]); }
 function plusRestore(){ const n = nativePlugin('Native'); if (!n) return;
-  n.plusRestore().then(d => { if (d && d.owned) { setPlus(true); openPlus(); toast(t('plusRestored')); } else toast(t('plusNone')); }).catch(() => toast(t('plusErr'))); }
+  n.plusRestore().then(d => { if (d && d.owned) { setPlus(true); openPlus(); toast(t('plusRestored')); } else toast(t('plusNone')); }).catch(plusFail); }
 /* Test builds only (TestFlight, made with "plus_test"): switch between the bought and not-bought app without paying. */
 function plusSetTest(on){ try { localStorage.setItem('weighly.plusTestOn', on ? '1' : '0'); } catch(e) {} setPlus(on); openPlus(); }
 function openWidgetHelp(){
