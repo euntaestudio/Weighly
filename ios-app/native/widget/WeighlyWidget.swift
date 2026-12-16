@@ -2,6 +2,7 @@
 // Home Screen widgets (iOS 17+): small = latest weight + log today, medium = 4-week trend.
 // Layout follows the design team's final version (Weighly_status.md 4. 홈 화면 위젯, 2026.12.15).
 import SwiftUI
+import CoreText
 import WidgetKit
 import AppIntents
 
@@ -23,6 +24,15 @@ struct Snapshot: Codable {
 }
 
 // IBM Plex Sans KR (OFL 1.1), small subsets bundled with the widget (UIAppFonts)
+/// Distance from the text's start to the left edge of its first letter's ink (IBM Plex Sans KR).
+func inkLeft(_ s: String, _ size: CGFloat) -> CGFloat {
+    guard let ch = s.utf16.first else { return 0 }
+    let f = CTFontCreateWithName("IBMPlexSansKR" as CFString, size, nil)
+    var c = ch, gl: CGGlyph = 0
+    guard CTFontGetGlyphsForCharacters(f, &c, &gl, 1) else { return 0 }
+    var r = CGRect.zero; CTFontGetBoundingRectsForGlyphs(f, .horizontal, &gl, &r, 1)
+    return max(0, r.minX)
+}
 func plex(_ size: CGFloat, bold: Bool = false) -> Font { .custom(bold ? "IBMPlexSansKR-Bold" : "IBMPlexSansKR", fixedSize: size) }
 
 struct Entry: TimelineEntry { let date: Date; let data: Snapshot?; let hide: Bool }
@@ -234,7 +244,9 @@ struct MediumView: View {
                         .frame(width: 110, alignment: .leading).position(x: 20 + 55, y: 132.5)
                 }
                 if pts.count > 1 {
-                    let inner = gr.insetBy(dx: 3, dy: 3)
+                    // the line starts at the same x as the first digit of the start date below (ink, not text box; 2026.12.16 Tae)
+                    let lx = gr.minX + inkLeft(d?.start ?? "", 13)
+                    let inner = CGRect(x: lx, y: gr.minY + 3, width: gr.maxX - 3 - lx, height: gr.height - 6)
                     Spark(values: pts).stroke(c.accent, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
                         .frame(width: inner.width, height: inner.height).position(x: inner.midX, y: inner.midY)
                     let last = Spark.point(pts, pts.count - 1, in: CGRect(origin: .zero, size: inner.size))
