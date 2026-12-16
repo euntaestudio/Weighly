@@ -19,7 +19,11 @@ struct Snapshot: Codable {
     var points: [Double]?      // last 28 days, days without an entry carry the last weight
     var start: String?, end: String?
     var light: Palette?, dark: Palette?
+    var plus: Bool?            // widgets are a Weighly Plus feature; nil (older app) counts as open
 }
+
+// IBM Plex Sans KR (OFL 1.1), small subsets bundled with the widget (UIAppFonts)
+func plex(_ size: CGFloat, bold: Bool = false) -> Font { .custom(bold ? "IBMPlexSansKR-Bold" : "IBMPlexSansKR", fixedSize: size) }
 
 struct Entry: TimelineEntry { let date: Date; let data: Snapshot?; let hide: Bool }
 
@@ -166,8 +170,8 @@ struct WeightLine: View {
     let t: Texts; let c: Colors
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 3) {
-            Text(t.weight).font(.system(size: 25, weight: .bold)).monospacedDigit()
-            Text(t.unit).font(.system(size: 13))
+            Text(t.weight).font(plex(25, bold: true)).monospacedDigit()
+            Text(t.unit).font(plex(13))
         }.foregroundColor(c.fg).lineLimit(1)
     }
 }
@@ -184,11 +188,11 @@ struct SmallView: View {
                 // works with App Lock on too (2026.12.15 Tae): the eye alone decides whether the numbers show
                 Button(intent: ToggleHideIntent()) { EyeIcon(closed: e.hide, color: c.sub).frame(width: 22, height: 22) }
                     .buttonStyle(.plain).frame(width: 44, height: 44).contentShape(Rectangle()).position(x: w - 27, y: 27)
-                Text(t.label).font(.system(size: 13)).foregroundColor(c.sub).lineLimit(1).position(x: w / 2, y: 54.5)
+                Text(t.label).font(plex(13)).foregroundColor(c.sub).lineLimit(1).position(x: w / 2, y: 54.5)
                 WeightLine(t: t, c: c).position(x: w / 2, y: 93.75)
                 HStack(spacing: 8) {
                     Text(t.done ? (t.en ? "Logged today" : "오늘 기록 완료") : (t.en ? "Log today" : "오늘 기록하기"))
-                        .font(.system(size: 15, weight: .bold)).foregroundColor(c.fg).lineLimit(1).minimumScaleFactor(0.8)
+                        .font(plex(15, bold: true)).foregroundColor(c.fg).lineLimit(1).minimumScaleFactor(0.8)
                     ZStack {
                         Circle().fill(c.accent)
                         Image(systemName: t.done ? "checkmark" : "plus").font(.system(size: 12, weight: .heavy)).foregroundColor(c.onAccent)
@@ -208,9 +212,9 @@ struct MediumView: View {
             let w = g.size.width, gr = CGRect(x: w - 20 - 200, y: 45, width: 200, height: 70)
             ZStack(alignment: .topLeading) {
                 StarShape().fill(c.accent).frame(width: 20, height: 20).position(x: 27, y: 27)
-                Text(t.en ? "Last 4 weeks" : "최근 4주").font(.system(size: 13)).foregroundColor(c.sub)
+                Text(t.en ? "Last 4 weeks" : "최근 4주").font(plex(13)).foregroundColor(c.sub)
                     .frame(width: 200, alignment: .trailing).position(x: gr.midX, y: 27)
-                Text(t.label).font(.system(size: 13)).foregroundColor(c.sub).lineLimit(1).fixedSize()
+                Text(t.label).font(plex(13)).foregroundColor(c.sub).lineLimit(1).fixedSize()
                     .frame(width: 110, alignment: .leading).position(x: 20 + 55, y: 54.5)
                 WeightLine(t: t, c: c).fixedSize().frame(width: 110, alignment: .leading).position(x: 20 + 55, y: 93.75)
                 if let r = d?.remain {
@@ -218,7 +222,7 @@ struct MediumView: View {
                     (Text(t.en ? "" : "목표까지 ").foregroundColor(c.sub)
                      + Text("\(shown)\(t.unit)").bold().foregroundColor(c.accent)
                      + Text(t.en ? " to go" : "").foregroundColor(c.sub))
-                        .font(.system(size: 13)).lineLimit(1).fixedSize()
+                        .font(plex(13)).lineLimit(1).fixedSize()
                         .overlay(alignment: .bottomLeading) {
                             GeometryReader { b in
                                 ZStack(alignment: .leading) {
@@ -236,11 +240,26 @@ struct MediumView: View {
                     let last = Spark.point(pts, pts.count - 1, in: CGRect(origin: .zero, size: inner.size))
                     Circle().fill(c.accent).frame(width: 6, height: 6).position(x: inner.minX + last.x, y: inner.minY + last.y)
                 }
-                Text(d?.start ?? "").font(.system(size: 13)).foregroundColor(c.sub).fixedSize()
+                Text(d?.start ?? "").font(plex(13)).foregroundColor(c.sub).fixedSize()
                     .frame(width: 100, alignment: .leading).position(x: gr.minX + 50, y: 132.5)
-                Text(d?.end ?? "").font(.system(size: 13)).foregroundColor(c.sub).fixedSize()
+                Text(d?.end ?? "").font(plex(13)).foregroundColor(c.sub).fixedSize()
                     .frame(width: 100, alignment: .trailing).position(x: gr.maxX - 50, y: 132.5)
             }
+        }
+    }
+}
+
+// Without Weighly Plus: the star and one line; tapping opens the Plus screen in the app.
+struct LockedView: View {
+    let e: Entry; let c: Colors
+    var body: some View {
+        let en = e.data?.lang == "en"
+        ZStack(alignment: .topLeading) {
+            StarShape().fill(c.accent).frame(width: 20, height: 20).position(x: 27, y: 27)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(en ? "Available with Weighly Plus." : "Weighly Plus에서 쓸 수 있어요.").font(plex(15, bold: true)).foregroundColor(c.fg)
+                Text(en ? "Tap to see more" : "눌러서 자세히 보기").font(plex(13)).foregroundColor(c.sub)
+            }.padding(.horizontal, 20).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading).padding(.bottom, 20)
         }
     }
 }
@@ -251,11 +270,13 @@ struct WidgetView: View {
     @Environment(\.colorScheme) var scheme
     var body: some View {
         let dark = scheme == .dark, c = Colors(dark ? (entry.data?.dark ?? entry.data?.light) : (entry.data?.light ?? entry.data?.dark), dark: dark)
+        let open = entry.data?.plus ?? true
         Group {
-            if family == .systemMedium { MediumView(e: entry, c: c) } else { SmallView(e: entry, c: c) }
+            if !open { LockedView(e: entry, c: c) }
+            else if family == .systemMedium { MediumView(e: entry, c: c) } else { SmallView(e: entry, c: c) }
         }
         .containerBackground(c.bg, for: .widget)
-        .widgetURL(URL(string: "weighly://record"))
+        .widgetURL(URL(string: open ? "weighly://record" : "weighly://plus"))
     }
 }
 

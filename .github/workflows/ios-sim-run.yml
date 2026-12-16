@@ -12,7 +12,7 @@ jobs:
       - name: Copy web files into the app
         run: |
           mkdir -p ios-app/www
-          cp index.html privacy.html manifest.webmanifest *.png ios-app/www/
+          cp -r index.html privacy.html manifest.webmanifest OFL.txt fonts *.png ios-app/www/
       - name: Create the iOS project
         working-directory: ios-app
         run: |

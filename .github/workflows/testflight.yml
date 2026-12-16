@@ -6,6 +6,11 @@
 name: TestFlight upload
 on:
   workflow_dispatch:
+    inputs:
+      plus_test:
+        description: 'Test build: show the Plus on/off switch (never for App Review)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency: testflight
@@ -50,7 +55,7 @@ jobs:
       - name: Copy web files into the app
         run: |
           mkdir -p ios-app/www
-          cp index.html privacy.html manifest.webmanifest *.png ios-app/www/
+          cp -r index.html privacy.html manifest.webmanifest OFL.txt fonts *.png ios-app/www/
 
       - name: Create the iOS project
         working-directory: ios-app
@@ -66,10 +71,11 @@ jobs:
         run: |
           # the App Store version is the same number as the app's own "Weighly ver x.xx" (APP_VER in index.html), Tae decision 2026.12.15
           APP_VER=$(grep -oE "APP_VER = '[0-9.]+'" "$GITHUB_WORKSPACE/index.html" | grep -oE "[0-9]+\.[0-9]+")
-          echo "version $APP_VER build $BUILD_NUMBER"
+          echo "version $APP_VER build $BUILD_NUMBER plus_test ${{ inputs.plus_test }}"
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Weighly.xcarchive" archive \
-            MARKETING_VERSION=$APP_VER CURRENT_PROJECT_VERSION=$BUILD_NUMBER
+            MARKETING_VERSION=$APP_VER CURRENT_PROJECT_VERSION=$BUILD_NUMBER \
+            WEIGHLY_PLUS_TEST=${{ inputs.plus_test && 'YES' || 'NO' }}
 
       - name: Export and upload to TestFlight
         run: |

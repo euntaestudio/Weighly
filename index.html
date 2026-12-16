@@ -18,8 +18,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Weighly">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
+/* IBM Plex Sans KR (SIL Open Font License 1.1), bundled with the app: fonts/ + OFL.txt (ver 0.77) */
+@font-face{font-family:'IBM Plex Sans KR';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/IBMPlexSansKR-Regular.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans KR';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/IBMPlexSansKR-Medium.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans KR';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/IBMPlexSansKR-SemiBold.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans KR';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/IBMPlexSansKR-Bold.woff2) format('woff2')}
 /* Layout: one phone-width column — scrolling view on top, fixed tab bar below; sheets slide up from the bottom. */
 :root{
   --bg:#F7F6F3; --card:#FFFFFF; --fg:#1D1D1F; --sub:#6B6A6F; --faint:#A3A2A7;
@@ -551,6 +555,41 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .pad button{height:72px;border-radius:36px;border:0;background:var(--card);font-size:25px;font-weight:500}
 .pad button.blank{visibility:hidden}
 .pad button,.daypick button,.whl button{touch-action:manipulation}
+/* Weighly Plus (app only): PLUS badge, purchase sheet, feature previews */
+.pbadge{display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 7px;margin-left:8px;border:1.5px solid var(--accent);border-radius:10px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.02em;vertical-align:middle;box-sizing:border-box;line-height:1}
+.pbadge.big{height:25px;padding:0 9px;border-radius:12.5px;font-size:13px}
+.lblrow{display:inline-flex;align-items:center}
+.sheet.plussheet{height:100%;max-height:100%;border-radius:0;padding:0 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+.plussheet > .zw{flex:1;display:flex;flex-direction:column;min-height:0}
+.plustop{display:flex;justify-content:flex-end;padding-top:calc(env(safe-area-inset-top,0px) + 10px);height:45px}
+.plustop .xbtn{width:45px;height:45px;border-radius:22.5px;background:var(--bg)}
+.plush{display:flex;align-items:center;margin:15px 0 0;font-size:25px;font-weight:700}
+.plussub{margin:20px 0 0;font-size:15px;color:var(--sub)}
+.pfeat{flex:1;display:flex;flex-direction:column;margin-top:30px;background:var(--bg);border-radius:16px;min-height:0}
+.pfeat > div{flex:1;display:flex;align-items:center;gap:15px;padding:10px 20px;border-top:1px solid var(--line2);min-height:60px}
+.pfeat > div:first-child{border-top:0}
+.pfeat i{flex:none;width:40px;height:40px;border-radius:20px;background:var(--accentSoft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.pfeat i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pfeat b{display:block;font-size:15px;font-weight:700}
+.pfeat span{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.pfeat > div > span{flex:1;min-width:0;margin:0;color:var(--fg)}
+.plusbtn{margin-top:30px}
+.primary.pbuy{background:var(--accent);color:var(--onAccent)}
+.plusown{margin-top:30px;height:50px;border-radius:25px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-weight:600}
+.plusown svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.plusfoot{margin:15px 0 0;text-align:center;font-size:12px;color:var(--sub)}
+.textlink{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:13px;padding:10px;align-self:center}
+.pvdesc{margin:0;font-size:15px;color:var(--sub);white-space:pre-line}
+.pvpic{margin-top:10px}
+.pvh{display:flex;align-items:center}
+.icgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px 10px;justify-items:center}
+.icgrid button,.icgrid div{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
+.icgrid img{width:60px;height:60px;border-radius:14px;box-sizing:border-box;padding:3px}
+.icgrid [aria-pressed="true"] img{box-shadow:0 0 0 2px var(--accent)}
+.wprev{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.wprev .cap{font-size:12px;color:var(--sub)}
+.wbox{border-radius:20px;box-shadow:0 1px 3px rgba(0,0,0,.12);position:relative;overflow:hidden}
+.licpre{font-family:inherit;white-space:pre-wrap;font-size:12px;color:var(--sub);background:var(--bg);border-radius:12px;padding:15px;margin:0}
 /* weigh-in reminder: weekday circles (chosen = filled) and a time wheel inside the sheet, no iOS popover */
 .daypick{display:flex;justify-content:space-between}
 .daypick button{width:40px;height:40px;border-radius:20px;border:0;padding:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--sub);font-size:15px}
@@ -587,7 +626,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.76';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.77';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도가 이어지면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -636,6 +675,18 @@ ko:{
   cardHint:'카드를 누르면 그 기간의 그래프를 볼 수 있어요.', targetWas:v=>`목표 ${v}`,
   account:'계정', nameEmpty:'이름을 정해주세요.', nameHint:'홈 화면에서 불러드릴 이름이에요.', nameTitle:'이름', avatarTitle:'프로필 아이콘', avatarNone:'아이콘 없음', nearGoal:r=>`거의 다 왔어요! 목표까지 ${r} 남았어요.`, nearGoalH:'거의 다 왔어요! 목표가 코앞이에요.', namePh:'이름', signIn:'계정 연동', 
   settings:'설정', security:'보안', appLock:'앱 잠금', changePin:'비밀번호 변경', faceId:'Face ID / 지문으로 열기',
+  plusInUse:'사용 중', plusSub:'한 번 구매로 계속 사용해요. 구독이 아니에요.', plusOwnedSub:'Weighly Plus를 사용하고 있어요.',
+  plusBuy:p=>`${p}에 Weighly Plus 구매하기`, plusBuyNP:'Weighly Plus 구매하기', plusRestore:'구매 복원', plusFoot:'앞으로 추가될 Plus 기능도 추가 요금 없이 사용할 수 있어요.',
+  plusAll:'Plus 기능 모두 보기', plusErr:'구매를 진행하지 못했어요. 잠시 뒤 다시 시도해 주세요.', plusPending:'구매 승인을 기다리고 있어요.',
+  plusRestored:'구매를 복원했어요.', plusNone:'복원할 구매가 없어요.', plusTestLbl:'시험용 빌드', plusTestOff:'안 산 상태', plusTestOn:'산 상태',
+  fWidgetT:'홈 화면 위젯', fWidgetD:'몸무게와 4주 흐름을 한눈에', fFcT:'목표 달성 예상일', fFcD:'지금 흐름으로 계산한 참고용 날짜',
+  fMsT:'중간 목표', fMsD:'큰 목표를 작은 단계로 나눠 가기', fIconT:'앱 아이콘 바꾸기', fIconD:'테마에 맞춘 아이콘 6가지', fMoodT:'무드 테마', fMoodD:'포레스트·모카, 그리고 앞으로 나올 테마까지',
+  pvWidget:'홈 화면에서 최근 몸무게와 4주 흐름을 봐요.\n누르면 바로 기록 창이 열려요.', pvFc:'지금 흐름으로 계산한 참고용 날짜예요.\n정체기에는 날짜가 저절로 뒤로 밀려요.',
+  pvMs:'큰 목표를 작은 단계로 나눠요.\n목표 팝업 그래프에서 단계마다 확인해요.', pvIcon:'홈 화면 아이콘을 테마에 맞춰 바꿔요.\n6가지 중에 골라요.',
+  pvMood:'색감을 더한 차분한 테마예요. 앞으로 나올 추가 테마도 사용할 수 있어요.', pvSmall:'작은 위젯', pvMedium:'중간 위젯', pvFcTop:'목표 팝업에서 보여요',
+  pvMsNext:'다음 중간 목표', pvMsLeft:'0.2kg 남음', wLatest:'최근 기록', wToday:'오늘', wDone:'오늘 기록 완료', w4w:'최근 4주', wToGoal:'목표까지',
+  widgetRow:'홈 화면 위젯', widgetHelp:'1. 홈 화면의 빈 곳을 길게 눌러요.\n2. 왼쪽 위 편집 > 위젯 추가를 눌러요.\n3. Weighly를 찾아 작은 위젯이나 중간 위젯을 골라요.',
+  iconRow:'앱 아이콘', licRow:'오픈소스 라이선스', licIntro:'Weighly는 IBM Plex Sans KR 글꼴을 써요. 이 글꼴은 SIL Open Font License 1.1을 따라요.',
   bioRow:n=>`${n}로 열기`, bioNone:'이 기기에서는 쓸 수 없어요.', bioNeedLock:'앱 잠금을 켜면 쓸 수 있어요.', bioReason:'Weighly 잠금을 열어요.',
   remindSub:'정한 시간에 기록할 때를 알려 줘요.', remindEdit:'알림 시간과 요일', remindHelp:'고른 요일, 고른 시간에 알림이 와요.', remindTime:'시간', remindDays:'요일', remindNoDay:'요일을 하나 이상 골라 주세요.',
   remindBody:'오늘 몸무게를 기록할 시간이에요.', remindDenied:'알림이 꺼져 있어요.', remindDeniedB:'설정 앱 > Weighly > 알림에서 알림을 허용해 주세요.', wdShort:'일,월,화,수,목,금,토', everyDay:'매일', weekdays:'평일', weekends:'주말',
@@ -713,6 +764,18 @@ en:{
   cardHint:'Tap a card to see its chart.', targetWas:v=>`Goal ${v}`,
   account:'Account', nameEmpty:'Add your name.', nameHint:'What the Home screen will call you.', nameTitle:'Name', avatarTitle:'Profile icon', avatarNone:'No icon', nearGoal:r=>`Almost there! Just ${r} to go.`, nearGoalH:'Almost there! Your goal is within reach.', namePh:'Name', signIn:'Sign in & sync',
   settings:'Settings', security:'Security', appLock:'App lock', changePin:'Change passcode', faceId:'Unlock with Face\u00a0ID\u00a0/ Touch\u00a0ID',
+  plusInUse:'In Use', plusSub:'One purchase, yours to keep. Not a subscription.', plusOwnedSub:'You’re using Weighly Plus.',
+  plusBuy:p=>`Get Weighly Plus for ${p}`, plusBuyNP:'Get Weighly Plus', plusRestore:'Restore Purchase', plusFoot:'Future Plus features are included at no extra cost.',
+  plusAll:'See All Plus Features', plusErr:'Couldn’t complete the purchase. Please try again later.', plusPending:'Waiting for purchase approval.',
+  plusRestored:'Purchase restored.', plusNone:'No purchase to restore.', plusTestLbl:'Test build', plusTestOff:'Not bought', plusTestOn:'Bought',
+  fWidgetT:'Home Screen Widgets', fWidgetD:'Your weight and 4-week trend at a glance', fFcT:'Goal Date Estimate', fFcD:'A rough date based on your current pace',
+  fMsT:'Milestones', fMsD:'Break a big goal into smaller steps', fIconT:'App Icons', fIconD:'Six icons to match your theme', fMoodT:'Mood Themes', fMoodD:'Forest, Mocha and themes to come',
+  pvWidget:'See your latest weight and 4-week trend on the Home Screen.\nTap to log right away.', pvFc:'A rough date based on your current pace.\nIt moves back on its own during plateaus.',
+  pvMs:'Break a big goal into smaller steps.\nTrack each one on the goal chart.', pvIcon:'Match your Home Screen icon to your theme.\nChoose from six.',
+  pvMood:'Calm themes with a touch of color, plus any new themes we add.', pvSmall:'Small', pvMedium:'Medium', pvFcTop:'Shown in the goal popup',
+  pvMsNext:'Next milestone', pvMsLeft:'0.2kg to go', wLatest:'Latest', wToday:'today', wDone:'Logged today', w4w:'Last 4 weeks', wToGoal:'to go',
+  widgetRow:'Home Screen widget', widgetHelp:'1. Touch and hold an empty area of the Home Screen.\n2. Tap Edit > Add Widget in the top-left corner.\n3. Find Weighly and choose the small or medium widget.',
+  iconRow:'App icon', licRow:'Open Source Licenses', licIntro:'Weighly uses the IBM Plex Sans KR typeface, licensed under the SIL Open Font License 1.1.',
   bioRow:n=>`Unlock with ${n}`, bioNone:'Not available on this device.', bioNeedLock:'Turn on App Lock first.', bioReason:'Unlock Weighly.',
   remindSub:'A nudge to log at the time you choose.', remindEdit:'Time and days', remindHelp:'You’ll get a reminder on the days and at the time you pick.', remindTime:'Time', remindDays:'Days', remindNoDay:'Pick at least one day.',
   remindBody:'Time to log today’s weight.', remindDenied:'Notifications are off.', remindDeniedB:'Allow them in Settings > Weighly > Notifications.', wdShort:'Sun,Mon,Tue,Wed,Thu,Fri,Sat', everyDay:'Every day', weekdays:'Weekdays', weekends:'Weekends',
@@ -798,6 +861,12 @@ function persist(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e
 
 /* iOS app: iOS may clear a web view's localStorage when the phone runs low on space, so the app keeps a second copy
    in its own storage (UserDefaults, same key). Until we know whether that copy must be restored, nothing overwrites it. */
+var NATIVE = !!nativePlugin('Native');
+/* Weighly Plus: bought once through Apple. The web app has no purchases, so everything is open there.
+   The app keeps the last known answer so Plus works offline; StoreKit confirms it on every start. */
+const PLUS_KEY = 'weighly.plus';
+var PLUS = (() => { try { return localStorage.getItem(PLUS_KEY) === '1'; } catch(e) { return false; } })();
+const isPlus = () => !NATIVE || PLUS;
 const hadLocal = (() => { try { return !!localStorage.getItem(LS); } catch(e) { return false; } })();
 let nativeReady = hadLocal, nsT = null;
 function nativeSave(){ if (!nativeReady) return; clearTimeout(nsT); nsT = setTimeout(() => { const n = nativePlugin('Native'); if (n) { let j = null; try { j = localStorage.getItem(LS); } catch(e) {} if (j) n.save({ json:j }).catch(() => {}); } }, 300); }
@@ -1016,6 +1085,7 @@ function msNext(){
   return { v, left:Math.abs(r1(toU(goalNow(g))) - v) };
 }
 function msDots(g){
+  if (!isPlus()) return '';
   const a = toU(g.startW), b = toU(g.target);
   return msList(g).map((v, i) => `<s class="msdot${i < (g.msHit || 0) ? ' on' : ''}" style="left:${(Math.max(0, Math.min(1, (a - v) / (a - b))) * 100).toFixed(1)}%"></s>`).join('');
 }
@@ -1028,6 +1098,7 @@ function msCheck(){
   const g = S.goal; if (!g) return;
   const n = msBest(g); if (n <= (g.msHit || 0)) return;
   g.msHit = n; persist();
+  if (!isPlus()) return;  // without Plus the step is still counted, so the dots are filled (no celebration) once Plus is bought
   dialog(t('msTitle'), '', []);
   { const bx = [...document.querySelectorAll('.dlgwrap')].pop(), h = bx && bx.querySelector('h3');
     if (h) { const left = Math.abs(toU(goalNow(g)) - toU(g.target)).toFixed(1) + U(), hid = S.settings.hideNum;
@@ -1037,12 +1108,13 @@ function msCheck(){
   if (box) { box.addEventListener('click', e => { e.stopPropagation(); box.remove(); }); const h = box.querySelector('h3'); h.style.textAlign = 'center'; h.style.margin = '0'; box.querySelector('.dacts').remove(); }
 }
 function goalExtras(){
-  const f = forecast(), m = msNext(), g = S.goal, cur = goalNow(g);
+  const g = S.goal, cur = goalNow(g), pl = isPlus(), f = pl ? forecast() : null, m = pl ? msNext() : null;
   let pct = Math.round(msRatio(g, cur) * 100); if (pct === 100 && Math.abs(cur - g.target) > 0.05) pct = 99;
   const fc = !f ? '' : f.none ? `<p style="margin:0">${t('fcNone')}</p>` : `<p style="margin:0">${t('fcAt', ymd(f.date))}</p><p class="small" style="margin:4px 0 0">${t('fcNote', f.n)}</p>`;
   const ms = m ? `<p class="num" style="margin:${fc ? '10px' : '0'} 0 0">${t('msNext', m.v.toFixed(1) + U(), m.left.toFixed(1) + U())}</p>` : '';
   const pc = `<p class="num" style="margin:${fc ? '10px' : '0'} 0 0">${t('msPct', pct, Math.abs(r1(toU(g.startW)) - r1(toU(g.target))).toFixed(1) + U(), g.target > g.startW)}</p>`;
-  return `<div class="goalextra">${fc}${pc}${ms.replace(/margin:[^"]*/, 'margin:4px 0 0')}</div>`;
+  const lock = pl ? '' : `<div class="group" style="background:var(--bg);margin-top:10px">${['fc','ms'].map(k => `<button class="srow" data-act="preview" data-v="${k}"><span class="lblrow">${t(k === 'fc' ? 'fFcT' : 'fMsT')}${badge()}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>`).join('')}</div>`;
+  return `<div class="goalextra">${fc}${pc}${ms.replace(/margin:[^"]*/, 'margin:4px 0 0')}${lock}</div>`;
 }
 
 /* ---------- views ---------- */
@@ -1355,7 +1427,7 @@ function vSet(){
   const st = S.settings;
   const auto = !st.theme || st.theme === 'auto';
   let curDark = st.theme === 'dark'; if (auto) curDark = phoneDark();
-  const rest = auto ? ' idle' : ' rest', md = !!st.mood;
+  const rest = auto ? ' idle' : ' rest', md = !!st.mood && isPlus();
   const tRow = md ? ' rest' : '', lRow = md ? ' rest' : curDark ? rest : '', dRow = md ? ' rest' : curDark ? '' : rest, mRow = md ? '' : ' rest';
   const segBtn = (act, v, cur, label, off) => `<button data-act="${act}" data-v="${v}" aria-pressed="${cur === v}" ${off ? 'disabled' : ''}>${label}</button>`;
   return `
@@ -1365,6 +1437,7 @@ function vSet(){
     <button class="srow" data-act="editName"><span style="display:flex;align-items:center;gap:12px;min-width:0"><span class="avatar${st.avatar ? ' emo' : ''}">${avatarInner()}</span><span class="lbl"><span>${st.name ? esc(st.name) : t('nameEmpty')}</span><span class="small">${t('nameHint')}</span></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>
     ${NATIVE ? '' : `<div class="srow"><span class="lbl"><span>${t('signIn')}</span><span class="small">${t('later')}</span></span></div>`}
   </div>
+  ${NATIVE ? `<div class="group" style="margin-top:10px"><button class="srow" data-act="openPlus"><span class="lblrow">Weighly${badge(true)}</span><span style="display:flex;align-items:center;gap:6px">${PLUS ? `<span class="sub">${t('plusInUse')}</span>` : ''}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></span></button></div>` : ''}
   <span class="stitle">${t('secEntries')}</span>
   <div class="group">
     <div class="srow"><span>${t('items')}</span><div class="seg eq" style="width:180px">${segBtn('items','all',st.items || 'all',t('itemsAll'))}${segBtn('items','w',st.items,t('itemsW'))}</div></div>
@@ -1382,8 +1455,9 @@ function vSet(){
     <div class="srow${tRow}"><span>${t('theme')}</span><div class="seg eq" style="width:180px">${segBtn('theme','auto',st.theme || 'auto',t('thAuto'))}${segBtn('theme','light',st.theme,t('thLight'))}${segBtn('theme','dark',st.theme,t('thDark'))}</div></div>
     <div class="srow${lRow}"><span class="sublbl">${t('lightStyle')}</span><div class="seg eq" style="width:180px">${segBtn('lstyle','a',st.lightStyle || 'a',t('lsA'))}${segBtn('lstyle','b',st.lightStyle,t('lsB'))}</div></div>
     <div class="srow${dRow}"><span class="sublbl">${t('darkStyle')}</span><div class="seg eq" style="width:180px">${segBtn('dstyle','b',st.darkStyle || 'b',t('dsB'))}${segBtn('dstyle','a',st.darkStyle,t('dsA'))}</div></div>
-    <div class="srow${mRow}"><span class="sublbl">${t('moodStyle')}</span><div class="seg eq" style="width:180px">${segBtn('mood','c',st.mood,t('dsC'))}${segBtn('mood','d',st.mood,t('dsD'))}</div></div>
+    <div class="srow${mRow}"><span class="sublbl lblrow">${t('moodStyle')}${badge()}</span><div class="seg eq" style="width:180px">${segBtn('mood','c',md ? st.mood : null,t('dsC'))}${segBtn('mood','d',md ? st.mood : null,t('dsD'))}</div></div>
     <div class="srow"><span>${t('fontSize')}</span><div class="seg eq" style="width:180px">${segBtn('fs','m',st.fs || 'm',t('fsM'))}${segBtn('fs','l',st.fs,t('fsL'))}</div></div>
+    ${NATIVE ? `<button class="srow" data-act="widgetRow"><span class="lblrow">${t('widgetRow')}${badge()}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>` : ''}
     <div class="srow"><span>${t('hideNums')}</span><button class="sw" data-act="toggleHide" aria-pressed="${!!st.hideNum}" aria-label="${t('hideNums')}"></button></div>
   </div>
   <span class="stitle">${t('secRegion')}</span>
@@ -1410,11 +1484,13 @@ function vSet(){
   <p class="small gnote" style="margin:0 4px">${t('backupNote')}</p>
   <span class="stitle">${t('appSec')}</span>
   <div class="group">
+    ${NATIVE ? `<button class="srow" data-act="iconRow"><span class="lblrow">${t('iconRow')}${badge()}</span><span style="display:flex;align-items:center;gap:6px"><span class="sub">${t(ICONS[UI.icon || 'sage'].lbl)}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></span></button>` : ''}
     <div class="srow"><span>${t('appVer')}</span><span class="sub num" style="display:flex;align-items:center;gap:10px"><img src="${iconURL}" width="28" height="28" alt="" style="border-radius:7px">${t('ver')}</span></div>
     <div class="srow"><span class="lbl"><span>${t('rate')}</span><span class="small">${t('rateLater')}</span></span></div>
     <button class="srow" data-act="tutAgain"><span>${t('tutAgain')}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>
     <button class="srow" data-act="privacy"><span>${t('privacy')}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>
     <button class="srow" data-act="contact"><span>${t('contact')}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>
+    <button class="srow" data-act="licenses"><span>${t('licRow')}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>
   </div>
   <p class="small" style="text-align:center;margin:6px 0 0">© 2026 Euntae Studio. All rights reserved.</p>`;
 }
@@ -1422,10 +1498,10 @@ function vSet(){
 /* ---------- render ---------- */
 const view = document.getElementById('view'), tabbar = document.getElementById('tabbar');
 function phoneDark(){ try { return matchMedia('(prefers-color-scheme: dark)').matches; } catch(_) { return false; } }
-function isDarkNow(){ if (S.settings.mood) return true; const th = S.settings.theme || 'auto'; if (th !== 'auto') return th === 'dark'; try { return matchMedia('(prefers-color-scheme: dark)').matches; } catch(_) { return false; } }
+function isDarkNow(){ if (S.settings.mood && isPlus()) return true; const th = S.settings.theme || 'auto'; if (th !== 'auto') return th === 'dark'; try { return matchMedia('(prefers-color-scheme: dark)').matches; } catch(_) { return false; } }
 function appIconSvg(){
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim(), dk = isDarkNow();
-  const mood = !!S.settings.mood;
+  const mood = !!S.settings.mood && isPlus();
   // icon rule: only colours that exist in the app (Weighly_status.md 5. 앱 아이콘 table)
   const bg = mood ? v('--line') : dk ? v('--faint') : v('--bg'), edge = dk ? 'none' : v('--line'), body = dk ? v('--bg') : v('--accent');
   const win = mood ? v('--fg') : bg, st = mood ? v('--bg') : v('--accent'), pad = mood ? v('--fg') : dk ? bg : v('--accentSoft'), op = mood ? .75 : .35;
@@ -1445,7 +1521,7 @@ function setAppIcon(){
 function applyTheme(){
   const st0 = S.settings;
   if (st0.darkStyle === 'c' || st0.darkStyle === 'd') { st0.mood = st0.darkStyle; st0.darkStyle = 'b'; }  // ver 0.62~0.66 kept the mood inside darkStyle
-  const r = document.documentElement, th = st0.theme || 'auto', mood = st0.mood === 'c' || st0.mood === 'd' ? st0.mood : null;
+  const r = document.documentElement, th = st0.theme || 'auto', mood = (st0.mood === 'c' || st0.mood === 'd') && isPlus() ? st0.mood : null;
   /* a mood theme is neutral: it shows on light and dark phones alike, so it forces the dark token set with its own colours */
   if (mood) r.setAttribute('data-theme', 'dark'); else if (th === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', th);
   const ds = mood || (st0.darkStyle === 'a' ? 'a' : 'b'), dk = isDarkNow();
@@ -1770,7 +1846,7 @@ function openLive(hx = 0){
   const lw = latestW(), cur = lw && lw.k >= g.start ? lw.w : g.startW;
   openSheet(`${sheetHead(g.title ? g.title : t('goalName', fWU(g.target)))}
     <span class="sub num" style="margin-top:-8px">${ymd(g.start)} – ${g.end ? ymd(g.end) + ' (' + dur(g.start, g.end) + ')' : t('noEnd')}</span>
-    <div class="chartcard" style="background:var(--bg);padding-bottom:6px">${buildChart(pts, g.start, k1, flags, U(), false, null, toU(g.target), { list:msList(g), hit:g.msHit || 0, down:g.target < g.startW, start:r1(toU(g.startW)) }, hx)}</div>
+    <div class="chartcard" style="background:var(--bg);padding-bottom:6px">${buildChart(pts, g.start, k1, flags, U(), false, null, toU(g.target), { list:isPlus() ? msList(g) : [], hit:g.msHit || 0, down:g.target < g.startW, start:r1(toU(g.startW)) }, hx)}</div>
     <div class="stats num">
       <div class="stat" style="background:var(--bg)"><span class="small">${t('stStart')}</span><b>${fWU(g.startW)}</b></div>
       <div class="stat" style="background:var(--bg)"><span class="small">${t('stEnd')}</span><b>${fWU(cur)}</b></div>
@@ -2022,7 +2098,7 @@ document.addEventListener('click', e => {
     case 'resetRange': UI.custom = null; closeSheet(); render(true); break;
     case 'items': S.settings.items = v; persist(); render(true); break;
     case 'theme': S.settings.theme = v; S.settings.mood = null; persist(); render(true); break;
-    case 'mood': S.settings.mood = S.settings.mood === v ? null : v; persist(); render(true); break;  /* tap the chosen mood again to turn it off */
+    case 'mood': if (!isPlus()) { openPreview('mood'); break; } S.settings.mood = S.settings.mood === v ? null : v; persist(); render(true); break;  /* tap the chosen mood again to turn it off */
     case 'dstyle': S.settings.darkStyle = v; S.settings.mood = null; if (S.settings.theme === 'light') S.settings.theme = 'dark';  /* in Auto it only sets how dark mode will look */ persist(); render(true); break;
     case 'lstyle': S.settings.lightStyle = v; S.settings.mood = null; if (S.settings.theme === 'dark') S.settings.theme = 'light'; persist(); render(true); break;
     case 'fs': S.settings.fs = v; persist(); render(true); break;
@@ -2050,6 +2126,15 @@ document.addEventListener('click', e => {
     case 'pinKey': pinKey(v); break;
     case 'pinCancel': lockEl.hidden = true; pinMode = null; break;
     case 'bioUnlock': tryBio(); break;
+    case 'openPlus': openPlus(); break;
+    case 'preview': openPreview(v); break;
+    case 'plusBuy': plusBuy(); break;
+    case 'plusRestore': plusRestore(); break;
+    case 'plusTest': plusSetTest(v === '1'); break;
+    case 'widgetRow': if (isPlus()) openWidgetHelp(); else openPreview('widget'); break;
+    case 'iconRow': if (isPlus()) openIconPicker(); else openPreview('icon'); break;
+    case 'iconPick': iconPick(v); break;
+    case 'licenses': openLicenses(); break;
     case 'toggleBio': { const n = nativePlugin('Native'); if (!n) break;
       if (S.settings.bio) { S.settings.bio = false; persist(); render(true); break; }
       n.bioAuth({ reason:t('bioReason') }).then(d => { if (d && d.ok) { S.settings.bio = true; persist(); render(true); } }).catch(() => {}); break; }
@@ -2091,8 +2176,10 @@ function nativePlugin(n){ const c = window.Capacitor;
   return { addListener:(ev, cb) => c.addListener(n, ev, cb), call:(m, o) => c.nativePromise(n, m, o || {}),
     update:o => c.nativePromise(n, 'update', o), getHide:() => c.nativePromise(n, 'getHide', {}), getLaunchUrl:() => c.nativePromise(n, 'getLaunchUrl', {}),
     save:o => c.nativePromise(n, 'save', o), load:() => c.nativePromise(n, 'load', {}), share:o => c.nativePromise(n, 'share', o),
-    bioInfo:() => c.nativePromise(n, 'bioInfo', {}), info:() => c.nativePromise(n, 'info', {}), bioAuth:o => c.nativePromise(n, 'bioAuth', o), remind:o => c.nativePromise(n, 'remind', o), mail:o => c.nativePromise(n, 'mail', o) }; }
-var NATIVE = !!nativePlugin('Native');
+    bioInfo:() => c.nativePromise(n, 'bioInfo', {}), info:() => c.nativePromise(n, 'info', {}), bioAuth:o => c.nativePromise(n, 'bioAuth', o), remind:o => c.nativePromise(n, 'remind', o), mail:o => c.nativePromise(n, 'mail', o),
+    plusInfo:() => c.nativePromise(n, 'plusInfo', {}), plusBuy:() => c.nativePromise(n, 'plusBuy', {}), plusRestore:() => c.nativePromise(n, 'plusRestore', {}),
+    iconInfo:() => c.nativePromise(n, 'iconInfo', {}), iconSet:o => c.nativePromise(n, 'iconSet', o) }; }
+NATIVE = !!nativePlugin('Native');
 /* Theme colours for the widget: both the light and the dark set when the theme follows the phone. */
 function themeSet(mode){
   const r = document.documentElement, old = r.getAttribute('data-theme');
@@ -2113,16 +2200,123 @@ function widgetSyncNow(){
   let remain = null, progress = null;
   if (g && lw) { const tot = g.startW - g.target; progress = tot === 0 ? 0 : Math.max(0, Math.min(1, (g.startW - lw.w) / tot));
     remain = toU(Math.max(0, g.startW > g.target ? lw.w - g.target : g.target - lw.w)).toFixed(1); }
-  const auto = !st.mood && (!st.theme || st.theme === 'auto');
+  const auto = !(st.mood && isPlus()) && (!st.theme || st.theme === 'auto');
   const light = auto ? themeSet('light') : themeSet(null), dark = auto ? themeSet('dark') : light;
   const data = { date:lw ? lw.k : null, dateLabel:lw ? md(lw.k) : '', weight:lw ? toU(lw.w).toFixed(1) : null, unit:U(), lang:L(),
-    remain, progress, points:pts, start:md(from), end:md(tk), light, dark };
+    remain, progress, points:pts, start:md(from), end:md(tk), light, dark, plus:isPlus() };
   w.update({ json:JSON.stringify(data), hide:!!st.hideNum }).catch(() => {});
 }
 /* The widget's eye button changes hide-numbers while the app is closed: take it over when the app comes back. */
 function widgetHidePull(){ const w = nativePlugin('WidgetBridge'); if (!w) return;
   w.getHide().then(d => { if (d && d.pending && !!d.hide !== !!S.settings.hideNum) { S.settings.hideNum = !!d.hide; persist(); render(true); } }).catch(() => {}); }
-function openFromWidget(url){ if (url && url.startsWith('weighly://record') && lockEl.hidden) { closeDialog(); openRecord(todayK(), 'new'); } }
+function openFromWidget(url){ if (!url || !lockEl.hidden) return; if (url.startsWith('weighly://plus')) { closeDialog(); openPlus(); } else if (url.startsWith('weighly://record')) { closeDialog(); openRecord(todayK(), 'new'); } }
+
+
+/* ---------- Weighly Plus (iOS app) ---------- */
+const badge = force => (force || (NATIVE && !PLUS)) ? '<span class="pbadge">PLUS</span>' : '';
+/* The six theme icons (Weighly_status.md 5. 앱 아이콘 table). native = alternate icon name in the app (sage is the main icon). */
+const ICONS = {
+  sage:{ lbl:'lsA', native:null, o:'#F7F6F3', t:'#2F5D50', w:'#F7F6F3', s:'#2F5D50', p:'#E3ECE8', op:.35 },
+  stone:{ lbl:'lsB', native:'AppIcon-Stone', o:'#F1F2F4', t:'#1C1E21', w:'#F1F2F4', s:'#1C1E21', p:'#E7E8EB', op:.35 },
+  amber:{ lbl:'dsB', native:'AppIcon-Amber', o:'#746E66', t:'#121110', w:'#746E66', s:'#D6A55C', p:'#746E66', op:.35 },
+  graphite:{ lbl:'dsA', native:'AppIcon-Graphite', o:'#74767B', t:'#0F1012', w:'#74767B', s:'#D5D8DC', p:'#74767B', op:.35 },
+  forest:{ lbl:'dsC', native:'AppIcon-Forest', o:'#2B3B33', t:'#1A231F', w:'#F3EFE3', s:'#1A231F', p:'#F3EFE3', op:.75 },
+  mocha:{ lbl:'dsD', native:'AppIcon-Mocha', o:'#3D3429', t:'#251F18', w:'#CFE2F0', s:'#251F18', p:'#CFE2F0', op:.75 } };
+function iconSvgFor(k, square){ const c = ICONS[k];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${square ? `<rect width="100" height="100" fill="${c.o}"/>` : `<rect width="100" height="100" rx="22" fill="${c.o}"/>`}<rect x="13" y="13" width="74" height="74" rx="20" fill="${c.t}"/><rect x="31" y="27" width="38" height="18" rx="4.5" fill="${c.w}"/><path d="M50 28.5c.7 4.8 2.5 6.8 7.5 7.5-5 .7-6.8 2.5-7.5 7.5-.7-5-2.5-6.8-7.5-7.5 5-.7 6.8-2.6 7.5-7.5z" fill="${c.s}"/><rect x="30" y="53" width="16" height="21" rx="7" fill="${c.p}" opacity="${c.op}"/><rect x="54" y="53" width="16" height="21" rx="7" fill="${c.p}" opacity="${c.op}"/></svg>`; }
+const iconImg = k => `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvgFor(k))}" alt="">`;
+const FICON = {
+  widget:'<rect x="4" y="4" width="16" height="16" rx="4"/><rect x="8" y="8" width="5" height="5" rx="1.2"/>',
+  fc:'<rect x="4" y="6" width="16" height="14" rx="3"/><path d="M4 10.5h16M9 4v4M15 4v4"/>',
+  ms:'<path d="M7 20V5M7 5h10l-2.5 3.5L17 12H7"/>',
+  icon:'<rect x="5" y="5" width="14" height="14" rx="4"/><rect x="8.5" y="7.5" width="7" height="3.5" rx="1"/><rect x="8.5" y="13" width="2.6" height="3.5" rx="1.2"/><rect x="12.9" y="13" width="2.6" height="3.5" rx="1.2"/>',
+  mood:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/>' };
+const FEATS = [['widget','fWidgetT','fWidgetD'], ['fc','fFcT','fFcD'], ['ms','fMsT','fMsD'], ['icon','fIconT','fIconD'], ['mood','fMoodT','fMoodD']];
+const priceTxt = p => L() === 'ko' && /^₩\s?[\d,]+$/.test(p) ? p.replace(/^₩\s?/, '') + '원' : p;
+const buyLabel = () => UI.plusPrice ? t('plusBuy', priceTxt(UI.plusPrice)) : t('plusBuyNP');
+function setPlus(v){ PLUS = !!v; try { localStorage.setItem(PLUS_KEY, PLUS ? '1' : '0'); } catch(e) {} render(true); widgetSync(); }
+function openPlus(){
+  const own = PLUS;
+  openSheet(`<div class="plustop"><button class="xbtn" data-act="closeSheet" aria-label="${t('close')}">${svg('x')}</button></div>
+    <h2 class="plush">Weighly<span class="pbadge big">PLUS</span></h2>
+    <p class="plussub">${own ? t('plusOwnedSub') : t('plusSub')}</p>
+    <div class="pfeat">${FEATS.map(([ic, a, b]) => `<div><i><svg viewBox="0 0 24 24">${FICON[ic]}</svg></i><span style="margin:0"><b>${t(a)}</b><span>${t(b)}</span></span></div>`).join('')}</div>
+    ${own ? `<div class="plusown"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${t('plusInUse')}</div><button class="textlink" style="visibility:hidden" tabindex="-1">${t('plusRestore')}</button>`
+      : `<button class="primary pbuy plusbtn" data-act="plusBuy">${buyLabel()}</button><button class="textlink" data-act="plusRestore">${t('plusRestore')}</button>`}
+    <p class="plusfoot">${t('plusFoot')}</p>
+    ${UI.plusTest ? `<span class="small" style="text-align:center;margin-top:15px">${t('plusTestLbl')}</span><div class="seg eq" style="width:180px;align-self:center;margin-top:5px"><button data-act="plusTest" data-v="0" aria-pressed="${!own}">${t('plusTestOff')}</button><button data-act="plusTest" data-v="1" aria-pressed="${own}">${t('plusTestOn')}</button></div>` : ''}`,
+    sh => { sh.classList.add('plussheet'); sh.classList.remove('nopan'); });
+}
+/* Small copies of the widgets for previews and the how-to sheet (sample numbers, the app's colours). */
+function wMini(){
+  const pts = [62.9,63.1,62.8,62.9,62.7,62.6,62.8,62.6,62.5,62.6,62.4,62.5,62.3,62.4,62.6,62.4,62.3,62.4,62.2,62.3,62.1,62.2,62.4,62.2,62.1,62.2,62.0,62.4];
+  const lo = Math.min(...pts), hi = Math.max(...pts), P = pts.map((v, i) => `${(i * 194 / (pts.length - 1) + 3).toFixed(1)},${(3 + (hi - v) / (hi - lo) * 64).toFixed(1)}`).join(' ');
+  const star = c => `<svg viewBox="0 0 24 24" width="20" height="20" style="position:absolute;left:17px;top:17px"><path d="M12 5c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z" fill="${c}"/></svg>`;
+  const lbl = `${t('wLatest')} · ${t('wToday')}`, wt = `<span style="font-size:25px;font-weight:700;color:var(--fg)">62.4</span><span style="font-size:13px;color:var(--fg);margin-left:3px">${U()}</span>`;
+  const small = `<div class="wbox" style="width:170px;height:170px;background:var(--bg)">${star('var(--accent)')}
+    <span style="position:absolute;left:0;right:0;top:47px;text-align:center;font-size:13px;color:var(--sub)">${lbl}</span>
+    <span style="position:absolute;left:0;right:0;top:78px;text-align:center;white-space:nowrap">${wt}</span>
+    <span style="position:absolute;left:0;right:0;top:120px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;color:var(--fg)">${t('wDone')}<i style="width:25px;height:25px;border-radius:13px;background:var(--accent);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--onAccent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></div>`;
+  const medium = `<div class="wbox" style="width:340px;height:170px;background:var(--bg)">${star('var(--accent)')}
+    <span style="position:absolute;right:20px;top:19px;font-size:13px;color:var(--sub)">${t('w4w')}</span>
+    <span style="position:absolute;left:20px;top:47px;font-size:13px;color:var(--sub)">${lbl}</span>
+    <span style="position:absolute;left:20px;top:78px;white-space:nowrap">${wt}</span>
+    <span style="position:absolute;left:20px;top:124px;font-size:13px;color:var(--sub);white-space:nowrap">${L() === 'en' ? `<b style="color:var(--accent)">2.4${U()}</b> ${t('wToGoal')}` : `${t('wToGoal')} <b style="color:var(--accent)">2.4${U()}</b>`}<i style="display:block;height:4px;border-radius:2px;margin-top:5px;background:var(--track)"><i style="display:block;height:4px;width:60%;border-radius:2px;background:var(--accent)"></i></i></span>
+    <svg viewBox="0 0 200 70" width="200" height="70" style="position:absolute;right:20px;top:45px;overflow:visible"><polyline points="${P}" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="197" cy="${(3 + (hi - pts[pts.length - 1]) / (hi - lo) * 64).toFixed(1)}" r="3" fill="var(--accent)"/></svg>
+    <span style="position:absolute;left:140px;top:124px;font-size:13px;color:var(--sub)">${md(addDays(todayK(), -27))}</span><span style="position:absolute;right:20px;top:124px;font-size:13px;color:var(--sub)">${md(todayK())}</span></div>`;
+  const sc = x => `transform:scale(${x});transform-origin:top left`;
+  return `<div class="wprev"><div style="width:144px;height:144px"><div style="${sc(.85)}">${small}</div></div><span class="cap">${t('pvSmall')}</span>
+    <div style="width:289px;height:144px;margin-top:6px"><div style="${sc(.85)}">${medium}</div></div><span class="cap">${t('pvMedium')}</span></div>`;
+}
+function moodMini(c, name){
+  return `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1"><svg viewBox="0 0 160 195" style="width:100%;border-radius:14px;display:block"><rect width="160" height="195" fill="${c.bg}"/>
+    <rect x="12" y="14" width="30" height="4" rx="2" fill="${c.sub}" opacity=".6"/><rect x="12" y="26" width="54" height="8" rx="4" fill="${c.fg}"/>
+    <polyline points="12,46 20,58 28,54 36,62 44,60 52,66 60,64 68,72 76,70 84,78 92,76 100,84 108,82 116,90 124,88 132,96 140,90 148,100" fill="none" stroke="${c.ac}" stroke-width="2" stroke-linejoin="round"/><circle cx="148" cy="100" r="3.5" fill="${c.ac}"/>
+    <path d="M0 115H160M0 150H160" stroke="${c.line}"/><rect x="12" y="130" width="40" height="4" rx="2" fill="${c.sub}" opacity=".6"/><rect x="124" y="130" width="24" height="4" rx="2" fill="${c.ac}"/>
+    <rect x="12" y="166" width="40" height="4" rx="2" fill="${c.sub}" opacity=".6"/><rect x="124" y="166" width="24" height="4" rx="2" fill="${c.ac}"/></svg><span class="small">${name}</span></div>`;
+}
+function msMini(){
+  const ys = [56.7, 55.5, 54.0, 52.5], Y = v => 15 + (56.9 - v) / (56.9 - 52.3) * 120;
+  const path = [56.7,56.6,56.5,56.6,56.3,56.2,56.0,55.9,56.0,55.7,55.5,55.4,55.6,55.2,55.0,54.9,55.0,54.7,54.6,54.5,54.6,54.4,54.3,54.2].map((v, i) => `${(45 + i * 200 / 23).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  return `<div class="card" style="background:var(--bg);padding:15px 20px"><svg viewBox="0 0 290 150" style="width:100%;display:block;overflow:visible">
+    ${ys.slice(1).map((v, i) => `<line x1="45" x2="290" y1="${Y(v)}" y2="${Y(v)}" stroke="${i === 0 ? 'var(--accent)' : 'var(--faint)'}" stroke-dasharray="3 3" stroke-width="1"/><text x="290" y="${Y(v) - 5}" text-anchor="end" font-size="12" fill="var(--sub)">${['25%','50%','75%'][i]}</text>`).join('')}
+    ${ys.map((v, i) => `<text x="35" y="${Y(v) + 4}" text-anchor="end" font-size="12" font-weight="${i === 1 ? 700 : 400}" fill="${i === 1 ? 'var(--accent)' : 'var(--sub)'}">${v.toFixed(1)}</text>`).join('')}
+    <polyline points="${path}" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="245" cy="${Y(54.2)}" r="3.5" fill="var(--accent)"/>
+    <text x="245" y="${Y(54.2) - 10}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fg)">54.2</text>
+    <path d="M132 ${Y(55.5) - 2}V${Y(55.5) - 16}l8 3-8 3" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/></svg>
+    <div class="row small" style="margin-top:10px"><span>${t('pvMsNext')}</span><span><b style="color:var(--fg)">54.0kg</b> · ${t('pvMsLeft')}</span></div></div>`;
+}
+function openPreview(k){
+  const T = { widget:['fWidgetT','pvWidget'], fc:['fFcT','pvFc'], ms:['fMsT','pvMs'], icon:['fIconT','pvIcon'], mood:['fMoodT','pvMood'] }[k]; if (!T) return;
+  let pic = '';
+  if (k === 'widget') pic = wMini();
+  else if (k === 'fc') pic = `<div class="card" style="background:var(--bg);padding:20px"><p class="small" style="margin:0 0 10px">${t('pvFcTop')}</p><p style="margin:0">${t('fcAt', `<b style="color:var(--accent)">${ymd('2027-02-14')}</b>`)}</p><p class="small" style="margin:10px 0 0">${t('fcNote', 18)}</p></div>`;
+  else if (k === 'ms') pic = msMini();
+  else if (k === 'icon') pic = `<div class="icgrid">${Object.keys(ICONS).map(i => `<div>${iconImg(i)}<span>${t(ICONS[i].lbl)}</span></div>`).join('')}</div>`;
+  else pic = `<div style="display:flex;gap:15px">${moodMini({ bg:'#1A231F', fg:'#F3EFE3', sub:'#A8B5AD', ac:'#D6B98E', line:'#2B3B33' }, t('dsC'))}${moodMini({ bg:'#251F18', fg:'#CFE2F0', sub:'#9FB8CC', ac:'#CFE2F0', line:'#3D3429' }, t('dsD'))}</div>`;
+  openSheet(`<div class="handle"></div><h2 class="pvh" style="margin:10px 0 0">${t(T[0])}<span class="pbadge">PLUS</span></h2>
+    <div style="display:flex;flex-direction:column"><p class="pvdesc" style="margin-top:20px">${t(T[1])}</p><div style="margin-top:30px">${pic}</div>
+    <button class="primary pbuy" data-act="plusBuy" style="margin-top:30px">${buyLabel()}</button><button class="textlink" data-act="openPlus" style="margin-top:5px">${t('plusAll')}</button></div>`);
+}
+function plusBuy(){ const n = nativePlugin('Native'); if (!n) return;
+  n.plusBuy().then(d => { if (d && d.owned) { setPlus(true); openPlus(); } else if (d && d.pending) toast(t('plusPending')); else if (!(d && d.cancelled)) toast(t('plusErr')); }).catch(() => toast(t('plusErr'))); }
+function plusRestore(){ const n = nativePlugin('Native'); if (!n) return;
+  n.plusRestore().then(d => { if (d && d.owned) { setPlus(true); openPlus(); toast(t('plusRestored')); } else toast(t('plusNone')); }).catch(() => toast(t('plusErr'))); }
+/* Test builds only (TestFlight, made with "plus_test"): switch between the bought and not-bought app without paying. */
+function plusSetTest(on){ try { localStorage.setItem('weighly.plusTestOn', on ? '1' : '0'); } catch(e) {} setPlus(on); openPlus(); }
+function openWidgetHelp(){
+  openSheet(`${sheetHead(t('widgetRow'))}<p class="pvdesc" style="color:var(--fg);line-height:1.7">${t('widgetHelp')}</p><div style="margin-top:20px">${wMini()}</div>`);
+}
+function openIconPicker(){
+  const cur = UI.icon || 'sage';
+  openSheet(`${sheetHead(t('iconRow'))}<div class="icgrid" style="margin:10px 0 10px">${Object.keys(ICONS).map(i => `<button data-act="iconPick" data-v="${i}" aria-pressed="${i === cur}">${iconImg(i)}<span>${t(ICONS[i].lbl)}</span></button>`).join('')}</div>`);
+}
+function iconPick(k){ const n = nativePlugin('Native'); if (!n || !ICONS[k]) return;
+  n.iconSet({ name:ICONS[k].native }).then(d => { if (d && d.ok) { UI.icon = k; render(true); openIconPicker(); } }).catch(() => {}); }
+function openLicenses(){
+  openSheet(`${sheetHead(t('licRow'))}<p class="pvdesc">${t('licIntro')}</p><pre class="licpre" id="licTxt">IBM Plex Sans KR · Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"</pre>`);
+  fetch('OFL.txt').then(r => r.ok ? r.text() : '').then(tx => { const el = document.getElementById('licTxt'); if (el && tx) el.textContent = tx; lockIfFits(layer.querySelector('.sheet')); }).catch(() => {});
+}
 
 /* Share sheet for backup / Excel files (Save to Files, Mail …). Resolves to whether the user finished sharing. */
 function nativeShare(name, text){ const n = nativePlugin('Native'); return n ? n.share({ name, text }).then(d => !!(d && d.completed)).catch(() => false) : null; }
@@ -2177,6 +2371,10 @@ if (NATIVE) {
     if (d && d.json) { try { localStorage.setItem(LS, d.json); } catch(e) {} location.reload(); } else { nativeReady = true; if (j) nativeSave(); } }).catch(() => { nativeReady = true; });
   else nativeSave();
   n.info().then(d => { UI.dev = d || null; }).catch(() => {});
+  n.plusInfo().then(d => { if (!d) return; UI.plusPrice = d.price || null; UI.plusTest = !!d.test;
+    const own = d.test ? (() => { try { return localStorage.getItem('weighly.plusTestOn') === '1'; } catch(e) { return false; } })() : d.owned;
+    if (typeof own === 'boolean' && own !== PLUS) setPlus(own); else if (UI.tab === 'set') render(true); }).catch(() => {});
+  n.iconInfo().then(d => { const k = Object.keys(ICONS).find(i => ICONS[i].native === ((d && d.name) || null)); UI.icon = k || 'sage'; if (UI.tab === 'set') render(true); }).catch(() => {});
   n.bioInfo().then(d => { UI.bio = d || null; if (UI.tab === 'set') render(true); if (lockEl && !lockEl.hidden) tryBio(); }).catch(() => {});
   widgetHidePull();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { widgetHidePull(); widgetSync(); remindRefresh(); } });

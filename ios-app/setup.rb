@@ -31,12 +31,22 @@ info['CFBundleURLTypes'] = [{ 'CFBundleURLSchemes' => ['weighly'] }]
 info['UISupportedInterfaceOrientations'] = ['UIInterfaceOrientationPortrait']
 info['ITSAppUsesNonExemptEncryption'] = false # no encryption beyond HTTPS: skips the export question in TestFlight
 info['NSFaceIDUsageDescription'] = 'Weighly uses Face ID to open the app when App Lock is on.'
+info['WeighlyPlusTest'] = '$(WEIGHLY_PLUS_TEST)' # YES only in TestFlight test builds (workflow input plus_test): lets the tester switch Plus on and off
 Xcodeproj::Plist.write_to_path(info, plist)
 
 # Launch screen: background colour only, stone on a light phone and graphite on a dark one (Weighly_status.md 4. 시작 화면)
 FileUtils.cp('native/LaunchScreen.storyboard', 'ios/App/App/Base.lproj/LaunchScreen.storyboard')
 FileUtils.mkdir_p('ios/App/App/Assets.xcassets/LaunchBg.colorset')
 FileUtils.cp('native/LaunchBg.json', 'ios/App/App/Assets.xcassets/LaunchBg.colorset/Contents.json')
+
+# Alternate app icons (Weighly Plus: change the app icon), one 1024 image per theme. Sage stays the main icon.
+ALT_ICONS = %w[Stone Amber Graphite Forest Mocha]
+ALT_ICONS.each do |n|
+  dir = "ios/App/App/Assets.xcassets/AppIcon-#{n}.appiconset"
+  FileUtils.mkdir_p(dir)
+  FileUtils.cp("native/icons/AppIcon-#{n}.png", "#{dir}/icon.png")
+  File.write("#{dir}/Contents.json", '{"images":[{"filename":"icon.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}')
+end
 
 # App icon (sage, 1024×1024, no transparency) replaces Capacitor's placeholder
 icons = Dir['ios/App/App/Assets.xcassets/AppIcon.appiconset/*.png']
@@ -52,6 +62,8 @@ app.add_resources([app_group.new_file('PrivacyInfo.xcprivacy')])
 app.build_configurations.each do |c|
   c.build_settings['CODE_SIGN_ENTITLEMENTS'] = 'App/App.entitlements'
   c.build_settings['TARGETED_DEVICE_FAMILY'] = '1' # iPhone only
+  c.build_settings['ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES'] = ALT_ICONS.map { |n| "AppIcon-#{n}" }.join(' ')
+  c.build_settings['WEIGHLY_PLUS_TEST'] ||= 'NO'
 end
 
 # iOS 17+: the eye button needs App Intents in widgets, and full-bleed layout needs contentMarginsDisabled
@@ -59,6 +71,8 @@ widget = project.new_target(:app_extension, 'Widget', :ios, '17.0')
 group = project.main_group.new_group('Widget', 'Widget')
 widget.add_file_references([group.new_file('WeighlyWidget.swift')])
 widget.add_resources([group.new_file('PrivacyInfo.xcprivacy')])
+# IBM Plex Sans KR (OFL 1.1) subsets for the widget text, listed in Widget/Info.plist UIAppFonts
+widget.add_resources(%w[IBMPlexSansKR-Regular.ttf IBMPlexSansKR-Bold.ttf].map { |f| group.new_file(f) })
 widget.build_configurations.each do |c|
   c.build_settings.merge!(
     'PRODUCT_BUNDLE_IDENTIFIER' => 'com.euntaestudio.weighly.widget',

@@ -5,6 +5,7 @@ import WidgetKit
 import LocalAuthentication
 import MessageUI
 import UserNotifications
+import StoreKit
 
 let appGroup = "group.com.euntaestudio.weighly"
 
@@ -67,7 +68,21 @@ class NativePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewControllerDele
         CAPPluginMethod(name: "remind", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "mail", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "info", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "plusInfo", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "plusBuy", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "plusRestore", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "iconInfo", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "iconSet", returnType: CAPPluginReturnPromise),
     ]
+    static let plusID = "com.euntaestudio.weighly.plus"   // App Store Connect: non-consumable in-app purchase
+    var updates: Task<Void, Never>?
+
+    override func load() {
+        // Finish purchases that complete outside the app (Ask to Buy, another device, refunds).
+        updates = Task.detached {
+            for await result in Transaction.updates { if case .verified(let tx) = result { await tx.finish() } }
+        }
+    }
     let storeKey = "weightlog.v1"   // same key as localStorage
     var mailCall: CAPPluginCall?
 
@@ -144,6 +159,58 @@ class NativePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewControllerDele
         var sys = utsname(); uname(&sys)
         let id = withUnsafeBytes(of: &sys.machine) { raw in String(decoding: raw.prefix { $0 != 0 }, as: UTF8.self) }
         call.resolve(["model": id, "os": UIDevice.current.systemVersion])
+    }
+
+    // MARK: Weighly Plus (StoreKit 2, one non-consumable product)
+    static func owned() async -> Bool {
+        for await result in Transaction.currentEntitlements {
+            if case .verified(let tx) = result, tx.productID == plusID, tx.revocationDate == nil { return true }
+        }
+        return false
+    }
+    @objc func plusInfo(_ call: CAPPluginCall) {
+        Task {
+            let test = (Bundle.main.object(forInfoDictionaryKey: "WeighlyPlusTest") as? String)?.uppercased() == "YES"
+            var out: [String: Any] = ["test": test, "owned": await NativePlugin.owned()]
+            if let p = try? await Product.products(for: [NativePlugin.plusID]).first { out["price"] = p.displayPrice }
+            call.resolve(out)
+        }
+    }
+    @objc func plusBuy(_ call: CAPPluginCall) {
+        Task {
+            guard let p = try? await Product.products(for: [NativePlugin.plusID]).first else { return call.resolve(["error": "no product"]) }
+            do {
+                switch try await p.purchase() {
+                case .success(let result):
+                    if case .verified(let tx) = result { await tx.finish(); call.resolve(["owned": true]) }
+                    else { call.resolve(["error": "unverified"]) }
+                case .userCancelled: call.resolve(["cancelled": true])
+                case .pending: call.resolve(["pending": true])
+                @unknown default: call.resolve(["error": "unknown"])
+                }
+            } catch { call.resolve(["error": error.localizedDescription]) }
+        }
+    }
+    @objc func plusRestore(_ call: CAPPluginCall) {
+        Task {
+            try? await AppStore.sync()
+            call.resolve(["owned": await NativePlugin.owned()])
+        }
+    }
+
+    // MARK: app icon (alternate icons in the asset catalog; nil = main sage icon)
+    @objc func iconInfo(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            var out: [String: Any] = ["supported": UIApplication.shared.supportsAlternateIcons]
+            if let n = UIApplication.shared.alternateIconName { out["name"] = n }
+            call.resolve(out)
+        }
+    }
+    @objc func iconSet(_ call: CAPPluginCall) {
+        let name = call.getString("name")   // missing/null = back to the main icon
+        DispatchQueue.main.async {
+            UIApplication.shared.setAlternateIconName(name) { err in call.resolve(["ok": err == nil]) }
+        }
     }
 
     // MARK: mail composer inside the app (falls back to mailto: when Mail has no account)
