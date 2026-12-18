@@ -199,7 +199,7 @@ class NativePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewControllerDele
     @objc func review(_ call: CAPPluginCall) {
         Task { @MainActor in
             guard let scene = self.bridge?.viewController?.view.window?.windowScene else { return call.reject("no scene") }
-            AppStore.requestReview(in: scene)
+            if #available(iOS 16.0, *) { AppStore.requestReview(in: scene) } else { SKStoreReviewController.requestReview(in: scene) }
             call.resolve(["ok": true])
         }
     }
@@ -207,8 +207,10 @@ class NativePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewControllerDele
     @objc func redeem(_ call: CAPPluginCall) {
         Task { @MainActor in
             guard let scene = self.bridge?.viewController?.view.window?.windowScene else { return call.reject("no scene") }
-            do { try await AppStore.presentOfferCodeRedeemSheet(in: scene); call.resolve(["ok": true]) }
-            catch { call.reject(error.localizedDescription) }
+            if #available(iOS 16.0, *) {
+                do { try await AppStore.presentOfferCodeRedeemSheet(in: scene); call.resolve(["ok": true]) }
+                catch { call.reject(error.localizedDescription) }
+            } else { SKPaymentQueue.default().presentCodeRedemptionSheet(); call.resolve(["ok": true]) }
         }
     }
     @objc func plusRestore(_ call: CAPPluginCall) {
