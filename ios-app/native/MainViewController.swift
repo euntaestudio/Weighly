@@ -1,4 +1,4 @@
-// © 2026 Euntae Studio. All rights reserved.
+// © 2026 euntae studio. All rights reserved.
 import UIKit
 import Capacitor
 import WidgetKit

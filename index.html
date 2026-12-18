@@ -1,12 +1,12 @@
 <!doctype html>
-<!-- Weighly · © 2026 Euntae Studio. All rights reserved. -->
+<!-- Weighly · © 2026 euntae studio. All rights reserved. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="하루 한 번 몸무게를 기록하고 흐름을 보는 앱">
-<meta name="author" content="Euntae Studio">
-<meta name="copyright" content="© 2026 Euntae Studio. All rights reserved.">
+<meta name="author" content="euntae studio">
+<meta name="copyright" content="© 2026 euntae studio. All rights reserved.">
 <meta name="theme-color" content="#F7F6F3">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
@@ -204,7 +204,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
 .barwrap{position:relative;width:100%;margin-top:6px}
-.c-ms{stroke:var(--faint);stroke-width:1;stroke-dasharray:2 4}
+.c-ms{stroke:var(--faint);stroke-width:1.2;stroke-dasharray:5 4}
 .c-ms.on{stroke:var(--accent);stroke-dasharray:none;opacity:.45}
 .c-mstxt{fill:var(--sub);font-size:12px;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}  /* wide halo: the label sits on its own line */
 .c-mstxt.on{fill:var(--accent);font-weight:600}
@@ -434,7 +434,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .c-axt{fill:var(--sub);font-size:12px;font-weight:600;font-family:var(--font)}
 .c-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .c-area{fill:var(--accent);opacity:.1}
-.c-goal{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4;opacity:.75}
+.c-goal{stroke:var(--faint);stroke-width:1.2;stroke-dasharray:5 4}
 .c-goaltxt{fill:var(--accent);font-size:12px;font-weight:600;font-family:var(--font);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
 .c-dot{fill:var(--card);stroke:var(--accent);stroke-width:2}
 .c-end{fill:var(--accent)}
@@ -466,6 +466,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 /* settings */
 .stitle{font-size:15px;font-weight:600;color:var(--sub);padding:10px 4px 0}
 .group{background:var(--card);border-radius:16px;padding:0 16px}
+.srow.prow{min-height:55px;padding:0 15px;background:var(--bg);border-radius:12px;border-bottom:0}  /* PLUS preview rows inside sheets: lower than settings rows (2026.12.18 Tae) */
 .srow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:65px;box-sizing:border-box;border-bottom:1px solid var(--line2);width:100%;background:none;border-left:0;border-right:0;border-top:0;padding:15px 0;text-align:left;font-size:15px;line-height:1.4}
 .srow > *{min-height:34px;display:flex;align-items:center}
 .srow > .lbl{min-height:0}
@@ -499,14 +500,14 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .unitin{display:flex;align-items:center;justify-content:flex-end;width:165px;height:45px;box-sizing:border-box;padding:0 12px;border-radius:10px;background:var(--bg);flex:none}
 .unitin:focus-within{box-shadow:inset 0 0 0 1.5px var(--fg)}
 .unitin span{font-size:15px;font-weight:500;color:var(--sub);margin-left:4px;flex:none}
-.nin{flex:1;min-width:0;width:100%;height:40px;border:0;background:transparent;text-align:right;padding:0;font-size:18px;font-weight:600;outline:none}
+.nin{flex:1;min-width:0;width:100%;height:40px;border:0;background:transparent;text-align:right;padding:0;font-size:15px;font-weight:600;outline:none}
 .nin:focus-visible{outline:none}
 /* × to empty a number field for good (tapping a field alone keeps the old value) */
 .nclr{flex:none;width:28px;height:28px;margin-left:-6px;border:0;border-radius:14px;background:transparent;color:var(--faint);display:flex;align-items:center;justify-content:center;padding:0}
 .nclr svg{width:14px;height:14px}
 .nclr[hidden]{display:none}
-.din{display:flex;align-items:center;justify-content:flex-end;width:165px;height:45px;box-sizing:border-box;border:0;border-radius:10px;padding:0 12px;background:var(--bg);font-size:18px;font-weight:600;flex:none}
-.dpick{position:relative;display:inline-flex;align-items:center;justify-content:flex-end;width:165px;height:45px;box-sizing:border-box;flex:none;padding:0 12px;border:0;border-radius:10px;background:var(--bg);color:var(--fg);font-size:18px;font-weight:600}
+.din{display:flex;align-items:center;justify-content:flex-end;width:165px;height:45px;box-sizing:border-box;border:0;border-radius:10px;padding:0 12px;background:var(--bg);font-size:15px;font-weight:600;flex:none}
+.dpick{position:relative;display:inline-flex;align-items:center;justify-content:flex-end;width:165px;height:45px;box-sizing:border-box;flex:none;padding:0 12px;border:0;border-radius:10px;background:var(--bg);color:var(--fg);font-size:15px;font-weight:600}
 .dpick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0}
 .avatar{width:40px;height:40px;border-radius:20px;background:var(--accentSoft);color:var(--accentInk);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
 .avatar svg{width:22px;height:22px}
@@ -520,7 +521,7 @@ svg.chart{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:cr
 .flabel{font-size:15px;color:var(--sub);margin:4px 0 -4px}
 .frow .tin.short{flex:none;width:165px;margin-left:16px}
 #goalForm .qchips{padding:25px 0}
-#goalForm #gN{border:0;background:var(--bg);text-align:right;font-size:18px;font-weight:600}
+#goalForm #gN{border:0;background:var(--bg);text-align:right;font-size:15px;font-weight:600}
 #goalForm #gN::placeholder{font-weight:400;color:var(--faint)}
 .tin{flex:1;min-width:0;height:45px;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:15px;background:var(--card)}
 input::placeholder,textarea::placeholder{color:var(--faint)}
@@ -584,7 +585,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .primary.pbuy{background:var(--accent);color:var(--onAccent)}
 .plusown{margin-top:5px;height:56px;box-sizing:border-box;border-radius:25px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-weight:600}
 .plusown svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.plusfoot{margin:auto 0 0;padding-top:15px;text-align:center;font-size:15px;color:var(--sub)}
+.plusfoot{margin:auto 0 0;padding-top:10px;text-align:center;font-size:15px;color:var(--sub)}
 .plusfoot.mid{margin:auto 0;padding:15px 0}  /* bought: the note sits in the middle of the empty space (2026.12.17 Tae) */
 .textlink{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:15px;padding:10px;align-self:center}
 .pvdesc{margin:0;font-size:15px;color:var(--sub);white-space:pre-line}
@@ -624,7 +625,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 </div>
 <div id="layer" hidden></div>
 <div id="lock" hidden></div>
-<div id="splash" aria-hidden="true"><b>Weighly</b><span id="splTag"></span><small>© 2026 Euntae Studio</small></div>
+<div id="splash" aria-hidden="true"><b>Weighly</b><span id="splTag"></span><small>© 2026 euntae studio</small></div>
 <div id="tut" hidden></div>
 
 <script>
@@ -634,10 +635,10 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.84';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.85';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
-  fcAt:d=>`지금 속도가 이어지면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
+  fcAt:d=>`지금 속도라면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
   msNext:(v, r)=>`다음 중간 목표: ${v} (${r} 남음)`, splashTag:'하루 한 번, 몸무게만', msTitle:'중간 목표 달성!', msBody:(v, l)=>`${v}까지 왔어요.<br>목표까지 ${l} 남았어요.`, msBodyHide:'잘하고 있어요.',
   tabHome:'홈', tabCal:'캘린더', tabList:'목록', tabChart:'그래프', tabSet:'설정',
   today:'오늘', latest:'최근 기록', relToday:'오늘', relYest:'어제',
@@ -696,7 +697,7 @@ ko:{
   pvMs:'큰 목표를 작은 단계로 나눠요.\n목표 팝업 그래프에서 단계마다 확인해요.', pvIcon:'홈 화면 아이콘을 테마에 맞춰 바꿔요.\n6가지 중에 골라요.',
   pvMood:'색감을 더한 차분한 테마예요. 앞으로 나올 추가 테마도 사용할 수 있어요.', pvSmall:'작은 위젯', pvMedium:'중간 위젯', pvFcTop:'목표 팝업에서 보여요',
   pvMsNext:'다음 중간 목표', pvMsLeft:'0.2kg 남음', wLatest:'최근 기록', wToday:'오늘', wDone:'오늘 기록 완료', w4w:'최근 4주', wToGoal:'목표까지',
-  widgetRow:'홈 화면 위젯', widgetHelp:'1. 홈 화면의 빈 곳을 길게 눌러요.\n2. 왼쪽 위 편집 > 위젯 추가를 눌러요.\n3. Weighly를 찾아 작은 위젯이나 중간 위젯을 골라요.',
+  widgetRow:'홈 화면 위젯', widgetHelp:'홈 화면에서 Weighly를 찾아 작은 위젯이나 중간 위젯을 선택해 적용할 수 있어요.',
   iconRow:'앱 아이콘', licRow:'오픈소스 라이선스', licIntro:'Weighly는 IBM Plex Sans KR 글꼴을 써요. 이 글꼴은 SIL Open Font License 1.1을 따라요.',
   bioRow:n=>`${n}로 열기`, bioNone:'이 기기에서는 쓸 수 없어요.', bioNeedLock:'앱 잠금을 켜면 쓸 수 있어요.', bioReason:'Weighly 잠금을 열어요.',
   remindSub:'정한 시간에 기록할 때를 알려 줘요.', remindEdit:'알림 시간과 요일', remindHelp:'고른 요일, 고른 시간에 알림이 와요.', remindTime:'시간', remindDays:'요일', remindNoDay:'요일을 하나 이상 골라 주세요.',
@@ -725,11 +726,11 @@ ko:{
   tut7T:'흐름 보기', tut7B:'<b>그래프</b> 탭에서 기간별 변화와\n7일 평균을 볼 수 있어요.\n\n<b>보관함</b>에서는 지난 목표와\n저장한 기간을 다시 볼 수 있어요.',
   prev:'이전', listLong:'긴\u00a0기간은 그래프 탭의 <span class="nw">‘표’에서</span> 한\u00a0번에 볼 수 있어요.',
   skip:'건너뛰기', next:'다음', startApp:'시작하기', tutAgain:'튜토리얼 다시 보기', tipEye:'숫자를 가리거나 다시 보여줘요.', tipChart:'그래프를 길게 누르면 그날의 값을 볼 수 있어요.',
-  appSec:'앱', secHome:'아이콘·위젯', appVer:'버전', rate:'평가하기', theme:'테마', thAuto:'자동', thLight:'라이트', thDark:'다크', darkStyle:'다크 스타일', lightStyle:'라이트 스타일', lsA:'세이지', lsB:'스톤', dsA:'그래파이트', dsB:'앰버', moodStyle:'무드', dsC:'포레스트', dsD:'모카', fontSize:'글씨 크기', fsS:'작게', fsM:'보통', fsL:'크게', items:'기록 항목', itemsAll:'전체', itemsW:'몸무게만', rangeTitle:'그래프 기간', apply:'적용', resetRange:'최근 기간으로 돌아가기', rateLater:'앱스토어에 출시하면 열려요.', privacy:'개인정보 처리방침', contact:'문의하기', sendMail:'메일 보내기',
+  appSec:'앱', secHome:'아이콘·위젯', appVer:'버전', rate:'평가하기', theme:'테마', thAuto:'자동', thLight:'라이트', thDark:'다크', darkStyle:'다크', lightStyle:'라이트', lsA:'세이지', lsB:'스톤', dsA:'그래파이트', dsB:'앰버', moodStyle:'무드', dsC:'포레스트', dsD:'모카', fontSize:'글씨 크기', fsS:'작게', fsM:'보통', fsL:'크게', items:'기록 항목', itemsAll:'전체', itemsW:'몸무게만', rangeTitle:'그래프 기간', apply:'적용', resetRange:'최근 기간으로 돌아가기', rateLater:'앱스토어에 출시하면 열려요.', privacy:'개인정보 처리방침', contact:'문의하기', sendMail:'메일 보내기',
   contactBody:'문의, 오류 제보, 기능 제안을 보내주세요.', contactAddr:'euntaestudio@gmail.com'
 },
 en:{
-  fcAt:d=>`If this pace continues, you could reach your goal around ${d}.`, fcNote:n=>`An estimate only, based on ${n} entries from the last 4 weeks.<br>Weight doesn’t drop evenly, so actual results may differ.`, msPct:(p,kg,up)=>`You’ve reached ${p}% of your ${kg} ${up ? 'gain' : 'loss'} goal.`, fcNone:'Your current trend isn’t enough to estimate a date.',
+  fcAt:d=>`If this pace continues, you could reach your goal around ${d}.`, fcNote:n=>`An estimate based on ${n} entries from the last 4 weeks.<br>Weight doesn’t drop evenly, so actual results may differ.`, msPct:(p,kg,up)=>`You’ve reached ${p}% of your ${kg} ${up ? 'gain' : 'loss'} goal.`, fcNone:'Your current trend isn’t enough to estimate a date.',
   msNext:(v, r)=>`Next milestone: ${v} (${r} to go)`, splashTag:'Once a day, just your weight', msTitle:'Milestone reached!', msBody:(v, l)=>`You’re down to ${v}.<br>${l} to go.`, msBodyHide:'Nice work!',
   tabHome:'Home', tabCal:'Calendar', tabList:'List', tabChart:'Charts', tabSet:'Settings',
   today:'Today', latest:'Latest', relToday:'today', relYest:'yesterday',
@@ -788,7 +789,7 @@ en:{
   pvMs:'Break a big goal into smaller steps.\nTrack each one on the goal chart.', pvIcon:'Match your Home Screen icon to your theme.\nChoose from six.',
   pvMood:'Calm themes with a touch of color, plus any new themes we add.', pvSmall:'Small', pvMedium:'Medium', pvFcTop:'Shown in the goal popup',
   pvMsNext:'Next milestone', pvMsLeft:'0.2kg to go', wLatest:'Latest', wToday:'today', wDone:'Logged today', w4w:'Last 4 weeks', wToGoal:'to go',
-  widgetRow:'Home Screen widget', widgetHelp:'1. Touch and hold an empty area of the Home Screen.\n2. Tap Edit > Add Widget in the top-left corner.\n3. Find Weighly and choose the small or medium widget.',
+  widgetRow:'Home Screen widget', widgetHelp:'On your Home Screen, find Weighly and choose the small or medium widget.',
   iconRow:'App icon', licRow:'Open Source Licenses', licIntro:'Weighly uses the IBM Plex Sans KR typeface, licensed under the SIL Open Font License 1.1.',
   bioRow:n=>`Unlock with ${n}`, bioNone:'Not available on this device.', bioNeedLock:'Turn on App Lock first.', bioReason:'Unlock Weighly.',
   remindSub:'A nudge to log at the time you choose.', remindEdit:'Time and days', remindHelp:'Get a reminder on the days and at the time you pick.', remindTime:'Time', remindDays:'Days', remindNoDay:'Pick at least one day.',
@@ -817,7 +818,7 @@ en:{
   tut7T:'See the trend', tut7B:'See changes and the 7-day average\nin <b>Charts</b>.\n\nThe <b>Archive</b> keeps past goals\nand saved periods.',
   prev:'Back', listLong:'For long periods, use ‘Table’ in Charts.',
   skip:'Skip', next:'Next', startApp:'Get started', tutAgain:'Replay tutorial', tipEye:'Hide or show your numbers.', tipChart:'Press and hold the chart to see each day’s value.',
-  appSec:'App', secHome:'Icons & Widgets', appVer:'Version', rate:'Rate', theme:'Theme', thAuto:'Auto', thLight:'Light', thDark:'Dark', darkStyle:'Dark style', lightStyle:'Light style', lsA:'Sage', lsB:'Stone', dsA:'Graphite', dsB:'Amber', moodStyle:'Mood', dsC:'Forest', dsD:'Mocha', fontSize:'Text size', fsS:'Small', fsM:'Default', fsL:'Large', items:'Entries', itemsAll:'All', itemsW:'Weight only', rangeTitle:'Chart period', apply:'Apply', resetRange:'Back to recent period', rateLater:'Available once the app is on the App Store.', privacy:'Privacy policy', contact:'Contact us', sendMail:'Send Email',
+  appSec:'App', secHome:'Icons & Widgets', appVer:'Version', rate:'Rate', theme:'Theme', thAuto:'Auto', thLight:'Light', thDark:'Dark', darkStyle:'Dark', lightStyle:'Light', lsA:'Sage', lsB:'Stone', dsA:'Graphite', dsB:'Amber', moodStyle:'Mood', dsC:'Forest', dsD:'Mocha', fontSize:'Text size', fsS:'Small', fsM:'Default', fsL:'Large', items:'Entries', itemsAll:'All', itemsW:'Weight only', rangeTitle:'Chart period', apply:'Apply', resetRange:'Back to recent period', rateLater:'Available once the app is on the App Store.', privacy:'Privacy policy', contact:'Contact us', sendMail:'Send Email',
   contactBody:'Send us questions, bug reports, or ideas.', contactAddr:'euntaestudio@gmail.com'
 }};
 
@@ -1013,7 +1014,8 @@ function openSheet(html, onMount){
    never the text or boxes. On a tall phone it keeps the full 25 / 15 spacing. */
 function squeezeGoal(sh){ const f = sh && sh.querySelector('#goalForm'); if (!f) return;
   const chips = f.querySelector('.qchips');
-  for (const g of [25, 20, 15]) { f.style.gap = g + 'px'; if (chips) chips.style.padding = g + 'px 0'; if (sh.scrollHeight <= sh.clientHeight) break; } }
+  const fit = () => { for (const g of [25, 20, 15]) { f.style.gap = g + 'px'; if (chips) chips.style.padding = g + 'px 0'; if (sh.scrollHeight <= sh.clientHeight) break; } };
+  fit(); if (document.fonts) document.fonts.ready.then(() => { if (sh.isConnected) fit(); }); }
 let shDrag = null, shNoClick = false;
 document.addEventListener('pointerdown', e => {
   const sh = e.target.closest && e.target.closest('.sheet'); if (!sh) return;
@@ -1133,10 +1135,11 @@ function goalExtras(){
   const fc = !f ? '' : f.none ? `<p style="margin:0">${t('fcNone')}</p>` : `<p style="margin:0">${t('fcAt', ymd(f.date))}</p><p class="small" style="margin:4px 0 0">${t('fcNote', f.n)}</p>`;
   const ms = m ? `<p class="num" style="margin:${fc ? '10px' : '0'} 0 0">${t('msNext', m.v.toFixed(1) + U(), m.left.toFixed(1) + U())}</p>` : '';
   const pc = `<p class="num" style="margin:${fc ? '10px' : '0'} 0 0">${t('msPct', pct, Math.abs(r1(toU(g.startW)) - r1(toU(g.target))).toFixed(1) + U(), g.target > g.startW)}</p>`;
-  const lock = '' && `<div class="group" style="background:var(--bg);margin-top:10px">${['fc','ms'].map(k => `<button class="srow" data-act="preview" data-v="${k}"><span class="lblrow">${t(k === 'fc' ? 'fFcT' : 'fMsT')}${badge()}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>`).join('')}</div>`;
+  const lock = '' && `<div class="group" style="background:var(--bg);margin-top:10px">${['fc','ms'].map(k => `<button class="srow prow" data-act="preview" data-v="${k}"><span class="lblrow">${t(k === 'fc' ? 'fFcT' : 'fMsT')}${badge()}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>`).join('')}</div>`;
   return `<div class="goalextra">${fc}${pc}${ms.replace(/margin:[^"]*/, 'margin:4px 0 0')}${lock}</div>`;
 }
 
+const textW = (txt, font) => { const c = textW.c || (textW.c = document.createElement('canvas').getContext('2d')); c.font = font; return c.measureText(txt).width; };
 /* ---------- views ---------- */
 function vHome(){
   const tk = todayK(), lw = latestW(), g = S.goal, hide = S.settings.hideNum;
@@ -1299,10 +1302,12 @@ function buildChart(pts, k0, k1, flags, unitLbl, avg, yName, target, ms, hx = 0)
     } else {
       s += `<line class="c-flag" x1="${xx.toFixed(1)}" y1="21" x2="${xx.toFixed(1)}" y2="${H - Bm}"/><path class="c-star" transform="translate(${(xx - 7).toFixed(1)} 2) scale(.5833)" d="${STAR}"/>`;
     } });
+  /* goal report: the labels (25% · 50% · 75% · goal) sit at the left and every line starts at the same x, 10 after the widest label (2026.12.18 Tae) */
+  const lx0 = ms ? Lm + 4 + Math.max(...[t('goal'), ...ms.list.map((v, i) => (ms.list.length === 3 ? (i + 1) * 25 : 50) + '%')].map(x => textW(x, '600 12px ' + getComputedStyle(document.body).fontFamily))) + 10 : Lm;
   if (target != null) { const ty = Y(target).toFixed(1);
-    s += `<line class="c-goal" x1="${Lm}" y1="${ty}" x2="${W - Rm}" y2="${ty}"/><text class="c-goaltxt" x="${Lm + 4}" y="${(ms ? +ty + 3.5 : +ty - 5).toFixed(1)}">${esc(ms ? t('goal') : t('goalLine', target.toFixed(1)))}</text>`; }
+    s += `<line class="c-goal" x1="${ms ? lx0.toFixed(1) : Lm}" y1="${ty}" x2="${W - Rm}" y2="${ty}"/><text class="c-goaltxt" x="${Lm + 4}" y="${(ms ? +ty + 3.5 : +ty - 5).toFixed(1)}">${esc(ms ? t('goal') : t('goalLine', target.toFixed(1)))}</text>`; }
   if (ms) ms.list.forEach((v, i) => { const on = i < ms.hit ? ' on' : '', yy = Y(v).toFixed(1);
-    s += `<line class="c-ms${on}" x1="${Lm}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/><text class="c-mstxt${on}" x="${Lm + 4}" y="${(+yy + 3.5).toFixed(1)}">${ms.list.length === 3 ? (i + 1) * 25 : 50}%</text>`; });
+    s += `<line class="c-ms${on}" x1="${lx0.toFixed(1)}" y1="${yy}" x2="${W - Rm}" y2="${yy}"/><text class="c-mstxt${on}" x="${Lm + 4}" y="${(+yy + 3.5).toFixed(1)}">${ms.list.length === 3 ? (i + 1) * 25 : 50}%</text>`; });
   const line = pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ');
   const lx = X(pts[pts.length-1][0]), ly = Y(pts[pts.length-1][1]);
   s += `<path class="c-area" d="M${X(pts[0][0]).toFixed(1)},${H - Bm} L${line.replace(/ /g, ' L')} L${lx.toFixed(1)},${H - Bm} Z"/>`;
@@ -1515,7 +1520,7 @@ function vSet(){
     <button class="srow" data-act="privacy"><span>${t('privacy')}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>
     <button class="srow" data-act="licenses"><span>${t('licRow')}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>
   </div>
-  <p class="small" style="text-align:center;margin:6px 0 0">© 2026 Euntae Studio. All rights reserved.</p>`;
+  <p class="small" style="text-align:center;margin:6px 0 0">© 2026 euntae studio. All rights reserved.</p>`;
 }
 
 /* ---------- render ---------- */
@@ -1668,6 +1673,10 @@ addEventListener('resize', () => { if (UI.tab === 'set') render(true); });
 
 /* ---------- record sheet ---------- */
 /* Where the letters themselves sit (not the line box): measured with the canvas, so space under/over the glyphs doesn't skew centring. */
+/* box padding measured to the letters: top and bottom ink sit as far from the edges as the left side (tae-app-common 18) */
+function inkPad(box, side){ if (!box) return; const ps = [...box.children].filter(e => e.textContent.trim()); if (!ps.length) return;
+  box.style.padding = side + 'px'; const r = box.getBoundingClientRect(), a = inkBox(ps[0]), b = inkBox(ps[ps.length - 1], true); if (!a || !b) return;
+  box.style.paddingTop = Math.max(0, side - (a.top - r.top - side)) + 'px'; box.style.paddingBottom = Math.max(0, side - (r.bottom - b.bottom - side)) + 'px'; }
 function inkBox(el, last){
   const r = document.createRange(); r.selectNodeContents(el); const ls = r.getClientRects(); if (!ls.length) return null;
   const ln = last ? ls[ls.length - 1] : ls[0], cs = getComputedStyle(el), z = parseFloat(getComputedStyle(el.closest('.zw') || el).zoom) || 1;
@@ -1714,7 +1723,7 @@ function openRecord(k, mode){
         <div style="display:flex;align-items:center;gap:10px"><label for="rMemo" style="flex:none;width:65px;font-size:15px;color:var(--sub);line-height:45px">${t('memo')}</label>
           <input class="tin" id="rMemo" maxlength="40" placeholder="${t('memoPh')}" value="${esc(r.memo || '')}">
           <button type="button" class="flagbtn" id="rFlag" data-act="flagTog" aria-pressed="${!!r.flag}" aria-label="${t('flagLabel')}">${svg('star')}</button></div>
-        <span class="small flaghint" style="margin-top:9px">${t('flagHint')}</span>
+        <span class="small flaghint" style="margin-top:4px">${t('flagHint')}</span>
       </div>
     </div>
     <p class="small rhint" style="margin:0;text-align:center">${t('ruleHint')}</p>
@@ -1778,7 +1787,7 @@ function openGoal(){
     <p class="warn" id="gWarn" hidden></p>
     <p class="small" style="margin:0">${t(L() === 'en' ? 'paceNote' : 'paceShort')}<br>${t('paceSrc')}</p>
     <p class="err" id="gErr" hidden></p>
-    ${g && !isPlus() ? `<button type="button" class="srow" data-act="preview" data-v="report" style="background:var(--bg);border-radius:12px;padding:0 15px"><span class="lblrow">${t('repRow')}${badge()}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>` : ''}
+    ${g && !isPlus() ? `<button type="button" class="srow prow" data-act="preview" data-v="report"><span class="lblrow">${t('repRow')}${badge()}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>` : ''}
     <div style="display:flex;gap:10px"><button class="secondary solid" type="submit">${t('save')}</button>${g ? `<button type="button" class="secondary danger" data-act="removeGoal">${t('del')}</button>` : ''}</div>
   </form>`, sh => {
     const gW = sh.querySelector('#gW');
@@ -1892,7 +1901,9 @@ function openLive(hx = 0){
       <button class="secondary danger" data-act="removeGoal">${t('del')}</button>
     </div>`);
   const sh = layer.querySelector('.sheet'), sv = sh && sh.querySelector('svg.chart');
-  if (sh && sv && !hx) { const o = sh.scrollHeight - sh.clientHeight; if (o > 1) openLive(-(o + 1) * 340 / sv.getBoundingClientRect().width); }  // too tall for this phone: a shorter chart
+  const fit = () => { if (!sh || !sh.isConnected) return; inkPad(sh.querySelector('.goalextra'), 20);
+    if (sv && !hx) { const o = sh.scrollHeight - sh.clientHeight; if (o > 1) openLive(-(o + 1) * 340 / sv.getBoundingClientRect().width); } };  // too tall for this phone: a shorter chart
+  fit(); if (document.fonts) document.fonts.ready.then(fit);
 }
 
 /* ---------- CSV ---------- */
@@ -1933,12 +1944,16 @@ function endTut(){ document.getElementById('tut').hidden = true; S.settings.tutS
 function openName(){
   let av = S.settings.avatar || '';
   const opts = [''].concat(AVATARS);
-  openSheet(`${sheetHead(t('nameTitle'))}<form id="nameForm" novalidate style="display:flex;flex-direction:column;gap:14px">
+  openSheet(`${sheetHead(t('nameTitle'))}<form id="nameForm" novalidate style="display:flex;flex-direction:column;gap:0">
     <input class="tin" id="nm" maxlength="20" aria-label="${t('nameTitle')}" placeholder="${t('namePh')}" value="${esc(S.settings.name || '')}" style="flex:none">
-    <p class="flabel">${t('avatarTitle')}</p>
+    <p class="flabel" id="avLbl" style="margin:20px 0 10px">${t('avatarTitle')}</p>
     <div class="avpick" role="group" aria-label="${t('avatarTitle')}">${opts.map(e => `<button type="button" data-av="${e}" aria-pressed="${e === av}" aria-label="${e || t('avatarNone')}">${e || `<svg class="avnone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 18L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`}</button>`).join('')}</div>
-    <button class="primary" type="submit">${t('save')}</button></form>`, sh => {
+    <button class="primary" type="submit" id="nmSave">${t('save')}</button></form>`, sh => {
     const nm = sh.querySelector('#nm');
+    /* icons → Save matches name box → label, measured to the label's letters (2026.12.18 Tae) */
+    const gapFix = () => { const lb = sh.querySelector('#avLbl'), ib = typeof inkBox === 'function' ? inkBox(lb) : null, sv = sh.querySelector('#nmSave');
+      const g = ib ? Math.round(ib.top - nm.getBoundingClientRect().bottom) : 25; sv.style.marginTop = g + 'px'; };
+    gapFix(); if (document.fonts) document.fonts.ready.then(() => { if (sh.isConnected) gapFix(); });
     sh.querySelectorAll('[data-av]').forEach(b => b.addEventListener('click', () => { av = b.dataset.av; sh.querySelectorAll('[data-av]').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
     sh.querySelector('#nameForm').addEventListener('submit', e => { e.preventDefault(); S.settings.name = nm.value.trim(); S.settings.avatar = av; persist(); closeSheet(); render(true); });
   });
@@ -2329,7 +2344,7 @@ function msMini(rep){
   const ys = [56.7, 55.5, 54.0, 52.5], Y = v => 15 + (56.9 - v) / (56.9 - 52.3) * 120;
   const path = [56.7,56.6,56.5,56.6,56.3,56.2,56.0,55.9,56.0,55.7,55.5,55.4,55.6,55.2,55.0,54.9,55.0,54.7,54.6,54.5,54.6,54.4,54.3,54.2].map((v, i) => `${(45 + i * 200 / 23).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
   return `<div class="card" style="background:var(--bg);padding:15px 20px"><svg viewBox="0 0 290 150" style="width:100%;display:block;overflow:visible">
-    ${ys.slice(1).map((v, i) => `<line x1="45" x2="290" y1="${Y(v)}" y2="${Y(v)}" stroke="${i === 0 ? 'var(--accent)' : 'var(--faint)'}" stroke-dasharray="3 3" stroke-width="1"/><text x="290" y="${Y(v) - 5}" text-anchor="end" font-size="12" fill="var(--sub)">${['25%','50%','75%'][i]}</text>`).join('')}
+    ${ys.slice(1).map((v, i) => `<line x1="45" x2="290" y1="${Y(v)}" y2="${Y(v)}" stroke="${i === 0 ? 'var(--accent)' : 'var(--faint)'}" ${i === 0 ? 'opacity=".45"' : 'stroke-dasharray="5 4"'} stroke-width="${i === 0 ? 1 : 1.2}"/><text x="290" y="${Y(v) - 5}" text-anchor="end" font-size="12" fill="var(--sub)">${['25%','50%','75%'][i]}</text>`).join('')}
     ${ys.map((v, i) => `<text x="35" y="${Y(v) + 4}" text-anchor="end" font-size="12" font-weight="${i === 1 ? 700 : 400}" fill="${i === 1 ? 'var(--accent)' : 'var(--sub)'}">${v.toFixed(1)}</text>`).join('')}
     <polyline points="${path}" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="245" cy="${Y(54.2)}" r="3.5" fill="var(--accent)"/>
     <text x="245" y="${Y(54.2) - 10}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fg)">54.2</text>

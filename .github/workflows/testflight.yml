@@ -1,4 +1,4 @@
-# © 2026 Euntae Studio. All rights reserved.
+# © 2026 euntae studio. All rights reserved.
 # Builds the signed iOS app on a cloud Mac and uploads it to TestFlight.
 # Run it by hand: Actions → TestFlight upload → Run workflow.
 # Signing: a temporary distribution certificate per run (asc.py), revoked at the end.

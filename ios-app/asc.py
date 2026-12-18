@@ -1,4 +1,4 @@
-# © 2026 Euntae Studio. All rights reserved.
+# © 2026 euntae studio. All rights reserved.
 # App Store Connect API helper for the TestFlight workflow.
 # Reads ASC_ISSUER_ID, ASC_KEY_ID and the key file path (ASC_KEY_PATH) from the environment.
 # `prepare`: checks the key, makes sure both bundle IDs exist with App Groups on,

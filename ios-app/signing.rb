@@ -1,4 +1,4 @@
-# © 2026 Euntae Studio. All rights reserved.
+# © 2026 euntae studio. All rights reserved.
 # TestFlight workflow only: sign each target by hand with the profiles made by asc.py sign.
 # Usage: ruby signing.rb TEAM_ID
 require 'xcodeproj'

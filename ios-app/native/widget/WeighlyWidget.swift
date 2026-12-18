@@ -1,4 +1,4 @@
-// © 2026 Euntae Studio. All rights reserved.
+// © 2026 euntae studio. All rights reserved.
 // Home Screen widgets (iOS 17+): small = latest weight + log today, medium = 4-week trend.
 // Layout follows the design team's final version (Weighly_status.md 4. 홈 화면 위젯, 2026.12.15).
 import SwiftUI

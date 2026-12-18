@@ -1,6 +1,6 @@
 # Weighly
 
-하루 한 번 몸무게를 기록하고 흐름을 보는 앱 (ver 0.84)
+하루 한 번 몸무게를 기록하고 흐름을 보는 앱 (ver 0.85)
 
 ## 들어 있는 파일
 
@@ -41,4 +41,4 @@
 
 ---
 
-© 2026 Euntae Studio. All rights reserved.
+© 2026 euntae studio. All rights reserved.

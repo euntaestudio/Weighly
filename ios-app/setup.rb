@@ -1,4 +1,4 @@
-# © 2026 Euntae Studio. All rights reserved.
+# © 2026 euntae studio. All rights reserved.
 # Run after `npx cap add ios`: adds the native bridge, URL scheme and widget extension.
 require 'xcodeproj'
 require 'fileutils'
