@@ -75,6 +75,8 @@ class NativePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewControllerDele
         CAPPluginMethod(name: "iconInfo", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "iconSet", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "web", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "redeem", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "review", returnType: CAPPluginReturnPromise),
     ]
     static let plusID = "com.euntaestudio.weighly.plus"   // App Store Connect: non-consumable in-app purchase
     var updates: Task<Void, Never>?
@@ -191,6 +193,22 @@ class NativePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewControllerDele
                 @unknown default: call.resolve(["error": "unknown"])
                 }
             } catch { call.resolve(["error": error.localizedDescription]) }
+        }
+    }
+    // Apple's own rating prompt (the system decides whether it really shows)
+    @objc func review(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            guard let scene = self.bridge?.viewController?.view.window?.windowScene else { return call.reject("no scene") }
+            AppStore.requestReview(in: scene)
+            call.resolve(["ok": true])
+        }
+    }
+    // offer code sheet from the App Store (Weighly Plus codes)
+    @objc func redeem(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            guard let scene = self.bridge?.viewController?.view.window?.windowScene else { return call.reject("no scene") }
+            do { try await AppStore.presentOfferCodeRedeemSheet(in: scene); call.resolve(["ok": true]) }
+            catch { call.reject(error.localizedDescription) }
         }
     }
     @objc func plusRestore(_ call: CAPPluginCall) {

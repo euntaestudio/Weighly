@@ -587,6 +587,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .plusown svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .plusfoot{margin:auto 0 0;padding-top:10px;text-align:center;font-size:15px;color:var(--sub)}
 .plusfoot.mid{margin:auto 0;padding:15px 0}  /* bought: the note sits in the middle of the empty space (2026.12.17 Tae) */
+.predeem{margin:-10px -10px -10px auto;font-weight:400;white-space:nowrap}  /* code redeem link at the right end of the title row (2026.12.18 Tae) */
 .textlink{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:15px;padding:10px;align-self:center}
 .pvdesc{margin:0;font-size:15px;color:var(--sub);white-space:pre-line}
 .pvpic{margin-top:10px}
@@ -635,7 +636,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.86';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.87';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도라면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -685,7 +686,7 @@ ko:{
   account:'계정', nameEmpty:'이름을 정해주세요.', nameHint:'홈 화면에서 불러드릴 이름이에요.', nameTitle:'이름', avatarTitle:'프로필 아이콘', avatarNone:'아이콘 없음', nearGoal:r=>`거의 다 왔어요! 목표까지 ${r} 남았어요.`, nearGoalH:'거의 다 왔어요! 목표가 코앞이에요.', namePh:'이름', signIn:'계정 연동', 
   settings:'설정', security:'보안', appLock:'앱 잠금', changePin:'비밀번호 변경', faceId:'Face ID / 지문으로 열기',
   plusInUse:'사용 중', plusSub:'한 번 구매로 계속 사용해요. 구독이 아니에요.', plusOwnedSub:'Weighly Plus를 사용하고 있어요.',
-  plusBuy:p=>`${p}에 Weighly Plus 구매하기`, plusBuyNP:'Weighly Plus 구매하기', plusRestore:'구매 복원', plusFoot:'앞으로 추가될 Plus 기능도 추가 요금 없이 사용할 수 있어요.',
+  plusBuy:p=>`${p}에 Weighly Plus 구매하기`, plusBuyNP:'Weighly Plus 구매하기', plusRestore:'구매 복원', plusRedeem:'코드 입력', plusRedeemed:'Weighly Plus가 열렸어요.', plusFoot:'앞으로 추가될 Plus 기능도 추가 요금 없이 사용할 수 있어요.',
   plusAll:'Plus 기능 모두 보기', plusErrT:'구매하지 못했어요', plusErr:'잠시 뒤 다시 시도해 주세요.', plusPending:'구매 승인을 기다리고 있어요.',
   plusRestored:'구매를 복원했어요.', plusNone:'복원할 구매가 없어요.', plusTestLbl:'시험용 빌드', plusTestOff:'안 산 상태', plusTestOn:'산 상태',
   fWidgetT:'홈 화면 위젯', fWidgetD:'몸무게와 4주 흐름을 한눈에', fFcT:'목표 달성 예상일', fFcD:'지금 흐름으로 계산한 참고용 날짜',
@@ -777,7 +778,7 @@ en:{
   account:'Account', nameEmpty:'Add your name.', nameHint:'What the Home screen will call you.', nameTitle:'Name', avatarTitle:'Profile icon', avatarNone:'No icon', nearGoal:r=>`Almost there! Just ${r} to go.`, nearGoalH:'Almost there! Your goal is within reach.', namePh:'Name', signIn:'Sign in & sync',
   settings:'Settings', security:'Security', appLock:'App lock', changePin:'Change passcode', faceId:'Unlock with Face\u00a0ID\u00a0/ Touch\u00a0ID',
   plusInUse:'In Use', plusSub:'One purchase, yours to keep. Not a subscription.', plusOwnedSub:'You’re using Weighly Plus.',
-  plusBuy:p=>`Get Weighly Plus for ${p}`, plusBuyNP:'Get Weighly Plus', plusRestore:'Restore Purchase', plusFoot:'Future Plus features are included at no extra cost.',
+  plusBuy:p=>`Get Weighly Plus for ${p}`, plusBuyNP:'Get Weighly Plus', plusRestore:'Restore Purchase', plusRedeem:'Redeem Code', plusRedeemed:'Weighly Plus is unlocked.', plusFoot:'Future Plus features are included at no extra cost.',
   plusAll:'See All Plus Features', plusErrT:'Purchase Not Completed', plusErr:'Please try again later.', plusPending:'Waiting for purchase approval.',
   plusRestored:'Purchase restored.', plusNone:'No purchase to restore.', plusTestLbl:'Test build', plusTestOff:'Not bought', plusTestOn:'Bought',
   fWidgetT:'Home Screen Widgets', fWidgetD:'Your weight and 4-week trend at a glance', fFcT:'Goal Date Estimate', fFcD:'A rough date based on your current pace',
@@ -1055,6 +1056,10 @@ function archiveGoal(type, endK){
 }
 function callName(){ const n = esc((S.settings.name || '').trim()); return n && S.settings.avatar ? S.settings.avatar + '\u00a0 ' + n : n; }
 function withName(x){ const nm = callName(); return !nm ? x : L() === 'en' ? x.replace(/!$/, ', ' + nm + '!') : nm + '님, ' + x; }
+/* after a reached goal, ask Apple's rating prompt once per app version (Apple itself limits it to 3 times a year, 2026.12.18 Tae) */
+function askReview(){ const n = nativePlugin('Native'); if (!n) return;
+  try { if (localStorage.getItem('weighly.review') === APP_VER) return; localStorage.setItem('weighly.review', APP_VER); } catch(e) {}
+  setTimeout(() => { n.call('review').catch(() => {}); }, 600); }
 function checkGoal(onlyEnd){
   const g = S.goal; if (!g) return;
   const lw = latestW();
@@ -1062,7 +1067,7 @@ function checkGoal(onlyEnd){
     const down = g.startW > g.target;
     if ((down && lw.w <= g.target) || (!down && lw.w >= g.target)) {
       archiveGoal('achieved', lw.k);
-      dialog(withName(t('achievedTitle')), t('achievedText'), [{label:t('ok')}, {label:t('newGoal'), kind:'go', fn:openGoal}]);
+      dialog(withName(t('achievedTitle')), t('achievedText'), [{label:t('ok'), fn:askReview}, {label:t('newGoal'), kind:'go', fn:openGoal}]);
       return;
     }
   }
@@ -2191,6 +2196,7 @@ document.addEventListener('click', e => {
     case 'preview': openPreview(v); break;
     case 'plusBuy': plusBuy(); break;
     case 'plusRestore': plusRestore(); break;
+    case 'plusRedeem': plusRedeem(); break;
     case 'plusTest': plusSetTest(v === '1'); break;
     case 'widgetRow': if (isPlus()) openWidgetHelp(); else openPreview('widget'); break;
     case 'iconRow': if (isPlus()) openIconPicker(); else openPreview('icon'); break;
@@ -2300,10 +2306,10 @@ function setPlus(v){ PLUS = !!v; try { localStorage.setItem(PLUS_KEY, PLUS ? '1'
 function openPlus(){
   const own = PLUS;
   openSheet(`<div class="plustop">${UI.plusTest ? `<div style="display:flex;align-items:center;gap:8px"><span class="small">${t('plusTestLbl')}</span><div class="seg eq" style="width:${L() === 'en' ? 200 : 150}px;white-space:nowrap"><button data-act="plusTest" data-v="0" aria-pressed="${!own}">${t('plusTestOff')}</button><button data-act="plusTest" data-v="1" aria-pressed="${own}">${t('plusTestOn')}</button></div></div>` : '<span></span>'}<button class="xbtn" data-act="closeSheet" aria-label="${t('close')}">${svg('x')}</button></div>
-    <h2 class="plush">Weighly<span class="pbadge big">PLUS</span></h2>
+    <h2 class="plush">Weighly<span class="pbadge big">PLUS</span>${NATIVE && !own ? `<button class="textlink predeem" data-act="plusRedeem">${t('plusRedeem')}</button>` : ''}</h2>
     <p class="plussub">${own ? t('plusOwnedSub') : t('plusSub')}</p>
     <div class="pfeat">${FEATS.map(([ic, a, b]) => `<div><i><svg viewBox="0 0 24 24">${FICON[ic]}</svg></i><span style="margin:0"><b>${t(a)}</b><span>${t(b)}</span></span></div>`).join('')}</div>
-    <p class="plusfoot${own ? ' mid' : ''}">${t('plusFoot')}</p>
+    <p class="plusfoot${own ? ' mid' : ''}">${L() === 'ko' && S.settings.fs === 'l' ? t('plusFoot').replace(' 사용할', '<br>사용할') : t('plusFoot')}</p>
     ${own ? `<div class="plusown"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${t('plusInUse')}</div>`
       : `<button class="textlink" data-act="plusRestore">${t('plusRestore')}</button><button class="primary pbuy plusbtn" data-act="plusBuy">${buyLabel()}</button>`}
     `,
@@ -2372,6 +2378,9 @@ function pvGaps(sh){ const h = sh.querySelector('.pvh'), d = sh.querySelector('.
 function plusBuy(){ const n = nativePlugin('Native'); if (!n) return;
   n.plusBuy().then(d => { if (d && d.owned) { setPlus(true); openPlus(); } else if (d && d.pending) toast(t('plusPending')); else if (!(d && d.cancelled)) plusFail(); }).catch(plusFail); }
 function plusFail(){ dialog(t('plusErrT'), t('plusErr'), [{label:t('ok'), kind:'go'}]); }
+function plusRedeem(){ const n = nativePlugin('Native'); if (!n) return;
+  const check = () => n.plusInfo().then(d => { if (d && d.owned && !PLUS) { setPlus(true); openPlus(); toast(t('plusRedeemed')); } }).catch(() => {});
+  n.call('redeem').then(() => { check(); setTimeout(check, 1500); }).catch(plusFail); }
 function plusRestore(){ const n = nativePlugin('Native'); if (!n) return;
   n.plusRestore().then(d => { if (d && d.owned) { setPlus(true); openPlus(); toast(t('plusRestored')); } else toast(t('plusNone')); }).catch(plusFail); }
 /* Test builds only (TestFlight, made with "plus_test"): switch between the bought and not-bought app without paying. */
