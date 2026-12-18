@@ -635,7 +635,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.85';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.86';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도라면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -2001,7 +2001,7 @@ function dpClose(){ document.querySelectorAll('.dpinline').forEach(x => x.remove
 
 /* ---------- privacy / contact ---------- */
 /* Settings opens the full policy page directly, in the app's language. No in-app summary: it would need a second, separately maintained text that can drift from the real policy. */
-function openPrivacy(){ const u = 'https://euntaestudio.github.io/Weighly/privacy.html#' + L(); try { const w = window.open(u, '_blank', 'noopener'); if (!w) location.href = u; } catch(e) { location.href = u; } }
+function openPrivacy(){ const u = 'https://euntaestudio.github.io/Weighly/privacy.html#' + L(); const n = nativePlugin('Native'); if (n) { n.call('web', { url:u }).catch(() => { location.href = u; }); return; } try { const w = window.open(u, '_blank', 'noopener'); if (!w) location.href = u; } catch(e) { location.href = u; } }
 function mailURL(){ return `mailto:${t('contactAddr')}?subject=${encodeURIComponent('[Weighly] ' + t('contact'))}&body=${encodeURIComponent(mailBody())}`; }
 function mailBody(){ const d = UI.dev, os = (navigator.userAgent.match(/OS (\d+)_(\d+)/) || []);
   const dev = d && d.model ? d.model : (navigator.userAgent.match(/(iPhone|iPad|Android)[^;)]*/) || [''])[0], osv = d && d.os ? d.os : (os[1] ? os[1] + '.' + os[2] : '');

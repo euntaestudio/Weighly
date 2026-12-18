@@ -6,6 +6,7 @@ import LocalAuthentication
 import MessageUI
 import UserNotifications
 import StoreKit
+import SafariServices
 
 let appGroup = "group.com.euntaestudio.weighly"
 
@@ -73,6 +74,7 @@ class NativePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewControllerDele
         CAPPluginMethod(name: "plusRestore", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "iconInfo", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "iconSet", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "web", returnType: CAPPluginReturnPromise),
     ]
     static let plusID = "com.euntaestudio.weighly.plus"   // App Store Connect: non-consumable in-app purchase
     var updates: Task<Void, Never>?
@@ -210,6 +212,18 @@ class NativePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewControllerDele
         let name = call.getString("name")   // missing/null = back to the main icon
         DispatchQueue.main.async {
             UIApplication.shared.setAlternateIconName(name) { err in call.resolve(["ok": err == nil]) }
+        }
+    }
+
+    // MARK: in-app web view (Safari view) for the privacy policy page
+    @objc func web(_ call: CAPPluginCall) {
+        guard let s = call.getString("url"), let url = URL(string: s), url.scheme == "https" else { return call.reject("bad url") }
+        DispatchQueue.main.async {
+            guard let vc = self.bridge?.viewController else { return call.reject("no view") }
+            let sv = SFSafariViewController(url: url)
+            sv.dismissButtonStyle = .close
+            vc.present(sv, animated: true)
+            call.resolve(["ok": true])
         }
     }
 
