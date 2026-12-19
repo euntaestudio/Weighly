@@ -570,7 +570,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .plussheet > .zw{flex:1 0 auto;display:flex;flex-direction:column}
 .plustop{display:flex;justify-content:space-between;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 5px);height:45px}
 .plustop .xbtn{width:45px;height:45px;border-radius:22.5px;background:var(--bg)}
-.plush{display:flex;align-items:center;margin:auto 0 0;padding-top:5px;font-size:25px;font-weight:700}
+.plush{display:flex;align-items:center;margin:auto 0 0;padding-top:25px;font-size:25px;font-weight:700}
 .plussub{margin:10px 0 0;font-size:15px;color:var(--sub)}
 .pfeat{flex:0 0 auto;display:flex;flex-direction:column;margin-top:15px;background:var(--bg);border-radius:16px}
 .pfeat > div{flex:0 0 auto;display:flex;align-items:center;gap:15px;padding:10px 20px;border-top:1px solid var(--line2);height:90px;box-sizing:border-box}
@@ -585,8 +585,8 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .primary.pbuy{background:var(--accent);color:var(--onAccent)}
 .plusown{margin-top:5px;height:56px;box-sizing:border-box;border-radius:25px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-weight:600}
 .plusown svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.plussheet .plusfoot{margin:9px 0 0;padding:0;text-align:center;font-size:15px;color:var(--sub)}  /* box → note = note → Restore (2026.12.19 Tae); free space goes above the title */
-.plussheet .prest{margin-top:-1px}  /* + the sheet's 16 gap + the link's 10 padding = 25 */
+.plussheet .plusfoot{margin:auto 0 0;padding:10px 0 0;text-align:center;font-size:15px;color:var(--sub)}  /* box → note = note → Restore (2026.12.19 Tae); free space goes above the title */
+.plussheet .prest{margin-top:auto}  /* spare height is split evenly between top row → title, box → note and note → Restore (2026.12.19 Tae, rule 31) */
 .prest.ghost{visibility:hidden}  /* bought: keeps the same slot so In Use sits where the buy button is */
 .predeem{margin:-10px -10px -10px auto;font-weight:400;white-space:nowrap}  /* code redeem link at the right end of the title row (2026.12.18 Tae) */
 .textlink{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:15px;padding:10px;align-self:center}
@@ -639,7 +639,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.88';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.89';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도라면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -2323,7 +2323,9 @@ function openPlus(){
 function fitPlus(sh){
   const foot = sh.querySelector('.plusfoot'), rest = sh.querySelector('.prest'), rows = sh.querySelectorAll('.pfeat > div');
   const over = () => sh.scrollHeight > sh.clientHeight + 1;
-  for (const g of [25, 20, 15]) { foot.style.marginTop = (g - 16) + 'px'; rest.style.marginTop = (g - 26) + 'px'; if (!over()) return; }  /* the sheet adds a 16 gap between items */
+  if (!over()) return;  /* fits: keep the even auto gaps */
+  const d = Math.min(11, Math.ceil((sh.scrollHeight - sh.clientHeight) / 2));  /* shrink both gaps by the same amount, down to 15 */
+  foot.style.marginTop = rest.style.marginTop = (-d) + 'px'; if (!over()) return;
   for (const h of [85, 80, 75, 70]) { rows.forEach(r => r.style.height = h + 'px'); if (!over()) return; }
 }
 /* Small copies of the widgets for previews and the how-to sheet (sample numbers, the app's colours). */
