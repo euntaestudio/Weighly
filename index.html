@@ -551,7 +551,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 #tip i{position:absolute;width:12px;height:12px;background:var(--btn);transform:rotate(45deg);border-radius:2px}
 #tip.below i{top:-5px}
 #tip.above i{bottom:-5px}
-#toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:var(--btn);color:var(--btnFg);padding:10px 18px;border-radius:20px;font-size:15px;z-index:70;pointer-events:none;animation:fade .2s}
+#toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);box-sizing:border-box;text-align:center;background:var(--btn);color:var(--btnFg);padding:10px 18px;border-radius:20px;font-size:15px;z-index:70;pointer-events:none;animation:fade .2s}
 
 /* lock */
 #lock{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px}
@@ -570,7 +570,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .plussheet > .zw{flex:1 0 auto;display:flex;flex-direction:column}
 .plustop{display:flex;justify-content:space-between;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 5px);height:45px}
 .plustop .xbtn{width:45px;height:45px;border-radius:22.5px;background:var(--bg)}
-.plush{display:flex;align-items:center;margin:5px 0 0;font-size:25px;font-weight:700}
+.plush{display:flex;align-items:center;margin:auto 0 0;padding-top:5px;font-size:25px;font-weight:700}
 .plussub{margin:10px 0 0;font-size:15px;color:var(--sub)}
 .pfeat{flex:0 0 auto;display:flex;flex-direction:column;margin-top:15px;background:var(--bg);border-radius:16px}
 .pfeat > div{flex:0 0 auto;display:flex;align-items:center;gap:15px;padding:10px 20px;border-top:1px solid var(--line2);height:90px;box-sizing:border-box}
@@ -585,8 +585,9 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .primary.pbuy{background:var(--accent);color:var(--onAccent)}
 .plusown{margin-top:5px;height:56px;box-sizing:border-box;border-radius:25px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-weight:600}
 .plusown svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.plusfoot{margin:auto 0 0;padding-top:10px;text-align:center;font-size:15px;color:var(--sub)}
-.plusfoot.mid{margin:auto 0;padding:15px 0}  /* bought: the note sits in the middle of the empty space (2026.12.17 Tae) */
+.plussheet .plusfoot{margin:9px 0 0;padding:0;text-align:center;font-size:15px;color:var(--sub)}  /* box → note = note → Restore (2026.12.19 Tae); free space goes above the title */
+.plussheet .prest{margin-top:-1px}  /* + the sheet's 16 gap + the link's 10 padding = 25 */
+.prest.ghost{visibility:hidden}  /* bought: keeps the same slot so In Use sits where the buy button is */
 .predeem{margin:-10px -10px -10px auto;font-weight:400;white-space:nowrap}  /* code redeem link at the right end of the title row (2026.12.18 Tae) */
 .textlink{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:15px;padding:10px;align-self:center}
 .pvdesc{margin:0;font-size:15px;color:var(--sub);white-space:pre-line}
@@ -599,6 +600,8 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 .wprev{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .wprev .cap{padding-left:5px;font-size:15px;color:var(--sub)}
 .wbox{border-radius:20px;box-shadow:0 1px 3px rgba(0,0,0,.12);position:relative;overflow:hidden}
+.privtxt{font-size:15px;line-height:1.5;color:var(--fg);background:var(--bg);border-radius:12px;padding:5px 15px 10px;margin:0;word-break:keep-all}
+.privtxt h2{font-size:18px;margin:15px 0 5px}.privtxt h3{font-size:15px;margin:15px 0 5px}.privtxt p,.privtxt li{margin:0 0 5px}.privtxt ul{padding-left:20px;margin:0 0 5px}.privtxt a{color:var(--accent)}
 .licpre{font-family:inherit;white-space:pre-wrap;font-size:12px;color:var(--sub);background:var(--bg);border-radius:12px;padding:15px;margin:0}
 /* weigh-in reminder: weekday circles (chosen = filled) and a time wheel inside the sheet, no iOS popover */
 .daypick{display:flex;justify-content:space-between}
@@ -636,7 +639,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;border:1px solid var(
 /* ---------- strings ---------- */
 const WD = {ko:['일','월','화','수','목','금','토'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const APP_VER = '0.87';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
+const APP_VER = '0.88';  // GitHub에 올릴 때마다 0.01씩 올려요. sw.js의 CACHE도 같은 숫자로 맞춰요
 const T = {
 ko:{
   fcAt:d=>`지금 속도라면 ${d}쯤 목표에 닿을 수 있어요.`, fcNote:n=>`최근 4주 기록 ${n}개로 계산한 참고용 날짜예요.<br>몸무게는 일정하게 줄지 않아 실제와 다를 수 있어요.`, msPct:(p,kg,up)=>`${up ? '증량' : '감량'} 목표 ${kg} 중 ${p}%를 달성했어요.`, fcNone:'지금 흐름으로는 예상일을 계산하기 어려워요.',
@@ -739,7 +742,7 @@ en:{
   hideNums:'Hide numbers', showNums:'Show numbers',
   goal:'Goal', start:'Start', remain:'to go', lost:'Lost', gained:'Gained', goalLost:(d, w) => w.replace('">', '">−') + ' in ' + d, goalGained:(d, w) => w.replace('">', '">+') + ' in ' + d, goalSoFar:d => d.charAt(0).toUpperCase() + d.slice(1) + ' in', since:d => 'Since ' + d, setGoal:'Set a goal', noGoalText:'Set a goal to see the days and weight left.',
   paceNote:()=>`Experts recommend losing ${PACE().replace(' ', '')} a week.`, paceSrc:'Sources: NHS (UK), CDC (US)',
-  cheerDown:'Consistency is the hardest part, and you’re doing it!', cheerSame:'Plateaus are part of the process. Keep going.',
+  cheerDown:'Consistency is the hardest part, and you’re doing it!', cheerSame:'Weight has its ups and downs. Keep going.',
   cheerUp:'Daily ups and downs are normal. Watch the trend.', cheerNone:'Ready to log today’s weight?',
   sampleBanner:'You’re looking at sample data.', clearSample:'Clear & start',
   num:'Numbers', dot:'Dots', monthCount:n=>`${n} days logged`,
@@ -783,7 +786,7 @@ en:{
   plusRestored:'Purchase restored.', plusNone:'No purchase to restore.', plusTestLbl:'Test build', plusTestOff:'Not bought', plusTestOn:'Bought',
   fWidgetT:'Home Screen Widgets', fWidgetD:'Your weight and 4-week trend at a glance', fFcT:'Goal Date Estimate', fFcD:'A rough date based on your current pace',
   fMsT:'Milestones', fMsD:'Break a big goal into smaller steps', fIconT:'App Icons', fIconD:'Six icons to match your theme', fMoodT:'Mood Themes', fMoodD:'Forest, Mocha, and more to come',
-  pvWidget:'See your latest weight and 4-week trend on the Home Screen.\nTap to log right away.', pvFc:'A rough date based on your current pace.\nIt moves back on its own during plateaus.',
+  pvWidget:'See your latest weight and 4-week trend on the Home Screen.\nTap to log right away.', pvFc:'A rough date based on your current pace.\nIt moves back on its own when progress slows.',
   iconThemeQ:n=>`Switch the app theme to ${n} too?`, iconThemeSub:'You can change just the icon.', iconOnly:'Icon Only', iconAndTheme:'Change Theme',
   fRepT:'Goal Report', fRepD:'Progress chart, goal date and milestones', repRow:'View Goal Report',
   pvRep:'See your progress on a chart,\nwith an estimated goal date and milestones.',
@@ -2006,7 +2009,8 @@ function dpClose(){ document.querySelectorAll('.dpinline').forEach(x => x.remove
 
 /* ---------- privacy / contact ---------- */
 /* Settings opens the full policy page directly, in the app's language. No in-app summary: it would need a second, separately maintained text that can drift from the real policy. */
-function openPrivacy(){ const u = 'https://euntaestudio.github.io/Weighly/privacy.html#' + L(); const n = nativePlugin('Native'); if (n) { n.call('web', { url:u }).catch(() => { location.href = u; }); return; } try { const w = window.open(u, '_blank', 'noopener'); if (!w) location.href = u; } catch(e) { location.href = u; } }
+/* App: the policy opens in an in-app sheet like Open Source Licenses (2026.12.19 Tae). Online copy first (always current), the bundled copy offline. Links open in the Safari view. */
+function openPrivacy(){ const u = 'https://euntaestudio.github.io/Weighly/privacy.html?lang=' + L(); const n = nativePlugin('Native'); if (n || window.__privSheet) { openPrivacySheet(n, u); return; } try { const w = window.open(u, '_blank', 'noopener'); if (!w) location.href = u; } catch(e) { location.href = u; } }
 function mailURL(){ return `mailto:${t('contactAddr')}?subject=${encodeURIComponent('[Weighly] ' + t('contact'))}&body=${encodeURIComponent(mailBody())}`; }
 function mailBody(){ const d = UI.dev, os = (navigator.userAgent.match(/OS (\d+)_(\d+)/) || []);
   const dev = d && d.model ? d.model : (navigator.userAgent.match(/(iPhone|iPad|Android)[^;)]*/) || [''])[0], osv = d && d.os ? d.os : (os[1] ? os[1] + '.' + os[2] : '');
@@ -2309,11 +2313,18 @@ function openPlus(){
     <h2 class="plush">Weighly<span class="pbadge big">PLUS</span>${NATIVE && !own ? `<button class="textlink predeem" data-act="plusRedeem">${t('plusRedeem')}</button>` : ''}</h2>
     <p class="plussub">${own ? t('plusOwnedSub') : t('plusSub')}</p>
     <div class="pfeat">${FEATS.map(([ic, a, b]) => `<div><i><svg viewBox="0 0 24 24">${FICON[ic]}</svg></i><span style="margin:0"><b>${t(a)}</b><span>${t(b)}</span></span></div>`).join('')}</div>
-    <p class="plusfoot${own ? ' mid' : ''}">${L() === 'ko' && S.settings.fs === 'l' ? t('plusFoot').replace(' 사용할', '<br>사용할') : t('plusFoot')}</p>
-    ${own ? `<div class="plusown"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${t('plusInUse')}</div>`
-      : `<button class="textlink" data-act="plusRestore">${t('plusRestore')}</button><button class="primary pbuy plusbtn" data-act="plusBuy">${buyLabel()}</button>`}
+    <p class="plusfoot">${L() === 'ko' && S.settings.fs === 'l' ? t('plusFoot').replace(' 사용할', '<br>사용할') : t('plusFoot')}</p>
+    ${own ? `<span class="textlink prest ghost" aria-hidden="true">${t('plusRestore')}</span><div class="plusown"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${t('plusInUse')}</div>`
+      : `<button class="textlink prest" data-act="plusRestore">${t('plusRestore')}</button><button class="primary pbuy plusbtn" data-act="plusBuy">${buyLabel()}</button>`}
     `,
-    sh => { sh.classList.add('plussheet'); sh.classList.remove('nopan'); });
+    sh => { sh.classList.add('plussheet'); sh.classList.remove('nopan'); requestAnimationFrame(() => fitPlus(sh)); });
+}
+/* large text: if the sheet would scroll, shrink the gaps first (box → note = note → Restore stays equal), then the feature rows; never the text (rule 27) */
+function fitPlus(sh){
+  const foot = sh.querySelector('.plusfoot'), rest = sh.querySelector('.prest'), rows = sh.querySelectorAll('.pfeat > div');
+  const over = () => sh.scrollHeight > sh.clientHeight + 1;
+  for (const g of [25, 20, 15]) { foot.style.marginTop = (g - 16) + 'px'; rest.style.marginTop = (g - 26) + 'px'; if (!over()) return; }  /* the sheet adds a 16 gap between items */
+  for (const h of [85, 80, 75, 70]) { rows.forEach(r => r.style.height = h + 'px'); if (!over()) return; }
 }
 /* Small copies of the widgets for previews and the how-to sheet (sample numbers, the app's colours). */
 function wMini(){
@@ -2404,6 +2415,17 @@ function iconPick(k){ const n = nativePlugin('Native'); if (!n || !ICONS[k] || k
     n.iconSet({ name:ICONS[k].native }).then(d => { if (d && d.ok) { UI.icon = k; render(true); openIconPicker(); } else if (withTheme) { render(true); openIconPicker(); } }).catch(() => {}); };
   if (themeIs(ICON_THEME[k])) { go(false); return; }
   dialog(t('iconThemeQ', t(ICONS[k].lbl)), t('iconThemeSub'), [{ label:t('iconOnly'), fn:() => go(false) }, { label:t('iconAndTheme'), kind:'go', fn:() => go(true) }]); }
+function openPrivacySheet(n, u){
+  openSheet(`${sheetHead(t('privacy'))}<p class="pvdesc" id="privMeta"></p><div class="privtxt" id="privTxt"></div>`);
+  const put = html => { const d = new DOMParser().parseFromString(html, 'text/html'), sec = d.getElementById(L()), m = d.getElementById('meta'), box = document.getElementById('privTxt');
+    if (!sec || !box) return false;
+    box.innerHTML = sec.innerHTML; const mt = document.getElementById('privMeta'); if (mt) mt.textContent = L() === 'en' ? (sec.dataset.meta || '') : (m ? m.textContent : '');
+    if (L() === 'en') { const sc = d.querySelector('script'); const mm = sc && sc.textContent.match(/Effective date:[^'"]+/); if (mt && mm) mt.textContent = mm[0].replace(/\\n.*/, ''); }
+    box.querySelectorAll('a[href]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); if (/^https?:/.test(h)) { e.preventDefault(); if (n) n.call('web', { url:h }).catch(() => {}); else window.open(h, '_blank', 'noopener'); } }));
+    return true; };
+  const load = url => fetch(url, { cache:'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).then(put);
+  load(u.split('?')[0] + '?t=' + Date.now()).then(ok => ok || Promise.reject()).catch(() => load('privacy.html')).catch(() => { if (n) n.call('web', { url:u }).catch(() => {}); });
+}
 function openLicenses(){
   openSheet(`${sheetHead(t('licRow'))}<p class="pvdesc">${t('licIntro')}</p><pre class="licpre" id="licTxt">IBM Plex Sans KR · Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"</pre>`);
   fetch('OFL.txt').then(r => r.ok ? r.text() : '').then(tx => { const el = document.getElementById('licTxt'); if (el && tx) el.textContent = tx; lockIfFits(layer.querySelector('.sheet')); }).catch(() => {});

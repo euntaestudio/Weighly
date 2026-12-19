@@ -42,7 +42,7 @@ footer{color:var(--sub);font-size:13px;text-align:center}
 <p>Weighly는 회원가입이나 로그인이 없고, 입력한 기록을 개발자에게 보내거나 모으지 않습니다. 모든 기록은 사용하는 기기 안에만 저장됩니다. 개발자가 받는 정보는 사용자가 직접 보낸 문의 메일뿐입니다.</p>
 
 <h3>1. 기기에 저장되는 정보</h3>
-<p>사용자가 직접 입력한 아래 정보는 사용하는 기기(브라우저)의 저장 공간에만 저장됩니다.</p>
+<p>사용자가 직접 입력한 아래 정보는 사용하는 기기 안(앱의 저장 공간, 웹 버전은 브라우저의 저장 공간)에만 저장됩니다.</p>
 <ul>
 <li>몸무게, 체지방률, 골격근량, 메모, 별 표시</li>
 <li>목표, 보관함 카드, 이름(선택), 프로필 아이콘, 앱 설정</li>
@@ -81,7 +81,7 @@ footer{color:var(--sub);font-size:13px;text-align:center}
 <p>기기에 저장된 기록은 앱에서 언제든 보고, 고치고, 지울 수 있습니다. 문의 메일로 받은 정보는 아래 이메일로 열람, 정정, 삭제, 처리 정지를 요청할 수 있으며, 받은 날부터 10일 안에 처리합니다.</p>
 
 <h3>9. 기록 삭제</h3>
-<p>설정 → 데이터 → ‘모든 기록 지우기’로 언제든 모든 기록을 지울 수 있습니다. 앱(홈 화면 아이콘)을 삭제하거나 브라우저의 웹사이트 데이터를 지워도 기록이 삭제됩니다. 삭제된 기록은 백업 파일이 없으면 되돌릴 수 없습니다. 문의 메일은 보유 기간이 지나면 메일함에서 지웁니다.</p>
+<p>설정 → 데이터 → ‘모든 기록 지우기’로 언제든 모든 기록을 지울 수 있습니다. 앱을 삭제하거나, 웹 버전은 브라우저의 웹사이트 데이터를 지워도 기록이 삭제됩니다. 삭제된 기록은 백업 파일이 없으면 되돌릴 수 없습니다. 문의 메일은 보유 기간이 지나면 메일함에서 지웁니다.</p>
 
 <h3>10. 처리방침 변경</h3>
 <p>계정 동기화, 건강 앱 연동처럼 정보 처리 방식이 달라지는 기능이 추가되면 이 방침을 고치고, 앱과 이 페이지에 시행일과 함께 알립니다. 이전 시행일: 2026.11.24.</p>
@@ -102,7 +102,7 @@ footer{color:var(--sub);font-size:13px;text-align:center}
 <p>Weighly has no sign-up or login, and it doesn’t send your entries to the developer or collect them. Everything you enter stays on your device. The only information the developer receives is a support email you choose to send.</p>
 
 <h3>1. What is stored on your device</h3>
-<p>The information below, which you enter yourself, is stored only in your device’s (browser’s) local storage.</p>
+<p>The information below, which you enter yourself, is stored only on your device (in the app’s storage, or the browser’s storage for the web version).</p>
 <ul>
 <li>Weight, body fat, muscle mass, notes and stars</li>
 <li>Goals, archive cards, name (optional), profile icon and app settings</li>
@@ -141,7 +141,7 @@ footer{color:var(--sub);font-size:13px;text-align:center}
 <p>You can view, change or delete the entries on your device in the app at any time. For information received by email, you can ask us at the address below to show, correct, delete or stop using it, and we will respond within 10 days.</p>
 
 <h3>9. Deleting your data</h3>
-<p>You can erase all entries anytime in Settings → Data → ‘Erase all data’. Deleting the app (home screen icon) or clearing your browser’s website data also deletes your entries. Deleted entries can’t be recovered without a backup file. Support emails are deleted from the inbox once the retention period ends.</p>
+<p>You can erase all entries anytime in Settings → Data → ‘Erase all data’. Deleting the app, or clearing your browser’s website data for the web version, also deletes your entries. Deleted entries can’t be recovered without a backup file. Support emails are deleted from the inbox once the retention period ends.</p>
 
 <h3>10. Changes to this policy</h3>
 <p>If features that change how information is handled are added, such as account sync or Health app integration, this policy will be updated and the change will be announced in the app and on this page with a new effective date. Previous effective date: 2026.11.24.</p>
@@ -162,7 +162,9 @@ footer{color:var(--sub);font-size:13px;text-align:center}
 function show(l){['ko','en'].forEach(function(x){document.getElementById(x).hidden=x!==l;document.getElementById('t-'+x).setAttribute('aria-selected',x===l)});
 document.getElementById('ttl').textContent=T[l][0];document.getElementById('meta').textContent=T[l][1];document.documentElement.lang=l;document.title=T[l][0];}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.l);try{history.replaceState(null,'','#'+b.dataset.l)}catch(e){}window.scrollTo(0,0)})});
-var h=location.hash.slice(1);show(h==='en'||h==='ko'?h:((navigator.language||'ko').toLowerCase().indexOf('ko')===0?'ko':'en'));})();
+var q=(location.search.match(/lang=(ko|en)/)||[])[1],h=q||location.hash.slice(1);show(h==='en'||h==='ko'?h:((navigator.language||'ko').toLowerCase().indexOf('ko')===0?'ko':'en'));
+/* opening with #en/#ko made the browser jump to the section; always start at the top (2026.12.19 Tae) */
+try{history.scrollRestoration='manual'}catch(e){}window.scrollTo(0,0);window.addEventListener('load',function(){setTimeout(function(){window.scrollTo(0,0)},0)});})();
 </script>
 <footer>© 2026 euntae studio. All rights reserved.</footer>
 </main>
